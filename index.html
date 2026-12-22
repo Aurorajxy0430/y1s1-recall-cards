@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Y1S1 睡前脑内回忆卡（持续更新版）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f8fafc;
+    color: #0f172a;
+    line-height: 1.55;
+    font-size: 14.5px;
+    padding: 20px 16px 40px 16px;
+  }
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .hero {
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+  .hero p {
+    font-size: 13px;
+    color: #475569;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn, .day-btn, .ctrl-btn {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover, .day-btn:hover, .ctrl-btn:hover {
+    background: #e2e8f0;
+  }
+  .copy-btn {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+  }
+  .copy-btn:hover {
+    background: #fde68a;
+  }
+  .tab-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+  }
+  .day-btn.active {
+    background: #0f766e;
+    color: #ffffff;
+    border-color: #0f766e;
+  }
+  .controls {
+    display: flex;
+    gap: 6px;
+  }
+
+  .summary-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    background: #eef2ff;
+    color: #334155;
+    font-size: 12.5px;
+    border: 1px solid #c7d2fe;
+  }
+  .summary-strong {
+    color: #0f172a;
+    font-weight: 700;
+  }
+
+  .deck {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .flashcard {
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+    border-left: 4.5px solid #2563eb;
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .flashcard[data-subject="maths"] {
+    border-left-color: #0d9488;
+  }
+  .flashcard.status-ok {
+    border-left-color: #16a34a;
+  }
+  .flashcard.status-retry {
+    border-left-color: #d97706;
+  }
+  .flashcard:hover {
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .pill.comp { background: #dbeafe; color: #1d4ed8; }
+  .pill.maths { background: #ccfbf1; color: #0f766e; }
+  .pill.day { background: #f1f5f9; color: #475569; }
+  .card-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .toggle-hint {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    white-space: nowrap;
+  }
+  .flashcard.open .toggle-hint {
+    color: #2563eb;
+  }
+
+  .question {
+    font-size: 14px;
+    color: #1e293b;
+    line-height: 1.7;
+  }
+  .question pre {
+    margin: 8px 0 4px 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+    overflow-x: auto;
+    user-select: text;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.8px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #f1f5f9;
+  }
+
+  .answer-box {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    font-size: 13.8px;
+    line-height: 1.75;
+    user-select: text;
+  }
+  .flashcard.open .answer-box {
+    display: block;
+  }
+  .answer-label {
+    font-size: 11.8px;
+    font-weight: 700;
+    color: #2563eb;
+    margin-bottom: 5px;
+  }
+  .pitfall {
+    margin-top: 7px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #fef2f2;
+    border-left: 3px solid #dc2626;
+    color: #991b1b;
+    font-size: 12.8px;
+  }
+
+  .self-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #cbd5e1;
+  }
+  .mark-group { display: flex; gap: 6px; }
+  .mark-btn {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mark-btn.ok.selected { background: #16a34a; color: #ffffff; border-color: #16a34a; }
+  .mark-btn.retry.selected { background: #d97706; color: #ffffff; border-color: #d97706; }
+  .collapse-tip { font-size: 11.8px; color: #64748b; }
+
+  /* Stacked vertical fractions */
+  .m {
+    font-family: "Times New Roman", "STIXGeneral", Georgia, serif;
+    font-size: 15px;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    font-family: "Times New Roman", "STIXGeneral", Georgia, serif;
+    font-size: 12.5px;
+    line-height: 1.08;
+    margin: 0 3px;
+    position: relative;
+    top: -1px;
+  }
+  .frac .num {
+    border-bottom: 1px solid currentColor;
+    padding: 0 3px 1px 3px;
+    white-space: nowrap;
+  }
+  .frac .den {
+    padding: 1px 3px 0 3px;
+    white-space: nowrap;
+  }
+  .mat {
+    display: inline-table;
+    vertical-align: middle;
+    border-left: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin: 0 2px;
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .mat td { padding: 0 4px; text-align: center; }
+  .empty-state {
+    display: none;
+    padding: 24px;
+    text-align: center;
+    color: #64748b;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    font-size: 13.5px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body { background: #0b1120; color: #e2e8f0; }
+    .hero h1 { color: #f8fafc; }
+    .hero p { color: #94a3b8; }
+    .toolbar, .flashcard, .empty-state { background: #111827; border-color: #1f2937; color: #e2e8f0; }
+    .card-title, .question, .summary-strong { color: #f1f5f9; }
+    .tab-btn, .day-btn, .ctrl-btn, .mark-btn { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+    .copy-btn { background: #78350f; color: #fef3c7; border-color: #d97706; }
+    .summary-bar { background: #172554; border-color: #1e3a8a; color: #cbd5e1; }
+    .question pre, code, .answer-box { background: #1e293b; border-color: #334155; color: #f1f5f9; }
+    .pitfall { background: rgba(220, 38, 38, 0.16); color: #fecaca; }
+    .pill.day { background: #1e293b; color: #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>🌙 Y1S1 睡前脑内回忆卡（固定入口 · 持续追加）</h1>
+    <p>已覆盖 Phase 2：<b>12/20、12/21、12/22</b>（含 e<sup>x</sup> 与 ln 互化）｜ 点卡片看答案，再点一下收起，标记自动保存在本机浏览器。</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="row">
+      <div class="tabs">
+        <button class="tab-btn active" data-filter="maths">📐 Maths（8张）</button>
+        <button class="tab-btn" data-filter="comp">💻 Computing（8张）</button>
+        <button class="tab-btn" data-filter="all">全部（16张）</button>
+        <button class="tab-btn" data-filter="retry" id="retryTab">🔁 没记住（0）</button>
+      </div>
+      <div class="controls">
+        <button class="ctrl-btn copy-btn" id="copyRetryBtn">📋 复制没记住</button>
+        <button class="ctrl-btn" id="toggleAllBtn">全部展开</button>
+        <button class="ctrl-btn" id="resetBtn">清空标记</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="tabs">
+        <button class="day-btn active" data-day="all">全部日期</button>
+        <button class="day-btn" data-day="12/20">12/20</button>
+        <button class="day-btn" data-day="12/21">12/21</button>
+        <button class="day-btn" data-day="12/22">12/22</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary-bar">
+    <span>👆 <b>点卡片任意处</b>翻开答案，<b>再点一下</b>收起答案</span>
+    <span id="statusText"></span>
+  </div>
+
+  <div class="deck" id="deck"></div>
+  <div class="empty-state" id="emptyState">当前筛选条件下没有卡片～ 切换一下学科或日期试试！</div>
+</div>
+
+<script>
+const F = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const STORAGE_KEY = "y1s1_bedtime_recall_marks_v1";
+
+const CARDS = [
+  // ================= COMPUTING (8) =================
+  {
+    id: "C1", subject: "comp", day: "12/20",
+    title: "程序入口 main & 声明 vs 初始化",
+    q: `看下面两行代码，脑内回答 3 个小问：
+<pre>int a;
+int b = 0;</pre>
+① 每个可运行的 C 程序能有几个 <code>int main(void)</code>？<br>
+② <code>int a;</code> 刚建好时里面是 <code>0</code> 还是随机垃圾值？<br>
+③ <code>int a;</code> 和 <code>int b = 0;</code> 哪个叫 <code>declaration</code>，哪个叫 <code>initialisation</code>？`,
+    a: `① 有且仅有 <b>1 个</b> <code>main</code>。<br>
+② <code>int a;</code> 里面是<b>随机垃圾值</b>（绝不是 0！）。<br>
+③ <code>int a;</code> ＝ <b>declaration（变量声明）</b>；<code>int b = 0;</code> ＝ <b>initialisation（赋初值/初始化）</b>。`,
+    pitfall: "易错点：未初始化的局部变量绝不默认等于 0；变量名区分大小写（Sum != sum）。"
+  },
+  {
+    id: "C2", subject: "comp", day: "12/20",
+    title: "整数除法截断 & 乘方符号大坑",
+    q: `看下面 3 行代码：
+<pre>int a = 5, b = 2;
+double x = 3.5 + a / b;
+double y = (1/2) * x^2;</pre>
+① 算出来的 <code>x</code> 是 <code>5.5</code> 还是 <code>6.0</code>？<br>
+② 第 3 行藏了哪 <b>2 个经典坑</b>？`,
+    a: `① <code>x</code> 等于 <b>5.5</b>！因为 <code>a</code> 和 <code>b</code> 都是 <code>int</code>，<code>5 / 2 == 2</code>（直接砍小数，不四舍五入）。<br>
+② 第 3 行两坑：<code>(1/2)</code> 也是整数除法直接等于 <b>0</b>（应改 <code>0.5</code> 或 <code>1.0/2</code>）；<code>^</code> 在 C 里是<b>按位异或 XOR</b> 不是乘方，平方必须用 <code>pow(x, 2)</code> 或 <code>x * x</code>。`,
+    pitfall: "易错点：乘法不能省星号 *（bh 会被当成新变量名，必须写 b * h）。"
+  },
+  {
+    id: "C3", subject: "comp", day: "12/20",
+    title: "scanf 读 double & 取地址符 &",
+    q: `想从键盘读入一个小数存入 <code>double temp;</code>，下面哪句正确？如果要从<b>文本文件</b>读取，对应函数叫什么？
+<pre>A. scanf("%f", temp);
+B. scanf("%lf", &amp;temp);
+C. scanf("%f", &amp;temp);</pre>`,
+    a: `选 <b>B. <code>scanf("%lf", &amp;temp);</code></b>。<br>
+读 <code>double</code> 必用 <code>%lf</code>，且普通变量必加内存门牌号 <code>&amp;</code>；从文本文件读对应函数是 <b><code>fscanf</code></b>。`,
+    pitfall: "易错点：printf 印 double 用 %f（默认 6 位小数），但 scanf 读 double 绝不能用 %f，必用 %lf！唯一不加 & 的是读字符串数组名。"
+  },
+  {
+    id: "C4", subject: "comp", day: "12/21",
+    title: "取余 % 判奇数 & 尾数为 5",
+    q: `① 想在 <code>for (i=1; i&lt;=20; i++)</code> 里只打印<b>奇数（odd numbers）1–19</b>，用什么运算符写条件？<br>
+② 只在第 <b>5, 15, 25…</b> 行多换一行，选 <code>if (count % 5 == 0)</code> 还是 <code>if (count % 10 == 5)</code>？`,
+    a: `① 用<b>取模运算符（<code>modulus operator</code>，即 <code>%</code>）</b>：<code>if (i % 2 == 1)</code> 或 <code>if (i % 2 != 0)</code>。<br>
+② 选 <b><code>if (count % 10 == 5)</code></b>！`,
+    pitfall: "易错点：count % 5 == 0 会把 10, 20, 30 也算进去；而且绝不能偷懒写成 count == 5 || 15 || 25（单独的 15 恒真！）。"
+  },
+  {
+    id: "C5", subject: "comp", day: "12/21",
+    title: "do-while 退出条件 & scanf 放哪",
+    q: `菜单循环要求<b>当 <code>menu</code> 等于 5 时退出（exit when menu equals 5）</b>：
+<pre>do {
+    /* 位置① */
+    switch (menu) { ... }
+} while ( /* 填什么？ */ );</pre>
+① <code>while(...)</code> 括号里写 <code>menu == 5</code> 还是 <code>menu != 5</code>？<br>
+② 读入 <code>menu</code> 的 <code>scanf</code> 应放 <code>do</code> 外面，还是位置①？`,
+    a: `① 写 <b><code>menu != 5</code></b>（<code>while</code> 括号里永远是<b>继续条件</b>——不等于 5 就继续，等于 5 变假才退出！）。<br>
+② 放<b>位置①（<code>do {</code> 里面且在 <code>switch</code> 之前）</b>，这样每轮先读新选项再分支。`,
+    pitfall: "易错点：do-while 至少执行 1 次，且末尾 while(...); 必须有分号 ; ！"
+  },
+  {
+    id: "C6", subject: "comp", day: "12/21",
+    title: "单等号 = 赋值坑 & switch 缺 break 穿透",
+    q: `下面这段代码最后打印几？另答：<code>switch</code> 的每个 <code>case</code> 后面能不能写 <code>&amp;&amp;</code> 或 <code>||</code>？
+<pre>int mode = 1, x = 0;
+if (mode = 2) {
+    switch (mode) {
+        case 1: x += 10;
+        case 2: x += 20;
+        case 3: x += 30; break;
+        default: x += 1;
+    }
+}
+printf("%d\\n", x);</pre>`,
+    a: `打印 <b>50</b>！<br>
+① <code>if (mode = 2)</code> 是<b>单等号</b>：先把 <code>mode</code> 改成 <code>2</code>，且非 0 为真直接进入 <code>if</code>；<br>
+② 进入 <code>case 2:</code> 加 20，因<b>漏写 <code>break;</code></b> 顺着穿透执行 <code>case 3:</code> 再加 30 得 <b>50</b>，撞到 <code>break;</code> 才停！<br>
+③ 每个 <code>case</code> 后<b>只能写单个固定常量（严禁 <code>&amp;&amp;</code> / <code>||</code>）</b>，<code>switch</code> 只认 <code>int</code> / <code>char</code>，<code>default</code> 兜底。`,
+    pitfall: "高频考法：考试常问 switch 哪条说法是 false → 盯紧「case 标签不能用 && 或 ||」！判等必须写双等号 ==。"
+  },
+  {
+    id: "C7", subject: "comp", day: "12/22",
+    title: "数组声明长度、下标越界、整型下标 & 二维数组",
+    q: `找出下面 4 行里的 <b>2 个 Bug</b>：
+<pre>int nums[6];
+double k;
+for (k = 0; k &lt;= 6; k++)
+    nums[k] = 1;</pre>
+再答：① 存 10 个整数声明写 <code>[9]</code> 还是 <code>[10]</code>？② 3 行 4 列二维数组怎么声明？③ 电视频道号适不适合 <code>double</code> 数组？`,
+    a: `两个 Bug：① 数组下标循环变量<b>必须是整型 <code>int k;</code></b>（不管数组装 int 还是 double，下标禁 double！）；② <code>nums[6]</code> 下标只有 <code>0..5</code>，必须改 <b><code>k &lt; 6</code></b> 防越界！<br>
+① 声明写<b>总元素个数 <code>int array[10];</code></b>（放循环前）；② 先行后列 <b><code>int a[3][4];</code></b>；③ 频道号是纯整数，<b>不适合</b> <code>double</code>（该用 <code>int</code>）。`,
+    pitfall: "Q13 高频英文词：indexed data structure of same datatype（带下标同类型＝数组）；terminated by null character '\\0' 是字符串（string），不是所有数组！"
+  },
+  {
+    id: "C8", subject: "comp", day: "12/22",
+    title: "全局变量遮蔽 & 值传递（Call-by-Value）",
+    q: `下面程序第 6 行最后打印哪两个数字？为什么？
+<pre>int rate = 5;
+void boost(int x) { int rate = 20; x = x + rate; }
+int main(void) {
+    int val = 3;
+    boost(val);
+    printf("%d %d\\n", rate, val);
+    return 0;
+}</pre>`,
+    a: `打印 <b><code>5 3</code></b>！<br>
+① 函数内写了带类型的 <code>int rate = 20;</code> ＝ 新建局部同名变量（让局部 <code>x</code> 变 23），<b>不影响外面的全局 <code>rate = 5</code></b>；<br>
+② <code>boost(val)</code> 默认是<b>值传递（传复印件）</b>，函数内改形参 <code>x</code> 不会改 <code>main</code> 里的 <code>val = 3</code>。`,
+    pitfall: "对比记忆：只有传入地址指针（如 add_ten(&c)）并在函数内用 *p 修改，才会真正改掉外部实参！"
+  },
+
+  // ================= MATHS (8) =================
+  {
+    id: "M1", subject: "maths", day: "12/20",
+    title: "隐函数求导 & 一阶导极值检验",
+    q: `① 看到 <span class="m"><i>x</i><sup>2</sup> + <i>xy</i> − <i>y</i><sup>2</sup> = 8</span>，怎么一步步求 ${F("<i>dy</i>","<i>dx</i>")}？遇 <span class="m"><i>xy</i></span> 和 <span class="m">−<i>y</i><sup>2</sup></span> 怎么处理？<br>
+② 解出 ${F("<i>dP</i>","<i>dR</i><sub><i>L</i></sub>")} <span class="m">= 0</span> 得 <span class="m"><i>R</i><sub><i>L</i></sub> = <i>R</i><sub><i>s</i></sub></span> 后，还要写什么才能证明是极大值？`,
+    a: `① 两边对 <span class="m"><i>x</i></span> 逐项求导：<span class="m"><i>xy</i></span> 用乘积法则得 <span class="m"><i>y</i> + <i>x</i></span>${F("<i>dy</i>","<i>dx</i>")}，<span class="m">−<i>y</i><sup>2</sup></span> 补乘得 <span class="m">−2<i>y</i></span>${F("<i>dy</i>","<i>dx</i>")}，右侧常数变 0，再移项提取 ${F("<i>dy</i>","<i>dx</i>")}。<br>
+② 必须明确写出驻点<b>左侧（&gt; 0）与右侧（&lt; 0）</b>一阶导符号变化（<b>+→− 极大，−→+ 极小</b>）。`,
+    pitfall: "红线 9 & 12：先圈清对哪个变量求导、把物理常数当数字；指定 first derivative test 时严禁偷换二阶导！"
+  },
+  {
+    id: "M2", subject: "maths", day: "12/20",
+    title: "Taylor / Maclaurin 级数展开",
+    q: `求 <span class="m">sin <i>x</i></span> 在 <span class="m"><i>x</i> = </span>${F("<i>π</i>","2")} 附近的 <b>first four terms</b> Taylor 展开：脑内过一遍套哪条公式、哪两处最易扣分？`,
+    a: `竖列 <span class="m"><i>f</i>, <i>f</i>', <i>f</i>'', <i>f</i>'''</span> 并代入基点 <span class="m"><i>a</i> = </span>${F("<i>π</i>","2")}，套公式：<br>
+<span class="m"><i>f</i>(<i>a</i>) + <i>f</i>'(<i>a</i>)(<i>x</i>−<i>a</i>) + </span>${F("<i>f</i>''(<i>a</i>)","2!")}<span class="m">(<i>x</i>−<i>a</i>)<sup>2</sup> + </span>${F("<i>f</i>'''(<i>a</i>)","3!")}<span class="m">(<i>x</i>−<i>a</i>)<sup>3</sup></span>。`,
+    pitfall: "红线 21：每项里写 (x−a)^n 绝不写成 f(x)；别漏分母阶乘 n!；有限项近似写 ≈（写 = 须补 + …）。"
+  },
+  {
+    id: "M3", subject: "maths", day: "12/21",
+    title: "定积分换元 & 部分分式积分",
+    q: `① 看到 <span class="m">∫<sub>1</sub><sup>2</sup> <i>x</i><sup>2</sup>√(2<i>x</i><sup>3</sup> − 1) <i>dx</i></span>，脑内走完换元 4 步，哪两条是扣光分的死命令？<br>
+② 看到 <span class="m">∫</span> ${F("<i>x</i> + 1","<i>x</i><sup>2</sup> − 3<i>x</i> + 2")} <span class="m"><i>dx</i></span>，怎么拆？积完结尾必写哪两个符号？`,
+    a: `① 设 <span class="m"><i>u</i> = 2<i>x</i><sup>3</sup>−1</span> → 换 <span class="m"><i>dx</i></span> → <b>立刻换上下限（1 → 15）</b> → 积分代新上限减新下限。<br>
+② 先验分子次 &lt; 分母次 → 分母分解为 <span class="m">(<i>x</i>−1)(<i>x</i>−2)</span>，设 ${F("<i>A</i>","<i>x</i>−1")} + ${F("<i>B</i>","<i>x</i>−2")} 去分母用<b>代零点法</b>秒求 <span class="m"><i>A</i>, <i>B</i></span> → 逐项套 <span class="m">ln</span>。`,
+    pitfall: "红线 15, 17, 18：定积分换元忘换限直接 0 分且严禁写 +C！不定积分部分分式绝不能漏绝对值 | | 和 +C！"
+  },
+  {
+    id: "M4", subject: "maths", day: "12/21",
+    title: "三角降幂 & 交流电 RMS",
+    q: `求 <span class="m"><i>V</i>(<i>t</i>) = <i>V</i><sub>0</sub>cos(<i>ωt</i>)</span> 在一个周期 <span class="m"><i>T</i> = </span>${F("2<i>π</i>","<i>ω</i>")} 内的 RMS 值：<br>
+① 遇到 <span class="m">cos<sup>2</sup>(<i>ωt</i>)</span> 套什么公式？<br>
+② 算出均方值 ${F("<i>V</i><sub>0</sub><sup>2</sup>","2")} 后，最后一步千万别手滑干嘛？`,
+    a: `① 降幂公式：<span class="m">cos<sup>2</sup><i>θ</i> = </span>${F("1 + cos(2<i>θ</i>)","2")}（口诀：<b>余弦加、正弦减，角翻倍除 2</b>）。<br>
+② 先标 <span class="m"><i>V</i><sub>RMS</sub><sup>2</sup> = </span> 算定积分、代 <span class="m"><i>T</i></span> 得 ${F("<i>V</i><sub>0</sub><sup>2</sup>","2")}，最后一步必<b>开平方根</b>：<span class="m"><i>V</i><sub>RMS</sub> = </span>${F("<i>V</i><sub>0</sub>","√2")}！`,
+    pitfall: "易错点：绝不能把 cos² 直接积成 cos³/3；算完均方值最后是开平方根，绝不是再平方！"
+  },
+  {
+    id: "M5", subject: "maths", day: "12/21",
+    title: "分离变量 ODE & 积分因子 5 步法",
+    q: `① 看到 <span class="m"><i>m</i></span>${F("<i>dv</i>","<i>dt</i>")}<span class="m"> = <i>mg</i> − <i>kv</i></span>（<span class="m"><i>v</i>(0)=0</span>），积 <span class="m">∫</span>${F("1","<i>mg</i>−<i>kv</i>")}<span class="m"><i>dv</i></span> 盯紧啥？求 <span class="m"><i>t</i> → ∞</span> 怎么办？<br>
+② 看到 ${F("<i>dy</i>","<i>dx</i>")}<span class="m"> + 3<i>y</i> = 9<i>x</i></span>（<span class="m"><i>y</i>(0)=0</span>），积分因子 5 步口令是什么？代 <span class="m"><i>x</i>=0</span> 求 <span class="m"><i>C</i></span> 易踩什么坑？`,
+    a: `① 换元 <span class="m"><i>u</i>=<i>mg</i>−<i>kv</i></span> 盯紧<b>负号 −${F("1","<i>k</i>")}</b>，合并 <span class="m">ln <i>A</i> − ln <i>B</i> = ln(</span>${F("<i>A</i>","<i>B</i>")}<span class="m">)</span> 取指数解 <span class="m"><i>v</i>(<i>t</i>)</span>；<span class="m"><i>t</i> → ∞</span> 时衰减项 <span class="m"><i>e</i><sup>−正数·<i>t</i></sup> → 0</span>。<br>
+② <b>①首项化 1 认 <i>P</i> → ②算 I.F. → ③左右同乘 I.F. → ④左剥皮右积分 → ⑤连 <i>C</i> 一起除 I.F.</b>。`,
+    pitfall: "红线 27 & 28：代初值 x=0 时，所有 x（包括分母 e^(3x) → e^0 = 1）都要代，常数 C 绝不含 x！"
+  },
+  {
+    id: "M6", subject: "maths", day: "12/21",
+    title: "e 的次方与 ln 互化（反函数口诀）",
+    q: `脑内秒答下面 4 个式子：<br>
+① <span class="m">ln(<i>x</i>) = 3</span> ⇒ <span class="m"><i>x</i> = ?</span><br>
+② <span class="m"><i>e</i><sup><i>x</i></sup> = 5</span> ⇒ <span class="m"><i>x</i> = ?</span><br>
+③ <span class="m">ln(1) = ?</span> ， <span class="m">ln(<i>e</i>) = ?</span> ， <span class="m">ln(<i>e</i><sup>5</sup>) = ?</span>`,
+    a: `口诀：<b>「去 ln 举头顶，去 e 戴 ln」</b>（<code>ln</code> 就是问“e 的几次方？”）：<br>
+① 划掉 ln 把右边举到 e 头顶：<span class="m"><i>x</i> = <b><i>e</i><sup>3</sup></b></span>；<br>
+② 划掉 e 放下来、右边戴上 ln：<span class="m"><i>x</i> = <b>ln 5</b></span>；<br>
+③ <span class="m">ln(1) = <b>0</b></span>，<span class="m">ln(<i>e</i>) = <b>1</b></span>，<span class="m">ln(<i>e</i><sup>5</sup>) = <b>5</b></span>。`,
+    pitfall: "高频应用：分离变量 ODE 合并出 ln(A/B) = -2t 后，用「去 ln 举头顶」立刻变 A/B = e^(-2t)！"
+  },
+  {
+    id: "M7", subject: "maths", day: "12/22",
+    title: "矩阵 det(kA)、2×2 逆矩阵 & 3×3 面积",
+    q: `① 已知 2×2 矩阵 <span class="m">det <b>A</b> = 3</span>，则 <span class="m">det(2<b>A</b>) = ?</span><br>
+② 求 <span class="m"><b>C</b> = </span><table class="mat"><tr><td>2</td><td>−3</td></tr><tr><td>−3</td><td>4</td></tr></table> 的逆矩阵走哪 3 步？<br>
+③ 给三顶点求三角形面积，3×3 矩阵怎么摆、算完 <span class="m">det</span> 后干嘛？`,
+    a: `① 2×2 矩阵每行提一个 2：<span class="m">det(2<b>A</b>) = 2<sup>2</sup> det <b>A</b> = <b>12</b></span>（且 <span class="m">det(<b>AB</b>) = det <b>A</b> · det <b>B</b></span>）。<br>
+② 先算 <span class="m">det ≠ 0</span> → <b>主对角互换、副对角变号、整体乘 ${F("1","det")}</b>。<br>
+③ 三点各写一行、<b>第 3 列全补 1</b>，Sarrus 斜线法算完 <span class="m">det</span> 取绝对值乘 ${F("1","2")}：<span class="m">Area = </span>${F("1","2")}<span class="m">|det|</span>。`,
+    pitfall: "易错点：抄原题负号千万核对两遍（M1c 右上角 −3）；矩阵乘法必写全展开加减算式（红线 25）。"
+  },
+  {
+    id: "M8", subject: "maths", day: "12/22",
+    title: "高斯消元、Rank 判解 & 特征值公式",
+    q: `① 增广矩阵消成上三角，最后一行是 <code>[0  0  0 | -7]</code>：Rank 是几？叫 <code>inconsistent</code> 还是 <code>indeterminate</code>？（如果最后一行是 <code>[0  0  0 | 0]</code> 呢？）<br>
+② 盲默求 <b>eigenvalues</b> 和 <b>eigenvectors</b> 的两条核心公式！`,
+    a: `① 系数矩阵剩 2 个非零行 → <b>Rank = 2</b>；<code>0 = -7</code> 矛盾 → <b><code>inconsistent</code>（无解）</b>；全零行 <code>[0 0 0 | 0]</code> → <b><code>indeterminate</code>（无穷多解）</b>。<br>
+② 特征方程 <b><span class="m">det(<b>A</b> − <i>λ</i><b>I</b>) = 0</span></b>；特征向量 <b><span class="m">(<b>A</b> − <i>λ</i><b>I</b>)<b>X</b> = <b>0</b></span></b>（<span class="m"><i>k</i> ≠ 0</span>）。`,
+    pitfall: "易错点：高斯消元每步标行变换，避分数用交叉乘；回代完拿 5 秒代回原方程防漏抄系数（如 M3 的 +2z）！"
+  }
+];
+
+let savedMarks = {};
+try { savedMarks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
+
+const state = {
+  filter: "maths",
+  day: "all",
+  openSet: new Set(),
+  marks: savedMarks
+};
+
+function saveMarks() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.marks)); } catch {}
+}
+
+const deckEl = document.getElementById("deck");
+const emptyEl = document.getElementById("emptyState");
+const statusText = document.getElementById("statusText");
+const retryTab = document.getElementById("retryTab");
+const toggleAllBtn = document.getElementById("toggleAllBtn");
+const copyRetryBtn = document.getElementById("copyRetryBtn");
+
+function getVisibleCards() {
+  const order = { maths: 0, comp: 1 };
+  return CARDS.filter((c) => {
+    const subOk =
+      state.filter === "all" ||
+      (state.filter === "comp" && c.subject === "comp") ||
+      (state.filter === "maths" && c.subject === "maths") ||
+      (state.filter === "retry" && state.marks[c.id] === "retry");
+    const dayOk = state.day === "all" || c.day === state.day;
+    return subOk && dayOk;
+  }).sort((a, b) => order[a.subject] - order[b.subject]);
+}
+
+function render() {
+  deckEl.innerHTML = "";
+  let okCount = 0;
+  let retryIds = [];
+
+  for (const c of CARDS) {
+    if (state.marks[c.id] === "ok") okCount++;
+    if (state.marks[c.id] === "retry") retryIds.push(c.id);
+  }
+
+  retryTab.textContent = `🔁 没记住（${retryIds.length}）`;
+  statusText.innerHTML = `已掌握 <span class="summary-strong">${okCount}</span> / ${CARDS.length} ｜ 没记住 <span class="summary-strong">${retryIds.length}</span>${retryIds.length ? `（${retryIds.join(", ")}）` : ""}`;
+
+  const visibleCards = getVisibleCards();
+
+  for (const c of visibleCards) {
+    const isOpen = state.openSet.has(c.id);
+    const mark = state.marks[c.id] || "";
+
+    const card = document.createElement("div");
+    card.className = `flashcard${isOpen ? " open" : ""}${mark ? " status-" + mark : ""}`;
+    card.dataset.subject = c.subject;
+
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-meta">
+          <span class="pill ${c.subject}">${c.id}</span>
+          <span class="pill day">${c.day}</span>
+          <span class="card-title">${c.title}</span>
+        </div>
+        <span class="toggle-hint">${isOpen ? "再点收起 ▴" : "点卡片看答案 ▾"}</span>
+      </div>
+      <div class="question">${c.q}</div>
+      <div class="answer-box">
+        <div class="answer-label">✅ 参考答案与步骤</div>
+        <div>${c.a}</div>
+        <div class="pitfall">⚠️ ${c.pitfall}</div>
+        <div class="self-actions">
+          <div class="mark-group">
+            <button class="mark-btn ok${mark === "ok" ? " selected" : ""}" data-id="${c.id}" data-mark="ok">记住了 ✅</button>
+            <button class="mark-btn retry${mark === "retry" ? " selected" : ""}" data-id="${c.id}" data-mark="retry">没记住 🔁</button>
+          </div>
+          <span class="collapse-tip">点击卡片空白处可收起</span>
+        </div>
+      </div>
+    `;
+
+    card.addEventListener("click", (e) => {
+      if (e.target.closest(".mark-btn")) return;
+      if (state.openSet.has(c.id)) state.openSet.delete(c.id);
+      else state.openSet.add(c.id);
+      render();
+    });
+
+    card.querySelectorAll(".mark-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = btn.dataset.id;
+        const m = btn.dataset.mark;
+        if (state.marks[id] === m) delete state.marks[id];
+        else state.marks[id] = m;
+        saveMarks();
+        render();
+      });
+    });
+
+    deckEl.appendChild(card);
+  }
+
+  emptyEl.style.display = visibleCards.length === 0 ? "block" : "none";
+  const allOpen = visibleCards.length > 0 && visibleCards.every((c) => state.openSet.has(c.id));
+  toggleAllBtn.textContent = allOpen ? "全部收起" : "全部展开";
+}
+
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.filter = btn.dataset.filter;
+    render();
+  });
+});
+
+document.querySelectorAll(".day-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".day-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.day = btn.dataset.day;
+    render();
+  });
+});
+
+toggleAllBtn.addEventListener("click", () => {
+  const visibleCards = getVisibleCards();
+  const allOpen = visibleCards.length > 0 && visibleCards.every((c) => state.openSet.has(c.id));
+  for (const c of visibleCards) {
+    if (allOpen) state.openSet.delete(c.id);
+    else state.openSet.add(c.id);
+  }
+  render();
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  state.marks = {};
+  state.openSet.clear();
+  saveMarks();
+  render();
+});
+
+copyRetryBtn.addEventListener("click", async () => {
+  const retryList = CARDS.filter((c) => state.marks[c.id] === "retry")
+    .map((c) => `${c.id}（${c.title}）`);
+  if (retryList.length === 0) {
+    copyRetryBtn.textContent = "目前全记住啦 ✅";
+    setTimeout(() => { copyRetryBtn.textContent = "📋 复制没记住"; }, 1600);
+    return;
+  }
+  const text = `今晚睡前回忆卡以下几张没记住，请帮我补牢并记进学习档案：${retryList.join("、")}`;
+  try {
+    await navigator.clipboard.writeText(text);
+    copyRetryBtn.textContent = "已复制 ✅ 去粘贴吧";
+  } catch {
+    window.prompt("长按全选复制发给回忆卡聊天：", text);
+    copyRetryBtn.textContent = "已生成文本 ✅";
+  }
+  setTimeout(() => { copyRetryBtn.textContent = "📋 复制没记住"; }, 2000);
+});
+
+render();
+</script>
+</body>
+</html>
