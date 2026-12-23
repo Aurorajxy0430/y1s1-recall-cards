@@ -235,6 +235,26 @@
     color: #991b1b;
     font-size: 12.8px;
   }
+  .family-box {
+    margin-top: 8px;
+    padding: 8px 11px;
+    border-radius: 7px;
+    background: #eff6ff;
+    border-left: 3px solid #2563eb;
+    color: #1e3a8a;
+    font-size: 12.6px;
+    line-height: 1.68;
+  }
+  .flashcard[data-subject="maths"] .family-box {
+    background: #f0fdfa;
+    border-left-color: #0d9488;
+    color: #115e59;
+  }
+  .family-title {
+    font-weight: 700;
+    margin-bottom: 3px;
+    font-size: 12.2px;
+  }
 
   .self-actions {
     display: flex;
@@ -323,6 +343,8 @@
     .summary-bar { background: #172554; border-color: #1e3a8a; color: #cbd5e1; }
     .question pre, code, .answer-box { background: #1e293b; border-color: #334155; color: #f1f5f9; }
     .pitfall { background: rgba(220, 38, 38, 0.16); color: #fecaca; }
+    .family-box { background: rgba(37, 99, 235, 0.16); color: #bfdbfe; border-left-color: #60a5fa; }
+    .flashcard[data-subject="maths"] .family-box { background: rgba(13, 148, 136, 0.16); color: #99f6e4; border-left-color: #2dd4bf; }
     .pill.day { background: #1e293b; color: #cbd5e1; }
   }
 </style>
@@ -331,7 +353,7 @@
 <div class="wrap">
   <div class="hero">
     <h1>🌙 Y1S1 睡前脑内回忆卡（固定入口 · 持续追加）</h1>
-    <p>已覆盖 Phase 2：<b>12/20、12/21、12/22</b>（含 e<sup>x</sup> 与 ln 互化）｜ 点卡片看答案，再点一下收起，标记自动保存在本机浏览器。</p>
+    <p>已覆盖 Phase 2：<b>12/20、12/21、12/22</b>（含 e<sup>x</sup> 与 ln 互化＋<b>每张附「同家族一网打尽」防考试换题</b>）｜ 点卡片看答案，再点一下收起，标记自动保留。</p>
   </div>
 
   <div class="toolbar">
@@ -385,7 +407,10 @@ int b = 0;</pre>
     a: `① 有且仅有 <b>1 个</b> <code>main</code>。<br>
 ② <code>int a;</code> 里面是<b>随机垃圾值</b>（绝不是 0！）。<br>
 ③ <code>int a;</code> ＝ <b>declaration（变量声明）</b>；<code>int b = 0;</code> ＝ <b>initialisation（赋初值/初始化）</b>。`,
-    pitfall: "易错点：未初始化的局部变量绝不默认等于 0；变量名区分大小写（Sum != sum）。"
+    pitfall: "易错点：未初始化的局部变量绝不默认等于 0；变量名区分大小写（Sum != sum）。",
+    family: `<b>数据类型</b>：<code>int</code> 整数｜<code>float</code>/<code>double</code> 小数｜<code>char</code> 单字符（单引号 <code>'A'</code>）。<br>
+<b>变量命名硬规（identifier）</b>：只能用字母、数字、下划线 <code>_</code>；<b>不能数字开头</b>、禁空格、禁关键字（如 <code>int</code>/<code>return</code>）、区分大小写。<br>
+<b>常见英文词</b>：<code>declaration</code> 声明｜<code>initialisation</code> 赋初值｜<code>assignment</code> 赋值｜<code>syntax error</code> 语法错｜<code>logic error</code> 逻辑错。`
   },
   {
     id: "C2", subject: "comp", day: "12/20",
@@ -398,7 +423,10 @@ double y = (1/2) * x^2;</pre>
 ② 第 3 行藏了哪 <b>2 个经典坑</b>？`,
     a: `① <code>x</code> 等于 <b>5.5</b>！因为 <code>a</code> 和 <code>b</code> 都是 <code>int</code>，<code>5 / 2 == 2</code>（直接砍小数，不四舍五入）。<br>
 ② 第 3 行两坑：<code>(1/2)</code> 也是整数除法直接等于 <b>0</b>（应改 <code>0.5</code> 或 <code>1.0/2</code>）；<code>^</code> 在 C 里是<b>按位异或 XOR</b> 不是乘方，平方必须用 <code>pow(x, 2)</code> 或 <code>x * x</code>。`,
-    pitfall: "易错点：乘法不能省星号 *（bh 会被当成新变量名，必须写 b * h）。"
+    pitfall: "易错点：乘法不能省星号 *（bh 会被当成新变量名，必须写 b * h）。",
+    family: `<b>算术运算符（arithmetic operators）</b>：<code>+</code> 加（addition）｜<code>-</code> 减（subtraction）｜<code>*</code> 乘（multiplication）｜<code>/</code> 除（division，两 int 截断）｜<code>%</code> 取余（modulus，仅限整型）。<br>
+<b>复合赋值 &amp; 自增</b>：<code>total += x</code> 即 <code>total = total + x</code>（同理 <code>-=</code> <code>*=</code> <code>/=</code>）；<code>i++</code> 加 1、<code>i--</code> 减 1。<br>
+<b>数学库 <code>&lt;math.h&gt;</code></b>：<code>pow(x, n)</code> 乘方｜<code>sqrt(x)</code> 开方｜<code>fabs(x)</code> 浮点绝对值｜<code>sin/cos/exp/log</code>（<code>log</code> 是 ln，<code>log10</code> 是 lg）。`
   },
   {
     id: "C3", subject: "comp", day: "12/20",
@@ -409,7 +437,10 @@ B. scanf("%lf", &amp;temp);
 C. scanf("%f", &amp;temp);</pre>`,
     a: `选 <b>B. <code>scanf("%lf", &amp;temp);</code></b>。<br>
 读 <code>double</code> 必用 <code>%lf</code>，且普通变量必加内存门牌号 <code>&amp;</code>；从文本文件读对应函数是 <b><code>fscanf</code></b>。`,
-    pitfall: "易错点：printf 印 double 用 %f（默认 6 位小数），但 scanf 读 double 绝不能用 %f，必用 %lf！唯一不加 & 的是读字符串数组名。"
+    pitfall: "易错点：printf 印 double 用 %f（默认 6 位小数），但 scanf 读 double 绝不能用 %f，必用 %lf！唯一不加 & 的是读字符串数组名。",
+    family: `<b>格式占位符全家桶（format specifiers）</b>：<code>int</code> → <code>%d</code>｜<code>float</code> → <code>%f</code>｜<code>double</code> → <b>printf 用 <code>%f</code>（或 <code>%.2f</code> 控小数位）、scanf 必用 <code>%lf</code></b>｜<code>char</code> → <code>%c</code>｜字符串 <code>char s[]</code> → <code>%s</code>（<b>scanf 唯一不加 <code>&amp;</code></b>）。<br>
+<b>转义字符（escape）</b>：<code>\\n</code> 换行｜<code>\\t</code> 制表 Tab｜<code>%%</code> 打印百分号。<br>
+<b>键盘 vs 文件 I/O</b>：<code>printf</code>/<code>scanf</code> ↔ <code>fprintf</code>/<code>fscanf</code>；文件步骤 <code>FILE *fp = fopen("a.txt","r");</code>（<code>"r"</code>读 / <code>"w"</code>覆写 / <code>"a"</code>追加）→ 判 <code>fp == NULL</code> → 用完 <code>fclose(fp);</code>。`
   },
   {
     id: "C4", subject: "comp", day: "12/21",
@@ -418,7 +449,12 @@ C. scanf("%f", &amp;temp);</pre>`,
 ② 只在第 <b>5, 15, 25…</b> 行多换一行，选 <code>if (count % 5 == 0)</code> 还是 <code>if (count % 10 == 5)</code>？`,
     a: `① 用<b>取模运算符（<code>modulus operator</code>，即 <code>%</code>）</b>：<code>if (i % 2 == 1)</code> 或 <code>if (i % 2 != 0)</code>。<br>
 ② 选 <b><code>if (count % 10 == 5)</code></b>！`,
-    pitfall: "易错点：count % 5 == 0 会把 10, 20, 30 也算进去；而且绝不能偷懒写成 count == 5 || 15 || 25（单独的 15 恒真！）。"
+    pitfall: "易错点：count % 5 == 0 会把 10, 20, 30 也算进去；而且绝不能偷懒写成 count == 5 || 15 || 25（单独的 15 恒真！）。",
+    family: `<b>全部比较/逻辑运算符英文名（必背防换题！）</b>：<br>
+• <b>取模</b>：<code>%</code> = <code>modulus operator</code>（<code>odd</code> 奇数 <code>x%2 != 0</code>｜<code>even</code> 偶数 <code>x%2 == 0</code>｜<code>divisible by k</code> 整除 <code>x%k == 0</code>）。<br>
+• <b>关系运算符（relational）</b>：<code>==</code> equal to｜<code>!=</code> not equal to｜<code>&lt;</code> less than｜<code>&lt;=</code> less than or equal to｜<code>&gt;</code> greater than｜<code>&gt;=</code> greater than or equal to。<br>
+• <b>逻辑运算符（logical）</b>：<code>&amp;&amp;</code> logical AND（全真才真）｜<code>||</code> logical OR（一真即真）｜<code>!</code> logical NOT（真假翻转）。<br>
+• <b>C 真假规则</b>：<code>0</code> ＝ false（假），<b>任何非 0 数</b> ＝ true（真）。`
   },
   {
     id: "C5", subject: "comp", day: "12/21",
@@ -432,7 +468,12 @@ C. scanf("%f", &amp;temp);</pre>`,
 ② 读入 <code>menu</code> 的 <code>scanf</code> 应放 <code>do</code> 外面，还是位置①？`,
     a: `① 写 <b><code>menu != 5</code></b>（<code>while</code> 括号里永远是<b>继续条件</b>——不等于 5 就继续，等于 5 变假才退出！）。<br>
 ② 放<b>位置①（<code>do {</code> 里面且在 <code>switch</code> 之前）</b>，这样每轮先读新选项再分支。`,
-    pitfall: "易错点：do-while 至少执行 1 次，且末尾 while(...); 必须有分号 ; ！"
+    pitfall: "易错点：do-while 至少执行 1 次，且末尾 while(...); 必须有分号 ; ！",
+    family: `<b>三大循环对比全家桶</b>：<br>
+• <code>for (初值; 条件; 步长)</code>：已知循环次数最常用（<code>for</code> 头里是两个分号 <code>;</code>，末尾<b>绝不加分号</b>）。<br>
+• <code>while (条件)</code>：先判后做，条件一开始为假则<b>执行 0 次</b>。<br>
+• <code>do { ... } while (条件);</code>：先做后判，必执行 <b><code>at least once</code>（至少 1 次）</b>，适合 <code>menu-driven</code> 菜单循环。<br>
+<b>跳转 &amp; 高频题干词</b>：<code>break</code> 立即跳出当前循环｜<code>continue</code> 跳过本轮剩下语句直接下一轮｜<code>terminates</code> 终止｜<code>infinite loop</code> 死循环｜<code>nested loop</code> 嵌套循环。`
   },
   {
     id: "C6", subject: "comp", day: "12/21",
@@ -452,7 +493,11 @@ printf("%d\\n", x);</pre>`,
 ① <code>if (mode = 2)</code> 是<b>单等号</b>：先把 <code>mode</code> 改成 <code>2</code>，且非 0 为真直接进入 <code>if</code>；<br>
 ② 进入 <code>case 2:</code> 加 20，因<b>漏写 <code>break;</code></b> 顺着穿透执行 <code>case 3:</code> 再加 30 得 <b>50</b>，撞到 <code>break;</code> 才停！<br>
 ③ 每个 <code>case</code> 后<b>只能写单个固定常量（严禁 <code>&amp;&amp;</code> / <code>||</code>）</b>，<code>switch</code> 只认 <code>int</code> / <code>char</code>，<code>default</code> 兜底。`,
-    pitfall: "高频考法：考试常问 switch 哪条说法是 false → 盯紧「case 标签不能用 && 或 ||」！判等必须写双等号 ==。"
+    pitfall: "高频考法：考试常问 switch 哪条说法是 false → 盯紧「case 标签不能用 && 或 ||」！判等必须写双等号 ==。",
+    family: `<b>条件分支全家桶（selection / branching）</b>：<br>
+• <code>if / else if / else</code>：万能分支，可判断小数 <code>double</code>、范围（如 <code>x &gt;= 0 &amp;&amp; x &lt;= 10</code>），绝不能连写成 <code>0 &lt;= x &lt;= 10</code>！<br>
+• <code>switch (expr)</code>：表达式只能是 <code>int</code> 或 <code>char</code>（禁 <code>double</code> / 字符串）；每个 <code>case 常量:</code> 必须是单个常量（如 <code>case 'A':</code>、<code>case 2:</code>）；多条语句可不加大括号但要 <code>break;</code>；无匹配走 <code>default:</code>。<br>
+• <b>三元易混</b>：<code>=</code> assignment（赋值）vs <code>==</code> equality（判等）。`
   },
   {
     id: "C7", subject: "comp", day: "12/22",
@@ -465,7 +510,12 @@ for (k = 0; k &lt;= 6; k++)
 再答：① 存 10 个整数声明写 <code>[9]</code> 还是 <code>[10]</code>？② 3 行 4 列二维数组怎么声明？③ 电视频道号适不适合 <code>double</code> 数组？`,
     a: `两个 Bug：① 数组下标循环变量<b>必须是整型 <code>int k;</code></b>（不管数组装 int 还是 double，下标禁 double！）；② <code>nums[6]</code> 下标只有 <code>0..5</code>，必须改 <b><code>k &lt; 6</code></b> 防越界！<br>
 ① 声明写<b>总元素个数 <code>int array[10];</code></b>（放循环前）；② 先行后列 <b><code>int a[3][4];</code></b>；③ 频道号是纯整数，<b>不适合</b> <code>double</code>（该用 <code>int</code>）。`,
-    pitfall: "Q13 高频英文词：indexed data structure of same datatype（带下标同类型＝数组）；terminated by null character '\\0' 是字符串（string），不是所有数组！"
+    pitfall: "Q13 高频英文词：indexed data structure of same datatype（带下标同类型＝数组）；terminated by null character '\\0' 是字符串（string），不是所有数组！",
+    family: `<b>数组 &amp; 字符串家族速辨</b>：<br>
+• <b>一维数组</b>：<code>type a[N];</code> 合法下标 <code>0</code> 到 <code>N-1</code>（越界 out of bounds 极易考）；初始化 <code>int a[3] = {10, 20, 30};</code>。<br>
+• <b>二维数组</b>：<code>type m[rows][cols];</code>（先行后列，双层 <code>for</code> 外行内列遍历）。<br>
+• <b>字符串（string）</b>：本质是 <code>char</code> 数组，末尾自动带 <code>'\\0'</code>（null character），存 5 个字母至少要 <code>char s[6];</code>。<br>
+• <b>英文辨析</b>：<code>element</code> 元素｜<code>index / subscript</code> 下标｜<code>array size</code> 数组长度｜<code>same datatype</code> 同类型。`
   },
   {
     id: "C8", subject: "comp", day: "12/22",
@@ -482,7 +532,11 @@ int main(void) {
     a: `打印 <b><code>5 3</code></b>！<br>
 ① 函数内写了带类型的 <code>int rate = 20;</code> ＝ 新建局部同名变量（让局部 <code>x</code> 变 23），<b>不影响外面的全局 <code>rate = 5</code></b>；<br>
 ② <code>boost(val)</code> 默认是<b>值传递（传复印件）</b>，函数内改形参 <code>x</code> 不会改 <code>main</code> 里的 <code>val = 3</code>。`,
-    pitfall: "对比记忆：只有传入地址指针（如 add_ten(&c)）并在函数内用 *p 修改，才会真正改掉外部实参！"
+    pitfall: "对比记忆：只有传入地址指针（如 add_ten(&c)）并在函数内用 *p 修改，才会真正改掉外部实参！",
+    family: `<b>函数、作用域 &amp; 指针家族</b>：<br>
+• <b>函数三件套</b>：<code>prototype</code>（声明在 <code>main</code> 上方，末尾有 <code>;</code>）｜<code>definition</code>（函数体）｜<code>call</code>（调用）；<code>void</code> 表示无返回值/无参数。<br>
+• <b>作用域（scope）</b>：<code>local variable</code> 只在当前 <code>{ }</code> 内存活（同名会遮蔽全局）；<code>global variable</code> 定义在所有函数外，全文件共享。<br>
+• <b>传值 vs 传址</b>：<code>call-by-value</code> 传复印件（不改原变量）；<code>call-by-reference</code> 传地址 <code>&amp;x</code>（门牌号），函数收指针 <code>int *p</code> 并改 <code>*p</code>（改原件）。<b>数组名传参自带首地址</b>！`
   },
 
   // ================= MATHS (8) =================
@@ -493,7 +547,11 @@ int main(void) {
 ② 解出 ${F("<i>dP</i>","<i>dR</i><sub><i>L</i></sub>")} <span class="m">= 0</span> 得 <span class="m"><i>R</i><sub><i>L</i></sub> = <i>R</i><sub><i>s</i></sub></span> 后，还要写什么才能证明是极大值？`,
     a: `① 两边对 <span class="m"><i>x</i></span> 逐项求导：<span class="m"><i>xy</i></span> 用乘积法则得 <span class="m"><i>y</i> + <i>x</i></span>${F("<i>dy</i>","<i>dx</i>")}，<span class="m">−<i>y</i><sup>2</sup></span> 补乘得 <span class="m">−2<i>y</i></span>${F("<i>dy</i>","<i>dx</i>")}，右侧常数变 0，再移项提取 ${F("<i>dy</i>","<i>dx</i>")}。<br>
 ② 必须明确写出驻点<b>左侧（&gt; 0）与右侧（&lt; 0）</b>一阶导符号变化（<b>+→− 极大，−→+ 极小</b>）。`,
-    pitfall: "红线 9 & 12：先圈清对哪个变量求导、把物理常数当数字；指定 first derivative test 时严禁偷换二阶导！"
+    pitfall: "红线 9 & 12：先圈清对哪个变量求导、把物理常数当数字；指定 first derivative test 时严禁偷换二阶导！",
+    family: `<b>求导法则全家桶</b>：<br>
+• <b>乘积法则（Product Rule）</b>：<span class="m">(<i>uv</i>)' = <i>u</i>'<i>v</i> + <i>uv</i>'</span>；<b>商法则（Quotient Rule）</b>：<span class="m">(</span>${F("<i>u</i>","<i>v</i>")}<span class="m">)' = </span>${F("<i>u</i>'<i>v</i> − <i>uv</i>'","<i>v</i><sup>2</sup>")}。<br>
+• <b>链式法则（Chain Rule）</b>：外层求导 × 内层求导（隐函数对 <span class="m"><i>y</i></span> 求导补乘 ${F("<i>dy</i>","<i>dx</i>")} 就是链式法则）。<br>
+• <b>驻点（stationary point）判定两种方法</b>：一阶导变号（+→− 极大 / −→+ 极小 / 不变号＝拐点）；二阶导（<span class="m"><i>f</i>'' &lt; 0</span> 极大 / <span class="m"><i>f</i>'' &gt; 0</span> 极小 / <span class="m"><i>f</i>'' = 0</span> 退回一阶导）。`
   },
   {
     id: "M2", subject: "maths", day: "12/20",
@@ -501,7 +559,11 @@ int main(void) {
     q: `求 <span class="m">sin <i>x</i></span> 在 <span class="m"><i>x</i> = </span>${F("<i>π</i>","2")} 附近的 <b>first four terms</b> Taylor 展开：脑内过一遍套哪条公式、哪两处最易扣分？`,
     a: `竖列 <span class="m"><i>f</i>, <i>f</i>', <i>f</i>'', <i>f</i>'''</span> 并代入基点 <span class="m"><i>a</i> = </span>${F("<i>π</i>","2")}，套公式：<br>
 <span class="m"><i>f</i>(<i>a</i>) + <i>f</i>'(<i>a</i>)(<i>x</i>−<i>a</i>) + </span>${F("<i>f</i>''(<i>a</i>)","2!")}<span class="m">(<i>x</i>−<i>a</i>)<sup>2</sup> + </span>${F("<i>f</i>'''(<i>a</i>)","3!")}<span class="m">(<i>x</i>−<i>a</i>)<sup>3</sup></span>。`,
-    pitfall: "红线 21：每项里写 (x−a)^n 绝不写成 f(x)；别漏分母阶乘 n!；有限项近似写 ≈（写 = 须补 + …）。"
+    pitfall: "红线 21：每项里写 (x−a)^n 绝不写成 f(x)；别漏分母阶乘 n!；有限项近似写 ≈（写 = 须补 + …）。",
+    family: `<b>4 大常用 Maclaurin（a = 0）展开家族</b>：<br>
+• <span class="m"><i>e</i><sup><i>x</i></sup> = 1 + <i>x</i> + </span>${F("<i>x</i><sup>2</sup>","2!")}<span class="m"> + </span>${F("<i>x</i><sup>3</sup>","3!")}<span class="m"> + …</span><br>
+• <span class="m">sin <i>x</i> = <i>x</i> − </span>${F("<i>x</i><sup>3</sup>","3!")}<span class="m"> + </span>${F("<i>x</i><sup>5</sup>","5!")}<span class="m"> − …</span>（奇次交替）｜ <span class="m">cos <i>x</i> = 1 − </span>${F("<i>x</i><sup>2</sup>","2!")}<span class="m"> + </span>${F("<i>x</i><sup>4</sup>","4!")}<span class="m"> − …</span>（偶次交替）<br>
+• <span class="m">ln(1+<i>x</i>) = <i>x</i> − </span>${F("<i>x</i><sup>2</sup>","2")}<span class="m"> + </span>${F("<i>x</i><sup>3</sup>","3")}<span class="m"> − …</span>（<b>分母没有阶乘！</b>）｜小角近似：<span class="m">sin <i>x</i> ≈ <i>x</i>, cos <i>x</i> ≈ 1 − </span>${F("<i>x</i><sup>2</sup>","2")}。`
   },
   {
     id: "M3", subject: "maths", day: "12/21",
@@ -510,7 +572,11 @@ int main(void) {
 ② 看到 <span class="m">∫</span> ${F("<i>x</i> + 1","<i>x</i><sup>2</sup> − 3<i>x</i> + 2")} <span class="m"><i>dx</i></span>，怎么拆？积完结尾必写哪两个符号？`,
     a: `① 设 <span class="m"><i>u</i> = 2<i>x</i><sup>3</sup>−1</span> → 换 <span class="m"><i>dx</i></span> → <b>立刻换上下限（1 → 15）</b> → 积分代新上限减新下限。<br>
 ② 先验分子次 &lt; 分母次 → 分母分解为 <span class="m">(<i>x</i>−1)(<i>x</i>−2)</span>，设 ${F("<i>A</i>","<i>x</i>−1")} + ${F("<i>B</i>","<i>x</i>−2")} 去分母用<b>代零点法</b>秒求 <span class="m"><i>A</i>, <i>B</i></span> → 逐项套 <span class="m">ln</span>。`,
-    pitfall: "红线 15, 17, 18：定积分换元忘换限直接 0 分且严禁写 +C！不定积分部分分式绝不能漏绝对值 | | 和 +C！"
+    pitfall: "红线 15, 17, 18：定积分换元忘换限直接 0 分且严禁写 +C！不定积分部分分式绝不能漏绝对值 | | 和 +C！",
+    family: `<b>三大积分方法辨认全家桶</b>：<br>
+• <b>换元（Substitution）</b>：复合结构且外面能凑出内层导数（如 <span class="m"><i>x</i><sup>2</sup></span> 配 <span class="m"><i>x</i><sup>3</sup></span>），定积分换元必换限。<br>
+• <b>部分分式（Partial Fractions）</b>：分子次 ≥ 分母次必先长除；重根 <span class="m">(<i>x</i>−<i>a</i>)<sup>2</sup></span> 拆 ${F("<i>A</i>","<i>x</i>−<i>a</i>")} + ${F("<i>B</i>","(<i>x</i>−<i>a</i>)<sup>2</sup>")}；二次不可分拆 ${F("<i>Bx</i>+<i>C</i>","<i>x</i><sup>2</sup>+<i>k</i>")}。<br>
+• <b>分部积分（IBP）</b>：两类不同函数相乘（如 <span class="m"><i>x e</i><sup>3<i>x</i></sup></span>、<span class="m"><i>x</i> ln <i>x</i></span>），套 <span class="m">∫<i>u dv</i> = <i>uv</i> − ∫<i>v du</i></span>，选 <span class="m"><i>u</i></span> 口诀 <b>LIATE</b>（Log → Inverse trig → Algebraic → Trig → Exp）。`
   },
   {
     id: "M4", subject: "maths", day: "12/21",
@@ -520,7 +586,10 @@ int main(void) {
 ② 算出均方值 ${F("<i>V</i><sub>0</sub><sup>2</sup>","2")} 后，最后一步千万别手滑干嘛？`,
     a: `① 降幂公式：<span class="m">cos<sup>2</sup><i>θ</i> = </span>${F("1 + cos(2<i>θ</i>)","2")}（口诀：<b>余弦加、正弦减，角翻倍除 2</b>）。<br>
 ② 先标 <span class="m"><i>V</i><sub>RMS</sub><sup>2</sup> = </span> 算定积分、代 <span class="m"><i>T</i></span> 得 ${F("<i>V</i><sub>0</sub><sup>2</sup>","2")}，最后一步必<b>开平方根</b>：<span class="m"><i>V</i><sub>RMS</sub> = </span>${F("<i>V</i><sub>0</sub>","√2")}！`,
-    pitfall: "易错点：绝不能把 cos² 直接积成 cos³/3；算完均方值最后是开平方根，绝不是再平方！"
+    pitfall: `易错点：绝不能把 <span class="m">cos<sup>2</sup></span> 直接积成 ${F("cos<sup>3</sup>","3")}；算完均方值最后是开平方根，绝不是再平方！`,
+    family: `<b>三角恒等 &amp; Mean / RMS 家族</b>：<br>
+• <b>降幂双雄</b>：<span class="m">cos<sup>2</sup><i>θ</i> = </span>${F("1 + cos(2<i>θ</i>)","2")} ｜ <span class="m">sin<sup>2</sup><i>θ</i> = </span>${F("1 − cos(2<i>θ</i>)","2")} ｜ <span class="m">sin(2<i>θ</i>) = 2sin<i>θ</i>cos<i>θ</i></span>。<br>
+• <b>积分三兄弟对比</b>：面积 <span class="m">∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>f</i>(<i>x</i>)<i>dx</i></span>｜平均值（Mean）${F("1","<i>b</i>−<i>a</i>")}<span class="m">∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>f</i>(<i>x</i>)<i>dx</i></span>｜均方根（RMS）<span class="m">√(</span>${F("1","<i>T</i>")}<span class="m">∫<sub>0</sub><sup><i>T</i></sup> [<i>f</i>(<i>t</i>)]<sup>2</sup><i>dt</i>)</span>（先平方 → 求平均 → 开根号）。`
   },
   {
     id: "M5", subject: "maths", day: "12/21",
@@ -529,7 +598,11 @@ int main(void) {
 ② 看到 ${F("<i>dy</i>","<i>dx</i>")}<span class="m"> + 3<i>y</i> = 9<i>x</i></span>（<span class="m"><i>y</i>(0)=0</span>），积分因子 5 步口令是什么？代 <span class="m"><i>x</i>=0</span> 求 <span class="m"><i>C</i></span> 易踩什么坑？`,
     a: `① 换元 <span class="m"><i>u</i>=<i>mg</i>−<i>kv</i></span> 盯紧<b>负号 −${F("1","<i>k</i>")}</b>，合并 <span class="m">ln <i>A</i> − ln <i>B</i> = ln(</span>${F("<i>A</i>","<i>B</i>")}<span class="m">)</span> 取指数解 <span class="m"><i>v</i>(<i>t</i>)</span>；<span class="m"><i>t</i> → ∞</span> 时衰减项 <span class="m"><i>e</i><sup>−正数·<i>t</i></sup> → 0</span>。<br>
 ② <b>①首项化 1 认 <i>P</i> → ②算 I.F. → ③左右同乘 I.F. → ④左剥皮右积分 → ⑤连 <i>C</i> 一起除 I.F.</b>。`,
-    pitfall: "红线 27 & 28：代初值 x=0 时，所有 x（包括分母 e^(3x) → e^0 = 1）都要代，常数 C 绝不含 x！"
+    pitfall: "红线 27 & 28：代初值 x=0 时，所有 x（包括分母 e^(3x) → e^0 = 1）都要代，常数 C 绝不含 x！",
+    family: `<b>一阶 ODE 题型辨认 &amp; 英文词家族</b>：<br>
+• <b>能乘除分开 <span class="m"><i>y</i></span> 与 <span class="m"><i>x</i></span></b> → 分离变量（Separable），只在一侧写 <b>1 个 <code>+C</code></b>。<br>
+• <b>加减粘着分不开（形如 ${F("<i>dy</i>","<i>dx</i>")} + <i>P</i>(<i>x</i>)<i>y</i> = <i>Q</i>(<i>x</i>)）</b> → 积分因子 <span class="m">I.F. = <i>e</i><sup>∫<i>P</i>(<i>x</i>)<i>dx</i></sup></span>（求 I.F. 时不加 <code>+C</code>）。<br>
+• <b>高频题干词</b>：<code>general solution</code> 通解（保留 <i>C</i>）｜<code>particular solution</code> 特解（代初值算出 <i>C</i>）｜<code>initial condition</code> 初值条件｜<code>terminal velocity</code> 终速度（<span class="m"><i>t</i> → ∞</span>）。`
   },
   {
     id: "M6", subject: "maths", day: "12/21",
@@ -542,7 +615,11 @@ int main(void) {
 ① 划掉 ln 把右边举到 e 头顶：<span class="m"><i>x</i> = <b><i>e</i><sup>3</sup></b></span>；<br>
 ② 划掉 e 放下来、右边戴上 ln：<span class="m"><i>x</i> = <b>ln 5</b></span>；<br>
 ③ <span class="m">ln(1) = <b>0</b></span>，<span class="m">ln(<i>e</i>) = <b>1</b></span>，<span class="m">ln(<i>e</i><sup>5</sup>) = <b>5</b></span>。`,
-    pitfall: "高频应用：分离变量 ODE 合并出 ln(A/B) = -2t 后，用「去 ln 举头顶」立刻变 A/B = e^(-2t)！"
+    pitfall: `高频应用：分离变量 ODE 合并出 <span class="m">ln(</span>${F("<i>A</i>","<i>B</i>")}<span class="m">) = −2<i>t</i></span> 后，用「去 ln 举头顶」立刻变 ${F("<i>A</i>","<i>B</i>")}<span class="m"> = <i>e</i><sup>−2<i>t</i></sup></span>！`,
+    family: `<b>指数 &amp; 对数运算与微积分全家桶</b>：<br>
+• <b>拆合三律</b>：<span class="m">ln(<i>ab</i>) = ln <i>a</i> + ln <i>b</i></span>｜<span class="m">ln(</span>${F("<i>a</i>","<i>b</i>")}<span class="m">) = ln <i>a</i> − ln <i>b</i></span>｜<span class="m">ln(<i>a</i><sup><i>k</i></sup>) = <i>k</i> ln <i>a</i></span>。<br>
+• <b>互抵 &amp; 极限</b>：<span class="m"><i>e</i><sup>ln <i>u</i></sup> = <i>u</i></span>｜<span class="m"><i>e</i><sup>0</sup> = 1</span>｜<span class="m"><i>e</i><sup>−∞</sup> → 0</span>｜<span class="m"><i>e</i><sup><i>a</i>+<i>b</i></sup> = <i>e</i><sup><i>a</i></sup>·<i>e</i><sup><i>b</i></sup></span>。<br>
+• <b>求导积分</b>：<span class="m">(<i>e</i><sup><i>kx</i></sup>)' = <i>k e</i><sup><i>kx</i></sup></span>｜<span class="m">∫<i>e</i><sup><i>kx</i></sup><i>dx</i> = </span>${F("1","<i>k</i>")}<span class="m"><i>e</i><sup><i>kx</i></sup> + <i>C</i></span>｜<span class="m">(ln <i>x</i>)' = </span>${F("1","<i>x</i>")}｜<span class="m">∫</span>${F("1","<i>x</i>")}<span class="m"><i>dx</i> = ln|<i>x</i>| + <i>C</i></span>。`
   },
   {
     id: "M7", subject: "maths", day: "12/22",
@@ -553,7 +630,11 @@ int main(void) {
     a: `① 2×2 矩阵每行提一个 2：<span class="m">det(2<b>A</b>) = 2<sup>2</sup> det <b>A</b> = <b>12</b></span>（且 <span class="m">det(<b>AB</b>) = det <b>A</b> · det <b>B</b></span>）。<br>
 ② 先算 <span class="m">det ≠ 0</span> → <b>主对角互换、副对角变号、整体乘 ${F("1","det")}</b>。<br>
 ③ 三点各写一行、<b>第 3 列全补 1</b>，Sarrus 斜线法算完 <span class="m">det</span> 取绝对值乘 ${F("1","2")}：<span class="m">Area = </span>${F("1","2")}<span class="m">|det|</span>。`,
-    pitfall: "易错点：抄原题负号千万核对两遍（M1c 右上角 −3）；矩阵乘法必写全展开加减算式（红线 25）。"
+    pitfall: "易错点：抄原题负号千万核对两遍（M1c 右上角 −3）；矩阵乘法必写全展开加减算式（红线 25）。",
+    family: `<b>行列式 &amp; 矩阵性质全家桶</b>：<br>
+• <b>行列式 4 性质</b>（<span class="m"><i>n</i>×<i>n</i></span> 方阵）：<span class="m">det(<i>k</i><b>A</b>) = <i>k</i><sup><i>n</i></sup> det <b>A</b></span>｜<span class="m">det(<b>AB</b>) = det <b>A</b> · det <b>B</b></span>｜<span class="m">det(<b>A</b><sup><i>T</i></sup>) = det <b>A</b></span>｜<span class="m">det(<b>A</b><sup>−1</sup>) = </span>${F("1","det <b>A</b>")}。<br>
+• <b>关键术语</b>：<span class="m">det <b>A</b> = 0</span> ＝ <code>singular</code>（奇异矩阵，<b>无逆矩阵</b>）；<code>transpose</code> 转置（行变列）；<code>identity matrix</code> 单位阵 <b>I</b>。<br>
+• <b>矩阵乘法铁律</b>：<span class="m">(<i>m</i>×<i>p</i>)(<i>p</i>×<i>n</i>) = (<i>m</i>×<i>n</i>)</span>，且一般 <b><span class="m"><b>AB</b> ≠ <b>BA</b></span></b>（顺序绝对不能乱换！）。`
   },
   {
     id: "M8", subject: "maths", day: "12/22",
@@ -562,7 +643,12 @@ int main(void) {
 ② 盲默求 <b>eigenvalues</b> 和 <b>eigenvectors</b> 的两条核心公式！`,
     a: `① 系数矩阵剩 2 个非零行 → <b>Rank = 2</b>；<code>0 = -7</code> 矛盾 → <b><code>inconsistent</code>（无解）</b>；全零行 <code>[0 0 0 | 0]</code> → <b><code>indeterminate</code>（无穷多解）</b>。<br>
 ② 特征方程 <b><span class="m">det(<b>A</b> − <i>λ</i><b>I</b>) = 0</span></b>；特征向量 <b><span class="m">(<b>A</b> − <i>λ</i><b>I</b>)<b>X</b> = <b>0</b></span></b>（<span class="m"><i>k</i> ≠ 0</span>）。`,
-    pitfall: "易错点：高斯消元每步标行变换，避分数用交叉乘；回代完拿 5 秒代回原方程防漏抄系数（如 M3 的 +2z）！"
+    pitfall: "易错点：高斯消元每步标行变换，避分数用交叉乘；回代完拿 5 秒代回原方程防漏抄系数（如 M3 的 +2z）！",
+    family: `<b>方程组解的 3 种情形 &amp; 特征值验算家族</b>：<br>
+• <b>满秩</b>（无全零行，Rank = 未知数个数）→ <code>unique solution</code>（唯一解，回代求值）。<br>
+• <b>出现全零行 <code>[0 0 0 | 0]</code></b> → <code>indeterminate</code>（无穷多解，自由变量参数解）。<br>
+• <b>出现矛盾行 <code>[0 0 0 | 非0]</code></b> → <code>inconsistent</code>（无解，直接停笔下结论）。<br>
+• <b>特征值秒验双公式</b>：<span class="m"><i>λ</i><sub>1</sub> + <i>λ</i><sub>2</sub> = trace(<b>A</b>)</span>（主对角之和）且 <span class="m"><i>λ</i><sub>1</sub>·<i>λ</i><sub>2</sub> = det(<b>A</b>)</span>！`
   }
 ];
 
@@ -637,6 +723,7 @@ function render() {
         <div class="answer-label">✅ 参考答案与步骤</div>
         <div>${c.a}</div>
         <div class="pitfall">⚠️ ${c.pitfall}</div>
+        ${c.family ? `<div class="family-box"><div class="family-title">🔗 同家族一网打尽（防考试换题 / 改选项）</div><div>${c.family}</div></div>` : ""}
         <div class="self-actions">
           <div class="mark-group">
             <button class="mark-btn ok${mark === "ok" ? " selected" : ""}" data-id="${c.id}" data-mark="ok">记住了 ✅</button>
