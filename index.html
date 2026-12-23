@@ -112,31 +112,37 @@
   .collapse-btn:hover { background: #fecaca; }
   .swipe-nav {
     display: none;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 12px;
-    padding: 10px 12px;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 8px 12px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
   }
   .swipe-nav.show { display: flex; }
-  .nav-btn {
-    appearance: none;
-    border: 1px solid #cbd5e1;
-    background: #f8fafc;
-    color: #0f172a;
-    border-radius: 9px;
-    padding: 8px 14px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    min-width: 92px;
+  .swipe-dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
   }
-  .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .swipe-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    transition: all 0.18s;
+  }
+  .swipe-dot.active {
+    width: 22px;
+    background: #7c3aed;
+  }
+  .swipe-dot.ok { background: #16a34a; }
+  .swipe-dot.retry { background: #d97706; }
   .swipe-counter {
-    font-size: 13px;
+    font-size: 12.8px;
     font-weight: 700;
     color: #334155;
     text-align: center;
@@ -145,8 +151,6 @@
     font-size: 11.5px;
     font-weight: 500;
     color: #64748b;
-    display: block;
-    margin-top: 2px;
   }
   .floating-collapse {
     position: fixed;
@@ -195,6 +199,23 @@
     display: flex;
     flex-direction: column;
     gap: 11px;
+  }
+  .deck.swipe-mode {
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    align-items: flex-start;
+  }
+  .deck.swipe-mode::-webkit-scrollbar { display: none; }
+  .deck.swipe-mode .flashcard {
+    flex: 0 0 100%;
+    width: 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
   }
 
   .flashcard {
@@ -472,12 +493,11 @@
 
   <div class="deck" id="deck"></div>
   <div class="swipe-nav" id="swipeNav">
-    <button class="nav-btn" id="prevCardBtn">← 上一张</button>
+    <div class="swipe-dots" id="swipeDots"></div>
     <div class="swipe-counter">
-      <span id="swipePosText">1 / 8</span>
-      <span class="swipe-hint">手指左右滑动切卡 · 点卡片翻答案</span>
+      <span id="swipePosText">第 1 / 8 张</span>
+      <span class="swipe-hint"> · 直接左右滑动切卡，点卡片看/收答案</span>
     </div>
-    <button class="nav-btn" id="nextCardBtn">下一张 →</button>
   </div>
   <div class="empty-state" id="emptyState">当前筛选条件下没有卡片～ 切换一下学科或日期试试！</div>
   <button class="floating-collapse" id="floatingCollapseBtn">▴ 一键收起全部答案</button>
@@ -777,8 +797,7 @@ const expandAllBtn = document.getElementById("expandAllBtn");
 const floatingCollapseBtn = document.getElementById("floatingCollapseBtn");
 const copyRetryBtn = document.getElementById("copyRetryBtn");
 const swipeNav = document.getElementById("swipeNav");
-const prevCardBtn = document.getElementById("prevCardBtn");
-const nextCardBtn = document.getElementById("nextCardBtn");
+const swipeDots = document.getElementById("swipeDots");
 const swipePosText = document.getElementById("swipePosText");
 const modeSwipeBtn = document.getElementById("modeSwipeBtn");
 const modeListBtn = document.getElementById("modeListBtn");
@@ -833,7 +852,7 @@ function buildCardElement(c) {
     if (e.target.closest(".mark-btn")) return;
     if (state.openSet.has(c.id)) state.openSet.delete(c.id);
     else state.openSet.add(c.id);
-    render();
+    render(true);
   });
 
   card.querySelectorAll(".mark-btn").forEach((btn) => {
@@ -844,14 +863,26 @@ function buildCardElement(c) {
       if (state.marks[id] === m) delete state.marks[id];
       else state.marks[id] = m;
       saveMarks();
-      render();
+      render(true);
     });
   });
 
   return card;
 }
 
-function render() {
+function updateSwipeIndicator(visibleCards) {
+  if (!visibleCards.length) return;
+  const idx = Math.max(0, Math.min(state.index, visibleCards.length - 1));
+  const cur = visibleCards[idx];
+  swipePosText.textContent = `第 ${idx + 1} / ${visibleCards.length} 张（${cur.id}）`;
+  swipeDots.innerHTML = visibleCards.map((c, i) => {
+    const m = state.marks[c.id] || "";
+    return `<span class="swipe-dot${i === idx ? " active" : ""}${m ? " " + m : ""}"></span>`;
+  }).join("");
+}
+
+function render(preserveScroll = false) {
+  const prevScrollLeft = preserveScroll ? deckEl.scrollLeft : 0;
   deckEl.innerHTML = "";
   let okCount = 0;
   let retryIds = [];
@@ -863,6 +894,7 @@ function render() {
 
   modeSwipeBtn.classList.toggle("active", state.mode === "swipe");
   modeListBtn.classList.toggle("active", state.mode === "list");
+  deckEl.classList.toggle("swipe-mode", state.mode === "swipe");
 
   retryTab.textContent = `🔁 没记住（${retryIds.length}）`;
   statusText.innerHTML = `已掌握 <span class="summary-strong">${okCount}</span> / ${CARDS.length} ｜ 没记住 <span class="summary-strong">${retryIds.length}</span>${retryIds.length ? `（${retryIds.join(", ")}）` : ""}`;
@@ -880,40 +912,51 @@ function render() {
   if (state.index >= visibleCards.length) state.index = visibleCards.length - 1;
   if (state.index < 0) state.index = 0;
 
+  for (const c of visibleCards) {
+    deckEl.appendChild(buildCardElement(c));
+  }
+
+  const openCount = visibleCards.filter((c) => state.openSet.has(c.id)).length;
+
   if (state.mode === "swipe") {
-    const current = visibleCards[state.index];
-    deckEl.appendChild(buildCardElement(current));
     swipeNav.classList.add("show");
-    swipePosText.textContent = `第 ${state.index + 1} / ${visibleCards.length} 张（${current.id}）`;
-    prevCardBtn.disabled = state.index === 0;
-    nextCardBtn.disabled = state.index === visibleCards.length - 1;
-    floatingCollapseBtn.classList.remove("show");
     expandAllBtn.style.display = "none";
+    floatingCollapseBtn.classList.remove("show");
+    updateSwipeIndicator(visibleCards);
+    if (preserveScroll) {
+      deckEl.scrollLeft = prevScrollLeft;
+    } else {
+      const targetCard = deckEl.children[state.index];
+      if (targetCard) deckEl.scrollLeft = targetCard.offsetLeft;
+    }
   } else {
     swipeNav.classList.remove("show");
     expandAllBtn.style.display = "";
-    for (const c of visibleCards) {
-      deckEl.appendChild(buildCardElement(c));
-    }
-    const openCount = visibleCards.filter((c) => state.openSet.has(c.id)).length;
     floatingCollapseBtn.classList.toggle("show", openCount > 0);
     floatingCollapseBtn.textContent = `▴ 一键收起答案（${openCount}）`;
   }
 }
 
-function goCard(delta) {
-  const visibleCards = getVisibleCards();
-  const next = state.index + delta;
-  if (next < 0 || next >= visibleCards.length) return;
-  state.index = next;
-  state.openSet.delete(visibleCards[state.index].id);
-  render();
-}
-
 function collapseAllAnswers() {
   state.openSet.clear();
-  render();
+  render(true);
 }
+
+let scrollTimer = null;
+deckEl.addEventListener("scroll", () => {
+  if (state.mode !== "swipe") return;
+  if (scrollTimer) clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => {
+    const visibleCards = getVisibleCards();
+    if (!visibleCards.length) return;
+    const w = deckEl.clientWidth + 12;
+    const newIdx = Math.max(0, Math.min(visibleCards.length - 1, Math.round(deckEl.scrollLeft / w)));
+    if (newIdx !== state.index) {
+      state.index = newIdx;
+      updateSwipeIndicator(visibleCards);
+    }
+  }, 60);
+}, { passive: true });
 
 document.querySelectorAll(".tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -943,42 +986,27 @@ document.querySelectorAll(".mode-btn").forEach((btn) => {
   });
 });
 
-prevCardBtn.addEventListener("click", () => goCard(-1));
-nextCardBtn.addEventListener("click", () => goCard(1));
 collapseAllBtn.addEventListener("click", collapseAllAnswers);
 floatingCollapseBtn.addEventListener("click", collapseAllAnswers);
 
 expandAllBtn.addEventListener("click", () => {
   const visibleCards = getVisibleCards();
   for (const c of visibleCards) state.openSet.add(c.id);
-  render();
+  render(true);
 });
-
-// Touch swipe support in swipe mode (ignores horizontal scroll inside <pre>)
-let touchStartX = 0;
-let touchStartY = 0;
-let touchIgnore = false;
-deckEl.addEventListener("touchstart", (e) => {
-  if (state.mode !== "swipe" || e.touches.length !== 1) return;
-  touchIgnore = Boolean(e.target.closest("pre"));
-  touchStartX = e.touches[0].clientX;
-  touchStartY = e.touches[0].clientY;
-}, { passive: true });
-
-deckEl.addEventListener("touchend", (e) => {
-  if (state.mode !== "swipe" || touchIgnore || e.changedTouches.length !== 1) return;
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  const dy = e.changedTouches[0].clientY - touchStartY;
-  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-    if (dx < 0) goCard(1);
-    else goCard(-1);
-  }
-}, { passive: true });
 
 document.addEventListener("keydown", (e) => {
   if (state.mode !== "swipe") return;
-  if (e.key === "ArrowLeft") goCard(-1);
-  else if (e.key === "ArrowRight") goCard(1);
+  const visibleCards = getVisibleCards();
+  if (e.key === "ArrowLeft" && state.index > 0) {
+    state.index--;
+    deckEl.scrollTo({ left: deckEl.children[state.index].offsetLeft, behavior: "smooth" });
+    updateSwipeIndicator(visibleCards);
+  } else if (e.key === "ArrowRight" && state.index < visibleCards.length - 1) {
+    state.index++;
+    deckEl.scrollTo({ left: deckEl.children[state.index].offsetLeft, behavior: "smooth" });
+    updateSwipeIndicator(visibleCards);
+  }
 });
 
 document.getElementById("resetBtn").addEventListener("click", () => {
