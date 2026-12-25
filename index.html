@@ -409,6 +409,18 @@
     padding: 1px 3px 0 3px;
     white-space: nowrap;
   }
+  .sup-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: 0.42em;
+    font-family: "Times New Roman", "STIXGeneral", Georgia, serif;
+    font-size: 9.5px;
+    line-height: 0.98;
+    margin: 0 1px;
+  }
+  .sup-frac .num { border-bottom: 0.8px solid currentColor; padding: 0 2px; }
+  .sup-frac .den { padding: 0 2px; }
   .mat {
     display: inline-table;
     vertical-align: middle;
@@ -422,6 +434,42 @@
     line-height: 1.25;
   }
   .mat td { padding: 0 4px; text-align: center; }
+  .vec {
+    display: inline-block;
+    position: relative;
+    font-family: "Times New Roman", "STIXGeneral", Georgia, serif;
+    font-style: italic;
+    padding-top: 4px;
+    line-height: 1;
+  }
+  .vec::before {
+    content: "→";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    font-style: normal;
+    line-height: 1;
+  }
+  .hat {
+    display: inline-block;
+    position: relative;
+    font-family: "Times New Roman", "STIXGeneral", Georgia, serif;
+    font-style: italic;
+    padding-top: 4px;
+    line-height: 1;
+  }
+  .hat::before {
+    content: "^";
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-style: normal;
+    line-height: 1;
+  }
   .empty-state {
     display: none;
     padding: 24px;
@@ -456,15 +504,15 @@
 <div class="wrap">
   <div class="hero">
     <h1>🌙 Y1S1 睡前脑内回忆卡（固定入口 · 持续追加）</h1>
-    <p>已覆盖 Phase 2：<b>12/20、12/21、12/22</b>（含 e<sup>x</sup> 与 ln 互化＋<b>每张附「同家族一网打尽」防考试换题</b>）｜ 点卡片看答案，再点一下收起，标记自动保留。</p>
+    <p>已覆盖 Phase 2：<b>12/20、12/21、12/22、12/23</b>（含 e<sup>x</sup> 与 ln 互化＋<b>每张附「同家族一网打尽」防考试换题</b>）｜ 点卡片看答案，再点一下收起，标记自动保留。</p>
   </div>
 
   <div class="toolbar">
     <div class="row">
       <div class="tabs">
-        <button class="tab-btn active" data-filter="maths">📐 Maths（8张）</button>
-        <button class="tab-btn" data-filter="comp">💻 Computing（8张）</button>
-        <button class="tab-btn" data-filter="all">全部（16张）</button>
+        <button class="tab-btn active" data-filter="maths">📐 Maths（11张）</button>
+        <button class="tab-btn" data-filter="comp">💻 Computing（10张）</button>
+        <button class="tab-btn" data-filter="all">全部（21张）</button>
         <button class="tab-btn" data-filter="retry" id="retryTab">🔁 没记住（0）</button>
       </div>
       <div class="controls">
@@ -482,6 +530,7 @@
         <button class="day-btn" data-day="12/20">12/20</button>
         <button class="day-btn" data-day="12/21">12/21</button>
         <button class="day-btn" data-day="12/22">12/22</button>
+        <button class="day-btn" data-day="12/23">12/23</button>
       </div>
     </div>
   </div>
@@ -505,6 +554,9 @@
 
 <script>
 const F = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const SF = (n, d) => `<span class="sup-frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const V = (s) => `<span class="vec">${s}</span>`;
+const H = (s) => `<span class="hat">${s}</span>`;
 const STORAGE_KEY = "y1s1_bedtime_recall_marks_v1";
 
 const CARDS = [
@@ -763,6 +815,93 @@ int main(void) {
 • <b>出现全零行 <code>[0 0 0 | 0]</code></b> → <code>indeterminate</code>（无穷多解，自由变量参数解）。<br>
 • <b>出现矛盾行 <code>[0 0 0 | 非0]</code></b> → <code>inconsistent</code>（无解，直接停笔下结论）。<br>
 • <b>特征值秒验双公式</b>：<span class="m"><i>λ</i><sub>1</sub> + <i>λ</i><sub>2</sub> = trace(<b>A</b>)</span>（主对角之和）且 <span class="m"><i>λ</i><sub>1</sub>·<i>λ</i><sub>2</sub> = det(<b>A</b>)</span>！`
+  },
+  {
+    id: "M9", subject: "maths", day: "12/23",
+    title: "向量手写箭头、单位向量与位移做功",
+    q: `已知力 ${V("F")} = 2${V("i")} − 2${V("j")} + 4${V("k")} 把物体从点 A(−5, 7, −11) 移到点 B(−1, 5, −7)：<br>
+① 求单位向量 ${H("v")} 时，长度该写 ${V("v")} = 7 还是 |${V("v")}| = 7？<br>
+② 位移 Δ${V("r")} 用谁减谁？手写格式要不要用逗号横排？<br>
+③ 做功公式是 ${V("F")} · Δ${V("r")}（点积）还是 ${V("F")} × Δ${V("r")}（叉积）？`,
+    a: `① 必须加绝对值竖杠写 <b>|${V("v")}| = 7</b>（向量不能等于纯数字！），单位向量 ${H("v")} = ${F(V("v"), "|" + V("v") + "|")}。<br>
+② <b>终点减起点 Δ${V("r")} = ${V("B")} − ${V("A")}</b>；手写向量一律用带箭头的 ${V("i")},${V("j")},${V("k")}（或竖排列向量），不用带逗号的横排坐标！<br>
+③ 做功是<b>点积 <i>W</i> = ${V("F")} · Δ${V("r")}</b>（得纯数字标量，无箭头；绝不能写成叉号 ×！）。`,
+    pitfall: "手写铁律：向量手写必加顶箭头，标量（长度、做功、点积结果）和复数虚数单位 j 绝对不加箭头！",
+    family: `<b>向量基础 &amp; 求导夹角全家桶</b>：<br>
+• <b>模长</b>：|${V("v")}| = √(<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> + <i>z</i><sup>2</sup>)｜<b>夹角</b>：cos <i>θ</i> = ${F(V("a") + " · " + V("b"), "|" + V("a") + "||" + V("b") + "|")}（垂直条件：${V("a")} · ${V("b")} = 0）。<br>
+• <b>向量对时间求导</b>：${V("v")} = ${F("d" + V("r"), "dt")}，${V("a")} = ${F("d" + V("v"), "dt")} —— <b>先求完导，最后再代 <i>t</i> = 1</b>，${V("i")},${V("j")},${V("k")} 当固定方向标签原样照抄！`
+  },
+  {
+    id: "M10", subject: "maths", day: "12/23",
+    title: "3×3 叉积、力矩顺序 & 5 秒点积验算",
+    q: `题目先给力 ${V("F")} = 10${V("i")} − ${V("j")} + 2${V("k")} N，再给位置 ${V("r")} = 2${V("i")} − 3${V("j")} + 5${V("k")} m，求绕原点力矩 ${V("M")}：<br>
+① 3×3 行列式里第 2 行和第 3 行谁在前、谁在后？<br>
+② 展开时哪一列前面自带负号？单位怎么写？<br>
+③ 算完怎么用 <b>5 秒验算</b>揪出像 50−4=45 这样的口算小滑步？`,
+    a: `① 公式永远是 <b>${V("M")} = ${V("r")} × ${V("F")}</b>：<b>第 2 行必放 ${V("r")}，第 3 行必放 ${V("F")}</b>（放反全变号！）。<br>
+② 符号棋盘 <b>＋ − ＋</b>，中间 <b>−${V("j")}(⋯) 自带负号</b>；单位写 <b>N m</b>（大 N 小 m）。<br>
+③ <b>5 秒点积验算</b>：叉积垂直于原向量，算 <b>${V("r")} · ${V("M")} 是否等于 0</b>（不等于 0 立刻报警有错！）。`,
+    pitfall: "红线 26：叉积在考场必须把完整 3×3 行列式写进正稿，所有负号项加括号；抄原题负号别写太浅漏看！",
+    family: `<b>叉积 3 大高频工程应用家族</b>：<br>
+• <b>力矩（Moment / Torque）</b>：${V("M")} = ${V("r")} × ${V("F")}（单位 N m，位置在前力在后）。<br>
+• <b>安培力（Force on conductor）</b>：${V("F")} = ${V("J")} × ${V("B")}（电流反方向 ⇒ 力也反方向）。<br>
+• <b>几何应用</b>：求同时垂直于两向量的法向量 → 直接算 ${V("a")} × ${V("b")}（单位法向量再除模长）；平行四边形面积 = |${V("a")} × ${V("b")}|，三角形面积 = ${F("1","2")}|${V("a")} × ${V("b")}|。`
+  },
+  {
+    id: "M11", subject: "maths", day: "12/23",
+    title: "棣莫弗求 n 次根、复数象限负角 & 指数除法",
+    q: `① 解 <span class="m"><i>Z</i><sup>4</sup> = 2√3 + 2<i>j</i></span> 化指数形式时，幅角要加 <code>+ kπ</code> 还是 <code>+ 2kπ</code>？画 Argand 图横纵轴标什么？<br>
+② 把 <span class="m"><i>z</i> = √3 − <i>j</i></span> 化成 <span class="m"><i>r e</i><sup><i>jθ</i></sup></span>，它在第几象限？幅角 <i>θ</i> 是正还是负？<br>
+③ 怎么算 ${F("70<i>e</i><sup><i>j</i></sup>" + SF("π","4"), "100<i>e</i><sup><i>j</i></sup>" + SF("5π","6"))}？`,
+    a: `① 整圈是 360° = <b>+ 2<i>k</i>π</b>（<i>k</i>=0,1,2,3，漏写 2 会只剩半圈！）；除 4 后步长 ${F("2π","4")} = ${F("π","2")} = ${F("12π","24")}，4 个根在半径 √2 的圆上呈 <b>90° 十字对称</b>；Argand 图横轴 <b><code>Re</code></b>、纵轴 <b><code>Im</code></b>。<br>
+② <span class="m"><i>x</i> = √3 &gt; 0, <i>y</i> = −1 &lt; 0</span> → <b>第四象限（Q4）</b>，<i>r</i> = √(3+1) = <b>2</b>，锐角 ${F("π","6")}，第四象限取负得 <b><i>z</i> = 2<i>e</i><sup>−<i>j</i></sup>${SF("π","6")}</b>。<br>
+③ <b>前面相除、指数相减</b>：${F("70","100")} = 0.7，通分 ${F("3π","12")} − ${F("10π","12")} = −${F("7π","12")} ⇒ <b>0.7<i>e</i><sup>−<i>j</i></sup>${SF("7π","12")}</b>（绝不漏 <i>j</i>！）。`,
+    pitfall: "必记区分：复数虚数单位 j 绝对不加箭头！画 Argand 图要标 Re/Im 轴、圆半径、各根位置与角度。",
+    family: `<b>复数四大象限幅角 &amp; 指数运算全家桶</b>：<br>
+• <b>先画简图定象限</b>（设锐角 <i>α</i> = arctan ${F("|<i>y</i>|","|<i>x</i>|")}）：Q1 → <i>+α</i>｜Q2 → <i>π − α</i>｜Q3 → <i>−(π − α)</i>｜Q4 → <b><i>−α</i></b>。<br>
+• <b>指数乘除乘方</b>：乘法模长乘、角相加；除法模长除、角相减；乘方 <span class="m">(<i>r e</i><sup><i>jθ</i></sup>)<sup><i>n</i></sup> = <i>r</i><sup><i>n</i></sup><i>e</i><sup><i>jnθ</i></sup></span>。<br>
+• <b>欧拉公式互转</b>：<span class="m"><i>e</i><sup><i>jθ</i></sup> = cos <i>θ</i> + <i>j</i> sin <i>θ</i></span>（记特殊角：<i>e</i><sup>−<i>j</i>π</sup> = −1，<i>e</i><sup><i>j</i></sup>${SF("π","2")} = <i>j</i>）。`
+  },
+  {
+    id: "C9", subject: "comp", day: "12/23",
+    title: "字符串 0 下标、strlen vs sizeof & '\\0' 循环停点",
+    q: `看下面两段代码，脑内秒答 3 问：
+<pre>char t[9] = "hi";
+char s[]  = "ok";
+for (i = 0; s[i] != '\\0'; i++) { ... }</pre>
+① <code>strlen(t)</code> 和 <code>sizeof t</code> 分别是几？<br>
+② <code>for</code> 循环刚结束时，<code>i</code> 停在几？<br>
+③ 复制字符串和判两字符串相等，分别用什么函数（禁 <code>=</code> / <code>==</code>）？`,
+    a: `① <code>strlen(t)</code> = <b>2</b>（只数有效字母，不算 <code>'\\0'</code>）；<code>sizeof t</code> = <b>9</b>（声明开的整块容量 <code>[9]</code>）。<br>
+② <code>i</code> 停在 <b>2</b>（<code>s[0]='o', s[1]='k', s[2]='\\0'</code>，撞到 <code>'\\0'</code> 就停，永远正好等于字母个数！）。<br>
+③ 复制必用 <b><code>strcpy(dest, src);</code></b>；判等必用 <b><code>strcmp(s1, s2) == 0</code></b>（相等返 <b>0</b>，不是 1！）。`,
+    pitfall: "高频坑：别把总格数（如 \"cat\" 占 4 格）当成 '\\0' 下标（3 号格）！字符串函数在自定义函数内部完全可以正常调用。",
+    family: `<b><code>&lt;string.h&gt;</code> 课堂 7 大函数全家桶</b>：<br>
+• <code>strlen(s)</code> 字母数（不含 <code>'\\0'</code>）｜<code>strcpy(dest, src)</code> 覆盖复制（目标在左）｜<code>strcat(dest, src)</code> 末尾拼接。<br>
+• <code>strcmp(s1, s2)</code> 按 ASCII 逐位比（<b>相等返回 <code>0</code></b>，区分大小写）。<br>
+• <code>strchr(s, ch)</code> 找单字符返回指针｜<code>strstr(s, sub)</code> 找子串返回指针｜<code>strcspn(s1, s2)</code> 遇指定字符前长度。<br>
+• <b>安全读整行</b>：<code>fgets(buf, len, stdin)</code>（含空格防溢出），<code>scanf("%s", s)</code> 遇空格停且不加 <code>&amp;</code>。`
+  },
+  {
+    id: "C10", subject: "comp", day: "12/23",
+    title: "数组传参（改真格子） vs 普通变量值传递（复印件）",
+    q: `下面程序最后打印几？如果把函数改成传普通变量 <code>void change(int x) { x += 2; }</code> 呢？
+<pre>void change(int arr[]) { arr[1] += 2; }
+int main(void) {
+    int a[3] = {1, 5, 3};
+    change(a);
+    printf("%d\\n", a[1]);
+    return 0;
+}</pre>`,
+    a: `打印 <b>7</b>！<br>
+• <b>传数组（带方括号 <code>int arr[]</code>）</b>：电脑直接交出<b>同一排真格子</b>（只是在函数里临时叫 <code>arr</code>），改 <code>arr[1]</code> 会真把 <code>main</code> 里的 <code>a[1]</code> 从 5 改成 <b>7</b>！<br>
+• <b>传普通单个变量（<code>int x</code>）</b>：默认值传递（发复印件），函数里改 <code>x</code> 不会改外面原变量（依然是 5）！`,
+    pitfall: "别忘了数组下标从 0 数起：a[0]=1、a[1]=5、a[2]=3，先找准改的是哪一格再加减！",
+    family: `<b>C 语言 3 种传参方式终极对照</b>：<br>
+• <b>普通变量 <code>void f(int x)</code></b>：传复印件 → <b>不改</b>外部变量。<br>
+• <b>数组参数 <code>void f(int arr[], int n)</code></b>：传首地址（同一排真格子）→ <b>直接改</b>外部原数组元素。<br>
+• <b>指针参数 <code>void f(int *p)</code> + 调用 <code>f(&amp;x)</code></b>：传门牌号，内部改 <code>*p</code> → <b>直接改</b>外部普通变量。<br>
+• <b>函数原型（prototype）</b>：定义在 <code>main</code> 下方时，上方必放原型且<b>末尾加分号 <code>;</code></b>。`
   }
 ];
 
