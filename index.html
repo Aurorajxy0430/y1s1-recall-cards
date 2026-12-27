@@ -504,15 +504,15 @@
 <div class="wrap">
   <div class="hero">
     <h1>🌙 Y1S1 睡前脑内回忆卡（固定入口 · 持续追加）</h1>
-    <p>已覆盖 Phase 2：<b>12/20、12/21、12/22、12/23、12/24</b>（含<b>高频公式盲默加强版</b>＋每张附「同家族一网打尽」）｜ 点卡片看答案，再点一下收起，标记自动保留。</p>
+    <p>已覆盖 Phase 2：<b>12/20、12/21、12/22、12/23、12/24、12/26</b>（含<b>高频公式盲默加强版</b>＋每张附「同家族一网打尽」）｜ 点卡片看答案，再点一下收起，标记自动保留。</p>
   </div>
 
   <div class="toolbar">
     <div class="row">
       <div class="tabs">
-        <button class="tab-btn active" data-filter="maths">📐 Maths（14张）</button>
-        <button class="tab-btn" data-filter="comp">💻 Computing（12张）</button>
-        <button class="tab-btn" data-filter="all">全部（26张）</button>
+        <button class="tab-btn active" data-filter="maths">📐 Maths（16张）</button>
+        <button class="tab-btn" data-filter="comp">💻 Computing（15张）</button>
+        <button class="tab-btn" data-filter="all">全部（31张）</button>
         <button class="tab-btn" data-filter="retry" id="retryTab">🔁 没记住（0）</button>
       </div>
       <div class="controls">
@@ -532,6 +532,7 @@
         <button class="day-btn" data-day="12/22">12/22</button>
         <button class="day-btn" data-day="12/23">12/23</button>
         <button class="day-btn" data-day="12/24">12/24</button>
+        <button class="day-btn" data-day="12/26">12/26</button>
       </div>
     </div>
   </div>
@@ -991,6 +992,94 @@ printf("%d %d\\n", a, b);</pre>`,
 • <code>&amp;x</code> ＝ <code>address of</code>（门牌号）；<code>*p</code> ＝ <code>contents of / indirection / dereference</code>（里面的值）。<br>
 • 声明 <code>int *p = &amp;a;</code> 里 <code>*</code> 只说明 <code>p</code> 是指针；后面单独写 <code>*p</code> 才是开门读写内容。<br>
 • 字符指针经典追踪：<code>char *pc = &amp;s[0]; pc++; (*pc)++;</code> → 先跳到第 2 个字母 <code>'e'</code>，再把 <code>'e'</code> 变成 <code>'f'</code>！`
+  },
+  {
+    id: "M15", subject: "maths", day: "12/26",
+    title: "【公式盲默】非零基点 Taylor（a 版）& 链式/相位证明",
+    q: `不翻笔记，脑内完整默出下面 3 条公式 ＋ 2 个英文词：<br>
+① 以 <b><code>base point</code> <i>x</i> = <i>a</i></b> 为展开基点的 <b>Taylor 展开公式</b>（到二阶）是什么？<br>
+② 指数复合求导 <span class="m">${F("<i>d</i>","<i>dx</i>")}(<i>e</i><sup><i>ax</i></sup>) = ?</span>（遇到 <span class="m"><i>e</i><sup>${SF("<i>V</i>","<i>V</i><sub><i>T</i></sub>")}</sup></span> 对 <i>V</i> 求两次导，前面多出什么系数？）<br>
+③ <code>derive</code> 是什么意思？把 <span class="m">−sin(<i>ωt</i>)</span> 代入 <span class="m">sin <i>θ</i> = cos(${F("<i>π</i>","2")} − <i>θ</i>)</span> 第一步先怎么变号？`,
+    a: `① <b><i>f</i>(<i>x</i>) ≈ <i>f</i>(<i>a</i>) + <i>f</i>'(<i>a</i>)(<i>x</i> − <i>a</i>) + ${F("<i>f</i>''(<i>a</i>)","2!")}(<i>x</i> − <i>a</i>)<sup>2</sup></b>（若写 <i>x</i> = <i>a</i> + <i>h</i>，则 <i>x</i> − <i>a</i> = <i>h</i>）。<br>
+② <b>${F("<i>d</i>","<i>dx</i>")}(<i>e</i><sup><i>ax</i></sup>) = <i>a e</i><sup><i>ax</i></sup></b>；对 <span class="m"><i>e</i><sup>${SF("<i>V</i>","<i>V</i><sub><i>T</i></sub>")}</sup></span> 每求一次导多乘一个 <b>${F("1","<i>V</i><sub><i>T</i></sub>")}</b>（二阶导多乘 ${F("1","<i>V</i><sub><i>T</i></sub><sup>2</sup>")}）。<br>
+③ <code>derive</code> ＝ <b>推导</b>；先用奇函数变号 <b>−sin(<i>ωt</i>) = sin(−<i>ωt</i>)</b>，再代 <i>θ</i> = −<i>ωt</i> 得 <b>cos(${F("<i>π</i>","2")} − (−<i>ωt</i>)) = cos(<i>ωt</i> + ${F("<i>π</i>","2")})</b>！`,
+    pitfall: "考场书写两红线：① 乘负数必套括号 C V_c ω(−sin(ωt))，不然像减号；② Show that 证明要把代入恒等式的中间一步写全，截断展开用 ≈ 或补 +⋯！",
+    family: `<b>Taylor vs Maclaurin &amp; 工程求导高频词家族</b>：<br>
+• <b>Maclaurin 只是 Taylor 特例（<i>a</i> = 0）</b>：<i>f</i>(<i>x</i>) ≈ <i>f</i>(0) + <i>f</i>'(0)<i>x</i> + ${F("<i>f</i>''(0)","2!")}<i>x</i><sup>2</sup>。<br>
+• <b>嵌套链式法则</b>：从外到内逐层求导连乘；直接保留 <code>exp(⋯)</code> 写法比全挤在右上角更防括号写错！<br>
+• <b>必认高频词</b>：<code>base point</code> 展开基点｜<code>derive</code> 推导｜<code>in terms of</code> 用某字母表达｜<code>up to and including v²</code> 展开到并含 <i>v</i>² 项。`
+  },
+  {
+    id: "M16", subject: "maths", day: "12/26",
+    title: "【公式盲默】工程负幂定积分、长度 l 防眼花 & 量纲自检",
+    q: `不翻笔记，脑内秒答下面 3 问：<br>
+① 把 <span class="m">${F("1","<i>V</i><sup>" + SF("5","3") + "</sup>")}</span> 改写后求定积分，先变成什么幂？积分后的系数和指数各是多少？（要写 <code>+C</code> 吗？）<br>
+② 算完 <span class="m"><i>K</i><sub>1</sub> = <i>p</i><sub><i>C</i></sub><i>V</i><sub><i>C</i></sub><sup>${SF("5","3")}</sup></span> 乘以 <span class="m"><i>V</i><sub><i>C</i></sub><sup>−${SF("2","3")}</sup></span>，同底数幂相乘指数怎么算？<br>
+③ 看到积分上限是长度斜体 <i>l</i>（如 <span class="m">∫<sub>0</sub><sup><i>l</i></sup></span>），手写怎么防看成数字 1？算完转动惯量 <i>I</i> 怎么用 <b>量纲</b> 1 秒自检？`,
+    a: `① 改写为 <b><i>V</i><sup>−${SF("5","3")}</sup></b>；套幂积分公式 <span class="m">∫<i>x</i><sup><i>n</i></sup><i>dx</i> = ${F("<i>x</i><sup><i>n</i>+1</sup>","<i>n</i>+1")}</span>（<i>n</i> ≠ −1）：指数 +1 得 <b>−${SF("2","3")}</b>，除以 −${F("2","3")} 即乘 <b>−${F("3","2")}</b> → <b>−${F("3","2")}<i>V</i><sup>−${SF("2","3")}</sup></b>（<b>定积分严禁写 +C</b>！）。<br>
+② <b>同底数幂相乘指数相加</b>：${F("5","3")} + (−${F("2","3")}) = <b>1</b> ⇒ 约成 <b><i>p</i><sub><i>C</i></sub><i>V</i><sub><i>C</i></sub></b>！<br>
+③ 手写长度 <i>l</i> 一律画弯钩花体 <b><i>ℓ</i></b>；转动惯量量纲必为 <b>纯数字 × <i>Ml</i><sup>2</sup></b>（若分子出现 <i>l</i><sup>2</sup>、<i>l</i>、纯数字相加，1 秒报警抄错上限！）。`,
+    pitfall: "手写细节：分数指数里的负号 −2/3 写长一点拉开，别紧贴字母被阅卷老师漏看；两段定积分相减必须加中括号防漏变号！",
+    family: `<b>工程定积分 4 条万能保命公式</b>：<br>
+• 负指数改写：${F("1","<i>x</i><sup><i>n</i></sup>")} = <i>x</i><sup>−<i>n</i></sup>｜根号改写：√<i>x</i> = <i>x</i><sup>${SF("1","2")}</sup>｜指数相乘：<i>x</i><sup><i>p</i></sup>·<i>x</i><sup><i>q</i></sup> = <i>x</i><sup><i>p</i>+<i>q</i></sup>。<br>
+• 幂积分：<span class="m">∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>c x</i><sup><i>n</i></sup><i>dx</i> = <i>c</i>[${F("<i>x</i><sup><i>n</i>+1</sup>","<i>n</i>+1")}]<sub><i>a</i></sub><sup><i>b</i></sup></span>（上界减下界必套括号，绝不加 <code>+C</code>）。<br>
+• 展开平方别漏中间项：(1 − ${F("<i>x</i>","<i>l</i>")})<sup>2</sup> = 1 − ${F("2<i>x</i>","<i>l</i>")} + ${F("<i>x</i><sup>2</sup>","<i>l</i><sup>2</sup>")}。`
+  },
+  {
+    id: "C13", subject: "comp", day: "12/26",
+    title: "区间外 outside（||）、逻辑取反 ! & 互斥分支 else if",
+    q: `脑内秒答下面 3 题（盯紧高频英文词！）：<br>
+① 整数 <code>n</code> 在闭区间 <code>[12, 20]</code> <b><code>outside</code>（外面）</b>，C 条件怎么写？（用 <code>&amp;&amp;</code> 还是 <code>||</code>？带不带 <code>=</code>？）<br>
+② <code>int n = 6; printf("%d", !(n &lt; 6));</code> 打印几？如果改成 <code>!(10 &gt; 5)</code> 呢？<br>
+③ 两句独立 <code>if</code> 想变成 <b><code>mutually exclusive</code>（互斥，只执行其一）</b>，第二个 <code>if</code> 改成什么？`,
+    a: `① <b><code>n &lt; 12 || n &gt; 20</code></b>！闭区间含端点 12 和 20（都在里面），所以外面<b>不带等号</b>，且只能「小于 12 <b>或</b> 大于 20」用 <b><code>||</code></b>。<br>
+② <code>!</code> 是<b>反话开关</b>：<code>6 &lt; 6</code> 为假 <code>0</code> ⇒ <code>!0</code> = <b><code>1</code></b>；<code>10 &gt; 5</code> 为真 <code>1</code> ⇒ <code>!1</code> = <b><code>0</code></b>！<br>
+③ 把第二个 <code>if</code> 改成 <b><code>else if</code></b>（前面成立直接跳过后面；绝不能改成 <code>while</code>，会变无限死循环！）。`,
+    pitfall: "读题红线：千万别把 outside 看成 inside！看到 mutually exclusive 立刻反应「二选一 ⇒ else if」！",
+    family: `<b>C 逻辑运算符 &amp; 分支对照全家桶</b>：<br>
+• <b>区间内（inside [12, 20]）</b>：<code>n &gt;= 12 &amp;&amp; n &lt;= 20</code>（用 <b><code>&amp;&amp;</code></b>，严禁数学连写 <code>12 &lt;= n &lt;= 20</code>！）。<br>
+• <b>区间外（outside [12, 20]）</b>：<code>n &lt; 12 || n &gt; 20</code>（用 <b><code>||</code></b>）。<br>
+• <b>逻辑取反 <code>!</code></b>：<code>!0 == 1</code>；<code>!非零 == 0</code>（如 <code>!5 == 0</code>）；De Morgan：<code>!(A &amp;&amp; B)</code> 等价 <code>!A || !B</code>。`
+  },
+  {
+    id: "C14", subject: "comp", day: "12/26",
+    title: "switch 漏 break; 穿透 & 内层循环 break; 只踢当前层",
+    q: `脑内追踪下面两段极短代码，分别输出什么？
+<pre>// ① switch 穿透
+int c = 2;
+switch (c) {
+  case 2: printf("A ");
+  case 3: printf("B "); break;
+  default: printf("C ");
+}
+// ② 内层 break
+for (int i = 0; i &lt; 3; i++) {
+  for (int j = 0; j &lt; 3; j++) { if (j == 0) break; }
+  printf("%d ", i);
+}</pre>`,
+    a: `① 输出 <b><code>A B</code></b>！<code>case 2</code> 末尾<b>没写 <code>break;</code></b>，像电梯没刹车一样直接穿透掉进 <code>case 3</code> 继续打 <code>B</code>，撞到 <code>break;</code> 才停（若 <code>case 3</code> 也没 <code>break;</code>，会继续打成 <code>A B C</code>！）。<br>
+② 输出 <b><code>0 1 2</code></b>！<b><code>break;</code> 永远只跳出它所在的当前最内层循环（<code>j</code>）</b>，绝对管不到外层 <code>i</code> 循环，所以外层照常跑完 <code>0, 1, 2</code>！`,
+    pitfall: "两处高频误区：① switch 没 break 会一路往下穿透；② 内层 break 不会把外层循环一起终止！",
+    family: `<b>控制跳转 3 大关键字对比</b>：<br>
+• <b><code>break;</code></b>：在 <code>switch</code> 中立刻结束整个 <code>switch</code>；在循环中<b>只结束当前最内层循环</b>。<br>
+• <b><code>continue;</code></b>：不退出循环，只<b>跳过本轮剩余语句</b>，直接进下一轮判断。<br>
+• <b><code>return</code></b>：直接结束整个当前函数（哪怕套在 3 层循环里也立刻跳出函数！）。`
+  },
+  {
+    id: "C15", subject: "comp", day: "12/26",
+    title: "(double) 点金棒顺序 & 5 个编程高频卡壳英文词",
+    q: `① 脑内秒答下面两式分别得几？为什么第 2 个得不到小数 <code>.5</code>？<br>
+<code>(double)9 / 2</code> ＝ ？ ｜ <code>(double)(9 / 2)</code> ＝ ？<br>
+② 一秒说出这 5 个高频题干词的意思：<br>
+<code>cast</code> ／ <code>operands</code> ／ <code>yield</code> ／ <code>discards fractional parts</code> ／ <code>mutually exclusive</code>`,
+    a: `① 记住<b>「<code>(double)</code> 是点金棒，只点紧挨着右边那一个东西」</b>：<br>
+• <b><code>(double)9 / 2</code></b>：先点 <code>9</code> 变 <code>9.0</code>，再除 <code>2</code> ＝ <b><code>4.5</code></b>；<br>
+• <b><code>(double)(9 / 2)</code></b>：右边是括号，先算整数除法 <code>9 / 2 = 4</code>（除法发生在强转之前 <code>The division occurs before the cast</code>），再点成 <b><code>4.0</code></b>！<br>
+② <b>5 词秒译</b>：<code>cast</code> 强制类型转换｜<code>operands</code> 运算数｜<code>yield</code> 产生/得到｜<code>discards fractional parts</code> 丢弃小数部分｜<code>mutually exclusive</code> 互斥（二选一）。`,
+    pitfall: "考场送分选项识别：看到 (double)(7/2) 打印 3.0 的原因题，秒选 The division occurs before the cast！",
+    family: `<b>整数截断避坑 3 种正确写法（都得 3.5）</b>：<br>
+• <code>(double)7 / 2</code>（强转分子）｜<code>7 / (double)2</code>（强转分母）｜<code>7.0 / 2</code>（直接写小数点）。<br>
+• <b>都会截断成 3.0 的错写法</b>：<code>(double)(7 / 2)</code>、<code>double x = 7 / 2;</code>（等号右边先整数相除得 3，再存进 <code>double</code> 变 3.0！）。`
   }
 ];
 
