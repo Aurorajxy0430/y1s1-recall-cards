@@ -15,49 +15,96 @@
     padding: 18px 14px 44px 14px;
   }
   .wrap { max-width: 820px; margin: 0 auto; }
-  .hero { margin-bottom: 12px; }
-  .hero h1 { font-size: 19.5px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
-  .hero p { font-size: 12.8px; color: #475569; line-height: 1.5; }
+  .hero { margin-bottom: 10px; }
+  .hero h1 { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+  .hero p { font-size: 12px; color: #64748b; line-height: 1.45; }
 
-  .toolbar {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 11px 13px;
-    margin-bottom: 11px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+  .seg-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    padding: 5px;
+    margin-bottom: 8px;
+    background: #e2e8f0;
+    border-radius: 11px;
   }
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 7px;
-  }
-  .tabs, .controls { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tab-btn, .kind-btn, .day-btn, .ctrl-btn, .mode-btn {
+  .tab-btn {
     appearance: none;
-    border: 1px solid #cbd5e1;
-    background: #f1f5f9;
-    color: #1e293b;
+    border: none;
+    background: transparent;
+    color: #334155;
     border-radius: 8px;
-    padding: 5px 10px;
+    padding: 7px 4px;
     font-size: 12.2px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
     transition: all 0.15s;
   }
-  .tab-btn:hover, .kind-btn:hover, .day-btn:hover, .ctrl-btn:hover, .mode-btn:hover { background: #e2e8f0; }
-  .tab-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+  .tab-btn.active {
+    background: #ffffff;
+    color: #2563eb;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  }
+
+  details.filter-drawer {
+    margin-bottom: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  details.filter-drawer > summary {
+    padding: 8px 12px;
+    font-size: 12.3px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  details.filter-drawer > summary::-webkit-details-marker { display: none; }
+  details.filter-drawer > summary::after { content: "展开 ▾"; font-size: 11.5px; color: #64748b; flex-shrink: 0; }
+  details.filter-drawer[open] > summary::after { content: "收起 ▴"; color: #2563eb; }
+  .drawer-body {
+    padding: 10px 12px 12px 12px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .drawer-section-lbl {
+    font-size: 11.3px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 5px;
+  }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .kind-btn, .day-btn, .ctrl-btn, .mode-btn {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 6px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
   .kind-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
   .day-btn.active { background: #0f766e; color: #ffffff; border-color: #0f766e; }
   .mode-btn.active { background: #7c3aed; color: #ffffff; border-color: #7c3aed; }
   .collapse-btn { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
-  .collapse-btn:hover { background: #fecaca; }
   .copy-btn { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
-  .copy-btn:hover { background: #fde68a; }
 
   .summary-bar {
     display: flex;
@@ -366,9 +413,14 @@
     body { background: #0b1120; color: #e2e8f0; }
     .hero h1 { color: #f8fafc; }
     .hero p { color: #94a3b8; }
-    .toolbar, .flashcard, .empty-state, .swipe-nav, details.fold-box, .rule-tbl { background: #111827; border-color: #1f2937; color: #e2e8f0; }
+    .toolbar, details.filter-drawer, .flashcard, .empty-state, .swipe-nav, details.fold-box, .rule-tbl { background: #111827; border-color: #1f2937; color: #e2e8f0; }
+    .seg-bar { background: #1e293b; }
+    .tab-btn { color: #cbd5e1; }
+    .tab-btn.active { background: #0f172a; color: #60a5fa; }
+    details.filter-drawer > summary { color: #cbd5e1; }
+    .drawer-body { border-top-color: #1f2937; }
     .card-title, .question, .summary-strong, .swipe-counter, details.fold-box summary { color: #f1f5f9; }
-    .tab-btn, .kind-btn, .day-btn, .ctrl-btn, .mark-btn, .mode-btn { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+    .kind-btn, .day-btn, .ctrl-btn, .mark-btn, .mode-btn { background: #1e293b; color: #e2e8f0; border-color: #334155; }
     .kind-btn.active { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
     .collapse-btn { background: #7f1d1d; color: #fecaca; border-color: #dc2626; }
     .floating-collapse { background: #2563eb; color: #ffffff; }
@@ -391,50 +443,63 @@
 <body>
 <div class="wrap">
   <div class="hero">
-    <h1>🌙 Y1S1 睡前主动回忆微型知识手册（通用规律版）</h1>
-    <p>正面问<b>通用规律／识别条件／易混辨析</b>（方法识别卡正面不剧透方法名），背面先看<b>核心规则表</b>，例题折叠按需展开｜共 <b>31 张</b>，原标记自动保留。</p>
+    <h1>🌙 Y1S1 睡前回忆手册（31张）</h1>
+    <p>正面想规律，点卡看答案，例题折叠按需展开｜原标记自动保留</p>
   </div>
 
-  <div class="toolbar">
-    <div class="row">
-      <div class="tabs">
-        <button class="tab-btn active" data-filter="maths">📐 Maths（16张）</button>
-        <button class="tab-btn" data-filter="comp">💻 Computing（15张）</button>
-        <button class="tab-btn" data-filter="all">全部（31张）</button>
-        <button class="tab-btn" data-filter="retry" id="retryTab">🔁 没记住（0）</button>
-      </div>
-      <div class="controls">
-        <button class="mode-btn active" data-mode="swipe" id="modeSwipeBtn">👆 左右滑卡</button>
-        <button class="mode-btn" data-mode="list" id="modeListBtn">📋 一列列表</button>
-        <button class="ctrl-btn collapse-btn" id="collapseAllBtn">一键收起</button>
-        <button class="ctrl-btn" id="expandAllBtn">全部展开</button>
-        <button class="ctrl-btn copy-btn" id="copyRetryBtn">📋 复制没记住</button>
-        <button class="ctrl-btn" id="resetBtn">清空标记</button>
-      </div>
-    </div>
-    <div class="row">
-      <div class="tabs">
-        <button class="kind-btn active" data-kind="all">全部类型</button>
-        <button class="kind-btn" data-kind="knowledge">📘 通用知识 (16)</button>
-        <button class="kind-btn" data-kind="method">🧭 方法识别 (9)</button>
-        <button class="kind-btn" data-kind="contrast">⚖️ 易混辨析 (6)</button>
-      </div>
-    </div>
-    <div class="row">
-      <div class="tabs">
-        <button class="day-btn active" data-day="all">全部日期</button>
-        <button class="day-btn" data-day="12/20">12/20</button>
-        <button class="day-btn" data-day="12/21">12/21</button>
-        <button class="day-btn" data-day="12/22">12/22</button>
-        <button class="day-btn" data-day="12/23">12/23</button>
-        <button class="day-btn" data-day="12/24">12/24</button>
-        <button class="day-btn" data-day="12/26">12/26</button>
-      </div>
-    </div>
+  <div class="seg-bar">
+    <button class="tab-btn active" data-filter="maths">Maths 16</button>
+    <button class="tab-btn" data-filter="comp">编程 15</button>
+    <button class="tab-btn" data-filter="all">全部 31</button>
+    <button class="tab-btn" data-filter="retry" id="retryTab">没记住 0</button>
   </div>
+
+  <details class="filter-drawer" id="filterDrawer">
+    <summary id="drawerSummary">⚙️ 筛选与工具（全部类型 · 全部日期 · 左右滑卡）</summary>
+    <div class="drawer-body">
+      <div>
+        <div class="drawer-section-lbl">按卡片类型筛选</div>
+        <div class="grid-4">
+          <button class="kind-btn active" data-kind="all">全部类型</button>
+          <button class="kind-btn" data-kind="knowledge">通用知识</button>
+          <button class="kind-btn" data-kind="method">方法识别</button>
+          <button class="kind-btn" data-kind="contrast">易混辨析</button>
+        </div>
+      </div>
+      <div>
+        <div class="drawer-section-lbl">按日期筛选</div>
+        <div class="grid-4">
+          <button class="day-btn active" data-day="all">全部日期</button>
+          <button class="day-btn" data-day="12/20">12/20</button>
+          <button class="day-btn" data-day="12/21">12/21</button>
+          <button class="day-btn" data-day="12/22">12/22</button>
+          <button class="day-btn" data-day="12/23">12/23</button>
+          <button class="day-btn" data-day="12/24">12/24</button>
+          <button class="day-btn" data-day="12/26">12/26</button>
+        </div>
+      </div>
+      <div>
+        <div class="drawer-section-lbl">视图切换</div>
+        <div class="grid-2">
+          <button class="mode-btn active" data-mode="swipe" id="modeSwipeBtn">👆 左右滑卡</button>
+          <button class="mode-btn" data-mode="list" id="modeListBtn">📋 一列列表</button>
+        </div>
+      </div>
+      <div>
+        <div class="drawer-section-lbl">快捷操作</div>
+        <div class="grid-3">
+          <button class="ctrl-btn collapse-btn" id="collapseAllBtn">一键收起</button>
+          <button class="ctrl-btn copy-btn" id="copyRetryBtn">复制没记住</button>
+          <button class="ctrl-btn" id="resetBtn">清空标记</button>
+        </div>
+        <div style="margin-top:6px;">
+          <button class="ctrl-btn" id="expandAllBtn" style="width:100%;">全部展开（列表模式）</button>
+        </div>
+      </div>
+    </div>
+  </details>
 
   <div class="summary-bar">
-    <span>👆 <b>点卡片</b>翻看核心规律，<b>切筛选/重练自动收起答案</b>，每晚自愿抽 3–5 张即可</span>
     <span id="statusText"></span>
   </div>
 
@@ -1082,6 +1147,7 @@ const swipeDots = document.getElementById("swipeDots");
 const swipePosText = document.getElementById("swipePosText");
 const modeSwipeBtn = document.getElementById("modeSwipeBtn");
 const modeListBtn = document.getElementById("modeListBtn");
+const drawerSummary = document.getElementById("drawerSummary");
 
 function getVisibleCards() {
   const order = { maths: 0, comp: 1 };
@@ -1181,8 +1247,12 @@ function render(preserveScroll = false) {
   modeListBtn.classList.toggle("active", state.mode === "list");
   deckEl.classList.toggle("swipe-mode", state.mode === "swipe");
 
-  retryTab.textContent = `🔁 没记住（${retryIds.length}）`;
-  statusText.innerHTML = `已掌握 <span class="summary-strong">${okCount}</span> / ${CARDS.length} ｜ 没记住 <span class="summary-strong">${retryIds.length}</span>${retryIds.length ? `（${retryIds.join(", ")}）` : ""}`;
+  retryTab.textContent = `没记住 ${retryIds.length}`;
+  const kindTxt = state.kind === "all" ? "全部类型" : KIND_LABELS[state.kind];
+  const dayTxt = state.day === "all" ? "全部日期" : state.day;
+  const modeTxt = state.mode === "swipe" ? "左右滑卡" : "一列列表";
+  drawerSummary.textContent = `⚙️ 筛选与工具（${kindTxt} · ${dayTxt} · ${modeTxt}）`;
+  statusText.innerHTML = `已记住 <span class="summary-strong">${okCount}</span>/${CARDS.length} ｜ 没记住 <span class="summary-strong">${retryIds.length}</span>${retryIds.length ? `（${retryIds.join(", ")}）` : ""}`;
 
   const visibleCards = getVisibleCards();
 
