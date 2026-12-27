@@ -504,15 +504,15 @@
 <div class="wrap">
   <div class="hero">
     <h1>🌙 Y1S1 睡前脑内回忆卡（固定入口 · 持续追加）</h1>
-    <p>已覆盖 Phase 2：<b>12/20、12/21、12/22、12/23</b>（含 e<sup>x</sup> 与 ln 互化＋<b>每张附「同家族一网打尽」防考试换题</b>）｜ 点卡片看答案，再点一下收起，标记自动保留。</p>
+    <p>已覆盖 Phase 2：<b>12/20、12/21、12/22、12/23、12/24</b>（含<b>高频公式盲默加强版</b>＋每张附「同家族一网打尽」）｜ 点卡片看答案，再点一下收起，标记自动保留。</p>
   </div>
 
   <div class="toolbar">
     <div class="row">
       <div class="tabs">
-        <button class="tab-btn active" data-filter="maths">📐 Maths（11张）</button>
-        <button class="tab-btn" data-filter="comp">💻 Computing（10张）</button>
-        <button class="tab-btn" data-filter="all">全部（21张）</button>
+        <button class="tab-btn active" data-filter="maths">📐 Maths（14张）</button>
+        <button class="tab-btn" data-filter="comp">💻 Computing（12张）</button>
+        <button class="tab-btn" data-filter="all">全部（26张）</button>
         <button class="tab-btn" data-filter="retry" id="retryTab">🔁 没记住（0）</button>
       </div>
       <div class="controls">
@@ -531,6 +531,7 @@
         <button class="day-btn" data-day="12/21">12/21</button>
         <button class="day-btn" data-day="12/22">12/22</button>
         <button class="day-btn" data-day="12/23">12/23</button>
+        <button class="day-btn" data-day="12/24">12/24</button>
       </div>
     </div>
   </div>
@@ -902,6 +903,94 @@ int main(void) {
 • <b>数组参数 <code>void f(int arr[], int n)</code></b>：传首地址（同一排真格子）→ <b>直接改</b>外部原数组元素。<br>
 • <b>指针参数 <code>void f(int *p)</code> + 调用 <code>f(&amp;x)</code></b>：传门牌号，内部改 <code>*p</code> → <b>直接改</b>外部普通变量。<br>
 • <b>函数原型（prototype）</b>：定义在 <code>main</code> 下方时，上方必放原型且<b>末尾加分号 <code>;</code></b>。`
+  },
+  {
+    id: "M12", subject: "maths", day: "12/24",
+    title: "【公式盲默】一阶积分因子 ODE & 分部积分最初模板",
+    q: `不翻书，脑内完整默出下面 3 条最初模板公式：<br>
+① 一阶线性 ODE 标准形、积分因子 I.F. 公式，以及左边乘完 I.F. 后<b>括号怎么合体</b>？<br>
+② 分部积分（IBP）模板公式 + 选 <i>u</i> 口诀？<br>
+③ 指数积分 <span class="m">∫<i>e</i><sup><i>kx</i></sup><i>dx</i> = ?</span>（比如 <span class="m">∫<i>e</i><sup>−2<i>x</i></sup><i>dx</i></span> 带出什么系数？）`,
+    a: `① <b>${F("<i>dy</i>","<i>dx</i>")} + <i>P</i>(<i>x</i>)<i>y</i> = <i>Q</i>(<i>x</i>)</b>（首项必化 1！）；<b>I.F. = <i>e</i><sup>∫<i>P</i>(<i>x</i>)<i>dx</i></sup></b>；<br>
+左边合体必须打包进括号：<b>${F("<i>d</i>","<i>dt</i>")}(<i>v</i> · I.F.) = 右边</b>（绝别写成 ${F("<i>dv</i>","<i>dt</i>")}·I.F.！）。<br>
+② <b>∫<i>u</i> ${F("<i>dv</i>","<i>dx</i>")} <i>dx</i> = <i>uv</i> − ∫<i>v</i> ${F("<i>du</i>","<i>dx</i>")} <i>dx</i></b>；选 <i>u</i> 口诀：<b>反对幂三指（LIATE）</b>。<br>
+③ <b>∫<i>e</i><sup><i>kx</i></sup><i>dx</i> = ${F("1","<i>k</i>")}<i>e</i><sup><i>kx</i></sup> + <i>C</i></b>（<span class="m">∫<i>e</i><sup>−2<i>x</i></sup><i>dx</i> = −${F("1","2")}<i>e</i><sup>−2<i>x</i></sup> + <i>C</i></span>）。`,
+    pitfall: "物理电路题若题干已有电容 C，积分常数必须改叫 +K！不定积分末尾绝不能漏 +C / +K。",
+    family: `<b>应用题固定起手三步铁律（防看到一堆字母发懵）</b>：<br>
+• <b>① 先写方法最初模板公式</b>（把红笔模板放最上面）；<br>
+• <b>② 字母对号入座 + 标清「变量 vs 常数」</b>（如 <i>v→y, t→x</i>，<i>R, C, E</i> 全当普通数字）；<br>
+• <b>③ 机械套步骤卡算到底</b>（Show that 题把代入初值行也写全！）。`
+  },
+  {
+    id: "M13", subject: "maths", day: "12/24",
+    title: "【公式盲默】胡克定律、二阶 ODE 三大通解 & 阻尼英文名",
+    q: `脑内完整默出下面 4 个公式与英文词：<br>
+① 弹簧胡克定律（伸长量 Δ<i>L</i> 怎么算？）& 负数开根 <span class="m"><i>r</i><sup>2</sup> = −64 ⇒ <i>r</i> = ?</span><br>
+② 辅助方程 <span class="m"><i>mr</i><sup>2</sup> + <i>dr</i> + <i>k</i> = 0</span> 的 <b>3 类根</b>分别对应哪 3 条通解公式 & 哪 3 个阻尼英文词？<br>
+③ 题干写 <code>stretched to 0.7 m (natural length 0.5 m) and released with initial velocity zero</code> 藏着哪两个 <i>t</i> = 0 初值？`,
+    a: `① <b><i>F</i> = <i>k</i>Δ<i>L</i></b>（Δ<i>L</i> = 拉后总长 − 原长）；负数开根掏 <i>j</i> 带 ±：<b><i>r</i> = ±8<i>j</i></b>（<i>j</i> 不加箭头！）。<br>
+② 三类根通解与阻尼英文词：<br>
+• 两不同实根 <i>r</i><sub>1</sub> ≠ <i>r</i><sub>2</sub>（Δ&gt;0）→ <b><i>x</i> = <i>C</i><sub>1</sub><i>e</i><sup><i>r</i><sub>1</sub><i>t</i></sup> + <i>C</i><sub>2</sub><i>e</i><sup><i>r</i><sub>2</sub><i>t</i></sup></b> ＝ <b><code>overdamped</code></b>（过阻尼）；<br>
+• 相等重根 <i>r</i><sub>1</sub> = <i>r</i><sub>2</sub> = <i>r</i>（Δ=0）→ <b><i>x</i> = (<i>C</i><sub>1</sub> + <i>C</i><sub>2</sub><i>t</i>)<i>e</i><sup><i>rt</i></sup></b> ＝ <b><code>critically damped</code></b>（临界阻尼）；<br>
+• 共轭复根 <i>α</i> ± <i>βj</i>（Δ&lt;0）→ <b><i>x</i> = <i>e</i><sup><i>αt</i></sup>(<i>C</i><sub>1</sub>cos <i>βt</i> + <i>C</i><sub>2</sub>sin <i>βt</i>)</b> ＝ <b><code>underdamped</code></b>（欠阻尼；纯虚根 <i>α</i>=0 省去 <i>e</i><sup>0</sup>）。<br>
+③ <b><i>x</i>(0) = 0.7 − 0.5 = 0.2</b>（离平衡位置偏移量）且 <b>${F("<i>dx</i>","<i>dt</i>")}(0) = 0</b>（静止释放初速度为 0）！`,
+    pitfall: "红线 29 & 32：辅助方程请用字母 r（别用题目里的 x 撞名！）；求两个常数必须先对通解求导，把 t=0 代进通解和导数（cos 0 = 1, sin 0 = 0）。",
+    family: `<b>二阶 ODE 易漏英文信号词 &amp; 衍生公式</b>：<br>
+• <code>general solution</code> 通解（保留 <i>C</i><sub>1</sub>, <i>C</i><sub>2</sub> 不用代初值）｜<code>particular solution</code> 特解（须求定 <i>C</i><sub>1</sub>, <i>C</i><sub>2</sub>）。<br>
+• 三角求导防符号反：<b>(cos <i>βt</i>)' = −<i>β</i> sin <i>βt</i></b>｜<b>(sin <i>βt</i>)' = +<i>β</i> cos <i>βt</i></b>。<br>
+• 二阶非齐次总通解：<b><i>y</i> = <i>y</i><sub><i>c</i></sub>(CF) + <i>y</i><sub><i>p</i></sub>(PI)</b>（右边含 cos <i>ωx</i> 或 sin <i>ωx</i> 时，PI 必同时设 <i>C</i><sub>3</sub>cos <i>ωx</i> + <i>C</i><sub>4</sub>sin <i>ωx</i>）。`
+  },
+  {
+    id: "M14", subject: "maths", day: "12/24",
+    title: "【公式盲默】Euler 欧拉法 & Newton-Raphson 牛顿法",
+    q: `不翻书，脑内默出两大数值方法公式 + 1 句英文解释：<br>
+① <b>Euler's method</b> 递推两条公式是什么？画 4 列表走到目标 <i>x</i> = 0.5 时怎么防多算一行？<br>
+② <b>Newton-Raphson</b> 迭代公式 <span class="m"><i>x</i><sub><i>n</i>+1</sub> = ?</span><br>
+③ 如果某初值处算出 <span class="m"><i>f</i>'(<i>x</i><sub>0</sub>) ≈ 0.1</span>，怎么用 <b>1 句极简英文</b>解释它为什么是 poor choice？`,
+    a: `① <b><i>x</i><sub><i>n</i>+1</sub> = <i>x</i><sub><i>n</i></sub> + <i>h</i></b>，<b><i>y</i><sub><i>n</i>+1</sub> = <i>y</i><sub><i>n</i></sub> + <i>h</i>${F("<i>dy</i>","<i>dx</i>")}</b>（4 列表：<i>x</i><sub><i>n</i></sub> | <i>y</i><sub><i>n</i></sub> | ${F("<i>dy</i>","<i>dx</i>")} | <i>y</i><sub><i>n</i>+1</sub>，斜抄到下一行 <i>y</i><sub><i>n</i></sub>；<b>抄到目标 <i>x</i> = 0.5 立刻停笔写 ≈</b>！）。<br>
+② <b><i>x</i><sub><i>n</i>+1</sub> = <i>x</i><sub><i>n</i></sub> − ${F("<i>f</i>(<i>x</i><sub><i>n</i></sub>)","<i>f</i>'(<i>x</i><sub><i>n</i></sub>)")}</b>（分子原函数、分母导数，<b>里面的 <i>x</i> 全部带下标 <i>x</i><sub><i>n</i></sub>！</b>）。<br>
+③ 满分极简英文：<b><code>f'(x0) ≈ 0 (tangent is flat), so it does not converge / diverges.</code></b>`,
+    pitfall: "高频词区分：converge（收敛＝越算越聚拢接近真根 ✅）vs diverge（发散＝越算越跑飞 ❌）；Euler 步长 h 越小越准但迭代次数越多。",
+    family: `<b>数值方法考场 4 条保命检查</b>：<br>
+• Euler 无计算器 <i>h</i> = 0.1：乘 0.1 就是把斜率小数点左移 1 位再对齐相加！<br>
+• N-R 迭代代入：每一步都是把<b>上一步刚算出的数值 <i>x</i><sub><i>n</i></sub></b> 代入 <i>f</i> 和 <i>f</i>'，绝不是代下标数字 0, 1, 2！<br>
+• 求导速记：(<i>e</i><sup><i>x</i></sup>)' = <i>e</i><sup><i>x</i></sup>｜(<i>x</i><sup><i>k</i></sup>)' = <i>kx</i><sup><i>k</i>−1</sup>｜常数的导数为 0。`
+  },
+  {
+    id: "C11", subject: "comp", day: "12/24",
+    title: "跳步累加、嵌套循环（外慢内快）、*= 与 while 退出值",
+    q: `脑内依次追踪下面 3 段极短代码：<br>
+① 嵌套循环：<code>for(i=1; i&lt;3; i++) for(j=6; j&lt;9; j++) printf("%d,%d ", i, j);</code> —— 先印 <code>1,6 1,7 1,8</code> 还是 <code>1,6 2,6</code>？<br>
+② <code>int n = 1; while (n &lt; 10) n *= 2; printf("%d", n);</code> —— 退出打印 <code>8</code> 还是 <code>16</code>？<br>
+③ 算 <span class="m">Σ(<i>x</i><sup>2</sup>+5)</span>（<i>x</i> = 1, 3, 5…）：步长写什么？算法核心好性质是什么？`,
+    a: `① <b>外慢内快</b>：外层 <code>i=1</code> 固定不动，内层 <code>j</code> 先跑完 <code>6, 7, 8</code> → 打印 <b><code>1,6 1,7 1,8 2,6 2,7 2,8</code></b>！<br>
+② <code>n *= 2;</code> 即 <code>n = n * 2;</code>：<code>1→2→4→8</code>，注意 <b><code>8 &lt; 10</code> 依然为真</b>，还会再乘 2 成 <b><code>16</code></b> 才退出！<br>
+③ 步长写 <b><code>x += 2</code></b>、累加写 <b><code>T += x*x + 5;</code></b>；有效算法必须在<b>合理时间内（<code>reasonable time</code>）</b>出结果。`,
+    pitfall: "while 停点大坑：绝不要看到 8 < 10 就提前停手——条件变假那一下（16 < 10 为假）才是循环退出时变量的值！",
+    family: `<b>复合赋值运算符全家桶（防不认识 *=）</b>：<br>
+• <code>a += b</code> ⇒ <code>a = a + b</code>｜<code>a -= b</code> ⇒ <code>a = a - b</code>｜<b><code>a *= b</code> ⇒ <code>a = a * b</code></b>｜<code>a /= b</code> ⇒ <code>a = a / b</code>。<br>
+• <b>算法是非题（Q29）秒杀</b>：算法不一定总数学精确、不一定 100 轮内必准、不一定用 <code>float/double</code>，唯一真话是 <b><code>in reasonable time</code></b>！`
+  },
+  {
+    id: "C12", subject: "comp", day: "12/24",
+    title: "指针指向切换 p = &b 与 (*p)++ 逐行追踪",
+    q: `下面程序第 6 行最后打印哪两个数？（在脑中画 <code>a</code>、<code>b</code>、<code>p</code> 三个盒子！）
+<pre>int a = 4, b = 9;
+int *p = &amp;a;
+*p = *p + 3;
+p = &amp;b;
+(*p)++;
+printf("%d %d\\n", a, b);</pre>`,
+    a: `打印 <b><code>7 10</code></b>！<br>
+• Line 2：<code>p</code> 存了 <code>a</code> 的门牌号（指向 <code>a = 4</code>）；<br>
+• Line 3：<code>*p = *p + 3;</code> 把 <code>a</code> 里面的值改成了 <b><code>7</code></b>；<br>
+• Line 4：<code>p = &amp;b;</code> 指针换门牌，改指向 <code>b = 9</code>；<br>
+• Line 5：<b><code>(*p)++;</code></b> 把 <code>p</code> 现在指着的盒子 <code>b</code> 里面的值 <code>+1</code> → <code>b</code> 变成 <b><code>10</code></b>！`,
+    pitfall: "死分清两种自增：(*p)++ 带星号带括号 ＝ 改盒子里的数值（9→10）；p++ 不带星号 ＝ 指针地址跳到下一格（int 跳 +4 字节，char 跳 +1 字节）！",
+    family: `<b>指针核心 4 句速查（Unit 9.1 · 官方考纲终点，p.78 后不考！）</b>：<br>
+• <code>&amp;x</code> ＝ <code>address of</code>（门牌号）；<code>*p</code> ＝ <code>contents of / indirection / dereference</code>（里面的值）。<br>
+• 声明 <code>int *p = &amp;a;</code> 里 <code>*</code> 只说明 <code>p</code> 是指针；后面单独写 <code>*p</code> 才是开门读写内容。<br>
+• 字符指针经典追踪：<code>char *pc = &amp;s[0]; pc++; (*pc)++;</code> → 先跳到第 2 个字母 <code>'e'</code>，再把 <code>'e'</code> 变成 <code>'f'</code>！`
   }
 ];
 
