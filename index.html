@@ -651,7 +651,7 @@ ${V("a")} × ${V("b")} = <table class="det"><tr><td>${V("i")}</td><td>${V("j")}<
 <table class="rule-tbl">
   <tr><th>应用场景</th><th>公式（顺序固定）</th><th>符号与单位说明</th></tr>
   <tr><td>力矩（Moment / Torque）</td><td><b>${V("M")} = ${V("r")} × ${V("F")}</b></td><td>第 2 行位置 ${V("r")}，第 3 行力 ${V("F")}；单位 N m</td></tr>
-  <tr><td>载流直导线受磁力</td><td><b>${V("F")} = <i>I</i>${V("ℓ")} × ${V("B")}</b>（总力）</td><td>${V("ℓ")} 沿电流方向；若题给电流矢量 ${V("J")}（W3-V1 例题）则 ${V("J")}×${V("B")} 为单位长度受力（N m<sup>−1</sup>）；若 ${V("J")} 指体电流密度则为力密度（N m<sup>−3</sup>）</td></tr>
+  <tr><td>载流直导线受磁力</td><td><b>${V("F")} = <i>I</i>${V("ℓ")} × ${V("B")}</b>（总力）</td><td>${V("ℓ")} 沿电流方向；若 ${V("J")} 为体电流密度（A m<sup>−2</sup>），${V("J")}×${V("B")} 为力密度（<b>N m<sup>−3</sup></b>）；注意 W3-V1 原课件写成 N m<sup>−1</sup> 存在量纲矛盾！</td></tr>
   <tr><td>平行四边形 / 三角形面积</td><td>|${V("a")} × ${V("b")}| ／ ${F("1","2")}|${V("a")} × ${V("b")}|</td><td>求单位法向量则除以 |${V("a")} × ${V("b")}|</td></tr>
 </table>
 <b>③ 5 秒点积验算</b>：算 <b>${V("a")} · (${V("a")} × ${V("b")}) = 0</b>，不为 0 立刻报警有口算错误！`,
@@ -721,11 +721,11 @@ ${V("a")} × ${V("b")} = <table class="det"><tr><td>${V("i")}</td><td>${V("j")}<
 • 4 列表格：<i>x</i><sub><i>n</i></sub> ｜ <i>y</i><sub><i>n</i></sub> ｜ ${F("d<i>y</i>","d<i>x</i>")} ｜ <i>y</i><sub><i>n</i>+1</sub>（算出的 <i>y</i><sub><i>n</i>+1</sub> 斜抄到下一行 <i>y</i><sub><i>n</i></sub>，<b>抄到目标 <i>x</i> 立刻停笔写 ≈</b>！）<br>
 <b>② Newton-Raphson 法（数值求 <i>f</i>(<i>x</i>) = 0 的根）</b>：<br>
 • 迭代公式：<b><i>x</i><sub><i>n</i>+1</sub> = <i>x</i><sub><i>n</i></sub> − ${F("<i>f</i>(<i>x</i><sub><i>n</i></sub>)","<i>f</i>'(<i>x</i><sub><i>n</i></sub>)")}</b>（分子原函数、分母导数，<b>全带下标 <i>x</i><sub><i>n</i></sub></b>！）<br>
-• <b>失效与不良初值区分</b>：<br>
+• <b>失效与不良初值区分（务必记准，别写必然发散！）</b>：<br>
 &nbsp; – <b>非根处 <i>f</i>'(<i>x</i><sub><i>n</i></sub>) = 0</b>：分母为零（水平切线与 <i>x</i> 轴无交点），<b>无法按该公式进行这一步</b>；<br>
-&nbsp; – <b><i>f</i>'(<i>x</i><sub><i>n</i></sub>) 接近 0</b>：步长可能过大导致跳离目标根或收敛很慢（属 poor initial guess，但<b>不能仅凭接近零就直接断言必然发散</b>）。`,
+&nbsp; – <b><i>f</i>'(<i>x</i><sub><i>n</i></sub>) 接近 0</b>：第一步步长会非常大（可能跳得很远），<b>不能直接断言必然发散</b>！考场建议英文写法：<b><code>The derivative is close to zero, so the first step is very large.</code></b>`,
     en: `<b>相关英文</b>：<code>step size h</code> 步长｜<code>converge</code> 收敛｜<code>diverge</code> 发散｜<code>poor initial choice</code> 不佳的初值`,
-    pitfall: "N-R 每一步都是把上一步刚算出的数值 x_n 代入 f 和 f'，绝不是代下标 0, 1, 2；Euler 步长 h 越小通常越接近真解但计算步数越多！",
+    pitfall: "N-R 每一步都是把上一步刚算出的数值 x_n 代入 f 和 f'（非下标 0, 1, 2）；严禁背“导数接近零必然发散”——实算 f(x)=e^x−2x−5 从 x_0=0.75 出发第一步跳到 38.21，第 40–42 步仍收敛到 2.2516！",
     example: `<b>无计算器技巧</b>：当 <i>h</i> = 0.1 时，<i>h</i>·${F("d<i>y</i>","d<i>x</i>")} 就是把斜率的小数点左移 1 位再和 <i>y</i><sub><i>n</i></sub> 对齐相加；走到目标 <i>x</i><sub><i>n</i></sub> 时直接读 <i>y</i><sub><i>n</i></sub> 列，绝不多算一行！`
   },
   {
@@ -1003,14 +1003,15 @@ p = &amp;b;       // p 改指 b
     core: `<b>① 区间与逻辑判断通用对照表</b>：
 <table class="rule-tbl">
   <tr><th>需求</th><th>通用写法（闭区间 [<i>a</i>, <i>b</i>]）</th><th>严谨规则</th></tr>
-  <tr><td>在区间<b>里面</b>（<code>inside / inclusive</code>）</td><td><b><code>n &gt;= a &amp;&amp; n &lt;= b</code></b></td><td>两头必须同时满足 → 用 <b><code>&amp;&amp;</code></b></td></tr>
+  <tr><td>在区间<b>里面</b>（<code>inside / inclusive</code>）</td><td><b><code>n &gt;= a &amp;&amp; n &lt;= b</code></b></td><td>两头必须同时满足 → 用 <b><code>&amp;&amp;</code></b>；<b>严禁写数学连写不等式 <code>a &lt;= n &lt;= b</code>！</b></td></tr>
   <tr><td>在区间<b>外面</b>（<code>outside</code>）</td><td><b><code>n &lt; a || n &gt; b</code></b></td><td>端点在里面故不带 <code>=</code>，用 <b><code>||</code></b></td></tr>
   <tr><td>逻辑取反 <code>!</code></td><td><b><code>!0 == 1</code>，<code>!非零 == 0</code></b></td><td>反话开关（De Morgan：<code>!(A &amp;&amp; B)</code> ≡ <code>!A || !B</code>）</td></tr>
   <tr><td>互斥分支（<code>mutually exclusive</code>）</td><td><code>if (...) ... else if (...) ...</code></td><td><b><code>else if</code> 链保证至多执行 1 个分支</b>（无 <code>else</code> 兜底时也可能 0 个执行）；独立 <code>if</code> 只有当条件本身互斥时才不会同时触发</td></tr>
 </table>`,
     en: `<b>相关英文</b>：<code>inclusive interval</code> 闭区间（含端点）｜<code>outside</code> 在外面｜<code>mutually exclusive</code> 互斥（至多触发其一）`,
     pitfall: "看题别漏 outside！把条件不重合的 if 改 else if 才能保证至多进一支；顺记：while 是否死循环取决于循环条件是否会变化以及是否有 break/return 等退出语句！",
-    example: `<b>示例</b>：① 闭区间 [12, 20] 外面：<code>n &lt; 12 || n &gt; 20</code>；② <code>int n = 6; !(n &lt; 6)</code> 中 <code>6 &lt; 6</code> 为假 <code>0</code> ⇒ <code>!0</code> = <b><code>1</code></b>；③ <code>!(10 &gt; 5)</code> = <code>!1</code> = <b><code>0</code></b>。`
+    example: `<b>为什么数学连写 <code>12 &lt;= n &lt;= 20</code> 在 C 里会错？</b> C 从左往右算 <code>(12 &lt;= n)</code> 得到 <code>0</code> 或 <code>1</code>，再拿 <code>0/1 &lt;= 20</code> 比较——结果永远为真 <code>1</code>！<br>
+<b>示例</b>：① 闭区间 [12, 20] 里面：<code>n &gt;= 12 &amp;&amp; n &lt;= 20</code>；外面：<code>n &lt; 12 || n &gt; 20</code>；② <code>!(6 &lt; 6)</code> = <code>!0</code> = <b><code>1</code></b>；<code>!(10 &gt; 5)</code> = <code>!1</code> = <b><code>0</code></b>。`
   },
   {
     id: "C14", subject: "comp", kind: "contrast", day: "12/26",
