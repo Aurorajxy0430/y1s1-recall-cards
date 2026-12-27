@@ -152,6 +152,16 @@
   .flashcard.open .answer-box { display: block; }
   .answer-label { font-size: 11.8px; font-weight: 700; color: #2563eb; margin-bottom: 6px; }
   .flashcard[data-subject="maths"] .answer-label { color: #0f766e; }
+  .back-method {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 12.6px;
+    font-weight: 700;
+  }
 
   .rule-tbl {
     width: 100%;
@@ -303,7 +313,7 @@
     background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 10px; font-size: 13.5px;
   }
 
-  /* Stacked vertical fractions & vectors */
+  /* Stacked vertical fractions, parentheses matrices & vectors */
   .m { font-family: "Times New Roman", "STIXGeneral", Georgia, serif; font-size: 14.8px; }
   .frac {
     display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
@@ -321,10 +331,18 @@
   .sup-frac .den { padding: 0 2px; }
   .mat {
     display: inline-table; vertical-align: middle;
-    border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; border-radius: 4px;
-    padding: 1px 5px; margin: 0 2px; font-family: "Times New Roman", Georgia, serif; font-size: 12.8px; line-height: 1.24;
+    border-collapse: separate; border-spacing: 0;
+    border-left: 1.8px solid currentColor; border-right: 1.8px solid currentColor;
+    border-radius: 12px / 50%;
+    padding: 1px 7px; margin: 0 2px; font-family: "Times New Roman", Georgia, serif; font-size: 12.8px; line-height: 1.24;
   }
   .mat td { padding: 0 4px; text-align: center; }
+  .det {
+    display: inline-table; vertical-align: middle;
+    border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor;
+    padding: 1px 5px; margin: 0 2px; font-family: "Times New Roman", Georgia, serif; font-size: 12.8px; line-height: 1.24;
+  }
+  .det td { padding: 0 4px; text-align: center; }
   .vec {
     display: inline-block; position: relative;
     font-family: "Times New Roman", "STIXGeneral", Georgia, serif;
@@ -364,7 +382,7 @@
     .flashcard[data-subject="maths"] .en-box { background: rgba(13, 148, 136, 0.16); color: #99f6e4; border-left-color: #2dd4bf; }
     .pill.day { background: #1e293b; color: #cbd5e1; }
     .pill.k-knowledge { background: rgba(139, 92, 246, 0.25); color: #ddd6fe; }
-    .pill.k-method { background: rgba(22, 163, 74, 0.25); color: #bbf7d0; }
+    .pill.k-method, .back-method { background: rgba(22, 163, 74, 0.25); color: #bbf7d0; }
     .pill.k-contrast { background: rgba(234, 88, 12, 0.25); color: #fed7aa; }
     details.fold-box .fold-body { color: #cbd5e1; border-top-color: #1f2937; }
   }
@@ -374,7 +392,7 @@
 <div class="wrap">
   <div class="hero">
     <h1>🌙 Y1S1 睡前主动回忆微型知识手册（通用规律版）</h1>
-    <p>正面问<b>通用方法／规则／辨析</b>，背面先看<b>核心结论与对照表</b>，具体例题与完整步骤折叠按需展开｜共 <b>31 张</b>（通用知识 50% · 方法识别 30% · 易混辨析 20%），原标记自动保留。</p>
+    <p>正面问<b>通用规律／识别条件／易混辨析</b>（方法识别卡正面不剧透方法名），背面先看<b>核心规则表</b>，例题折叠按需展开｜共 <b>31 张</b>，原标记自动保留。</p>
   </div>
 
   <div class="toolbar">
@@ -416,7 +434,7 @@
   </div>
 
   <div class="summary-bar">
-    <span>👆 <b>点卡片</b>翻开核心规律，<b>点折叠栏</b>展开例题，<b>自愿抽 3–5 张</b>即可</span>
+    <span>👆 <b>点卡片</b>翻看核心规律，<b>切筛选/重练自动收起答案</b>，每晚自愿抽 3–5 张即可</span>
     <span id="statusText"></span>
   </div>
 
@@ -449,19 +467,20 @@ const CARDS = [
   // ================= MATHS (16: M1-M16) =================
   {
     id: "M1", subject: "maths", kind: "method", day: "12/20",
-    title: "什么时候用隐函数求导？驻点极值怎么判？",
-    q: `① 方程里 <i>x</i> 与 <i>y</i> 混在一起、很难显式写成 <i>y</i> = <i>f</i>(<i>x</i>) 时，该怎么求 ${F("<i>dy</i>","<i>dx</i>")}？<br>
-② 算出驻点（<i>f</i>'(<i>x</i>) = 0）后，一阶导检验和二阶导检验分别怎么判定极大／极小／拐点？`,
-    core: `<b>① 隐函数求导（Implicit Differentiation）</b>：两边同时对 <i>x</i> 逐项求导，凡遇到含 <i>y</i> 的项按链式法则<b>补乘 ${F("<i>dy</i>","<i>dx</i>")}</b>，乘积项 <i>xy</i> 套乘积法则，常数导数为 0，最后移项提取 ${F("<i>dy</i>","<i>dx</i>")}。<br>
-<b>② 驻点极值判定对照表</b>：
+    title: "方程中 x, y 混杂求导 & 驻点性质识别",
+    backTitle: "隐函数求导 & 驻点极值检验",
+    q: `① 方程里 <i>x</i> 与 <i>y</i> 混在一起、很难显式写成 <i>y</i> = <i>f</i>(<i>x</i>) 时，该用什么方法求 ${F("<i>dy</i>","<i>dx</i>")}？<br>
+② 解出驻点（<i>f</i>'(<i>x</i>) = 0）后，一阶导与二阶导各自能判定哪些情形？两侧一阶导同号能否直接判成拐点？`,
+    core: `<b>① 隐函数求导（Implicit Differentiation）</b>：两边对 <i>x</i> 逐项求导，含 <i>y</i> 的项按链式法则<b>补乘 ${F("<i>dy</i>","<i>dx</i>")}</b>，乘积项 <i>xy</i> 套乘积法则，常数导数为 0，再移项解出 ${F("<i>dy</i>","<i>dx</i>")}。<br>
+<b>② 驻点判定对照表</b>：
 <table class="rule-tbl">
   <tr><th>方法</th><th>极大值 (Max)</th><th>极小值 (Min)</th><th>特殊情况</th></tr>
-  <tr><td>一阶导变号法</td><td>左正右负（+ → −）</td><td>左负右正（− → +）</td><td>两侧同号 → 水平拐点</td></tr>
-  <tr><td>二阶导判别法</td><td><i>f</i>''(<i>x</i><sub>0</sub>) &lt; 0</td><td><i>f</i>''(<i>x</i><sub>0</sub>) &gt; 0</td><td><i>f</i>''(<i>x</i><sub>0</sub>) = 0 → 退回一阶导法</td></tr>
+  <tr><td>一阶导变号法</td><td>左正右负（+ → −）</td><td>左负右正（− → +）</td><td>两侧同号<b>只能排除极值</b>；判水平拐点还需验证<b>凹凸性变化</b></td></tr>
+  <tr><td>二阶导判别法</td><td><i>f</i>''(<i>x</i><sub>0</sub>) &lt; 0</td><td><i>f</i>''(<i>x</i><sub>0</sub>) &gt; 0</td><td><i>f</i>''(<i>x</i><sub>0</sub>) = 0 无结论 → 退回一阶导/凹凸性检验</td></tr>
 </table>`,
-    en: `<b>相关英文</b>：<code>stationary point</code> 驻点｜<code>first derivative test</code> 一阶导检验｜<code>product / quotient rule</code> 乘积 / 商法则｜<code>with respect to x</code> 对 <i>x</i> 求导`,
-    pitfall: "动笔前先圈清谁是自变量、谁是常数；题目指定 first derivative test 时严禁偷换成二阶导！",
-    example: `<b>核心求导法则</b>：(<i>uv</i>)' = <i>u</i>'<i>v</i> + <i>uv</i>'；(${F("<i>u</i>","<i>v</i>")})' = ${F("<i>u</i>'<i>v</i> − <i>uv</i>'","<i>v</i><sup>2</sup>")}。<br>
+    en: `<b>相关英文</b>：<code>stationary point</code> 驻点｜<code>first derivative test</code> 一阶导检验｜<code>point of inflection</code> 拐点｜<code>with respect to x</code> 对 <i>x</i> 求导`,
+    pitfall: "先确认对哪个变量求导；题目指定 first derivative test 时不要换成二阶导；一阶导同号只能说明非极值，不可跳过凹凸性检查直接断定水平拐点！",
+    example: `<b>求导法则</b>：(<i>uv</i>)' = <i>u</i>'<i>v</i> + <i>uv</i>'；(${F("<i>u</i>","<i>v</i>")})' = ${F("<i>u</i>'<i>v</i> − <i>uv</i>'","<i>v</i><sup>2</sup>")}。<br>
 <b>示例</b>：对 <i>x</i><sup>2</sup> + <i>xy</i> − <i>y</i><sup>2</sup> = 8 两边对 <i>x</i> 求导：<br>
 2<i>x</i> + (<i>y</i> + <i>x</i>${F("<i>dy</i>","<i>dx</i>")}) − 2<i>y</i>${F("<i>dy</i>","<i>dx</i>")} = 0 ⇒ ${F("<i>dy</i>","<i>dx</i>")} = ${F("2<i>x</i> + <i>y</i>","2<i>y</i> − <i>x</i>")}。`
   },
@@ -489,14 +508,15 @@ const CARDS = [
   },
   {
     id: "M3", subject: "maths", kind: "method", day: "12/21",
-    title: "积分选招：换元法 vs 部分分式 vs 分部积分",
-    q: `看到一道陌生积分题，怎么一眼分辨该用<b>换元法</b>、<b>部分分式</b>还是<b>分部积分</b>？部分分式的 3 种分母分别怎么拆项？`,
+    title: "陌生积分题：如何识别题型、选方法与拆项？",
+    backTitle: "换元法 vs 部分分式 vs 分部积分",
+    q: `看到一道陌生积分题（如复合结构、有理分式、或两类函数相乘），如何判断该选哪一种积分方法？有理分式的 3 种常见分母怎么拆项？`,
     core: `<b>① 三大积分法识别总表</b>：
 <table class="rule-tbl">
   <tr><th>看到的特征</th><th>优先方法</th><th>关键动作</th></tr>
   <tr><td>复合函数且外面藏着内层导数</td><td><b>换元法</b>（Substitution）</td><td>设 <i>u</i> → 换 d<i>x</i> → <b>定积分必立刻改上下限</b></td></tr>
   <tr><td>有理分式且分母能因式分解</td><td><b>部分分式</b>（Partial Fractions）</td><td>先查分子次 &lt; 分母次（否则先长除）→ 拆项求系数</td></tr>
-  <tr><td>两类不同函数相乘（如 <i>x</i>·<i>e</i><sup><i>x</i></sup>）</td><td><b>分部积分</b>（IBP）</td><td>按 <b>LIATE</b> 选 <i>u</i>，套 ∫<i>u</i> d<i>v</i> = <i>uv</i> − ∫<i>v</i> d<i>u</i></td></tr>
+  <tr><td>两类不同函数相乘（如 <i>x</i>·<i>e</i><sup><i>x</i></sup>）</td><td><b>分部积分</b>（IBP）</td><td>按 <b>LIATE（对反幂三指）</b> 选 <i>u</i>，套 ∫<i>u</i> d<i>v</i> = <i>uv</i> − ∫<i>v</i> d<i>u</i></td></tr>
 </table>
 <b>② 部分分式通用拆项表（真分式）</b>：
 <table class="rule-tbl">
@@ -512,35 +532,37 @@ const CARDS = [
   },
   {
     id: "M4", subject: "maths", kind: "knowledge", day: "12/21",
-    title: "三角降幂公式 & 平均值（Mean）vs 均方根（RMS）",
+    title: "三角降幂公式 & 有向积分／几何面积／Mean／RMS",
     q: `① 积分里出现 sin<sup>2</sup><i>θ</i> 或 cos<sup>2</sup><i>θ</i> 怎么降幂？<br>
-② 面积、平均值（Mean）和均方根（RMS）三个积分公式分别长什么样？算 RMS 哪一步最容易手滑？`,
+② <b>有向定积分</b>与<b>几何面积</b>有什么区别？平均值（Mean）和均方根（RMS）公式分别长什么样？`,
     core: `<b>① 三角降幂双公式（口诀：余弦加、正弦减，角翻倍除 2）</b>：<br>
 <span class="m">cos<sup>2</sup><i>θ</i> = ${F("1 + cos(2<i>θ</i>)","2")}</span> &nbsp;｜&nbsp; <span class="m">sin<sup>2</sup><i>θ</i> = ${F("1 − cos(2<i>θ</i>)","2")}</span> &nbsp;｜&nbsp; <span class="m">sin(2<i>θ</i>) = 2 sin <i>θ</i> cos <i>θ</i></span><br>
-<b>② 三大积分量公式对比</b>：
+<b>② 积分量公式与几何面积区分</b>：
 <table class="rule-tbl">
-  <tr><th>名称</th><th>通用公式</th><th>动作口令</th></tr>
-  <tr><td>面积 / 总量</td><td>∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>f</i>(<i>x</i>)&thinsp;d<i>x</i></td><td>直接定积分</td></tr>
-  <tr><td>平均值（Mean）</td><td>${F("1","<i>b</i> − <i>a</i>")} ∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>f</i>(<i>x</i>)&thinsp;d<i>x</i></td><td>积分 ÷ 区间长度</td></tr>
+  <tr><th>名称</th><th>通用公式</th><th>核心区别</th></tr>
+  <tr><td>有向定积分</td><td>∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>f</i>(<i>x</i>)&thinsp;d<i>x</i></td><td><i>x</i> 轴下方计为<b>负</b>（净累积量）</td></tr>
+  <tr><td>几何面积（Area）</td><td><b>∫<sub><i>a</i></sub><sup><i>b</i></sup> |<i>f</i>(<i>x</i>)|&thinsp;d<i>x</i></b></td><td>按零点分段，轴下方取负变正再相加！</td></tr>
+  <tr><td>平均值（Mean）</td><td>${F("1","<i>b</i> − <i>a</i>")} ∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>f</i>(<i>x</i>)&thinsp;d<i>x</i></td><td>有向积分 ÷ 区间长度</td></tr>
   <tr><td>均方根（RMS）</td><td>√(${F("1","<i>T</i>")} ∫<sub>0</sub><sup><i>T</i></sup> [<i>f</i>(<i>t</i>)]<sup>2</sup>&thinsp;d<i>t</i>)</td><td><b>先平方 → 求平均 → 最后开根号！</b></td></tr>
 </table>`,
-    en: `<b>相关英文</b>：<code>mean / average value</code> 平均值｜<code>root mean square (RMS)</code> 均方根｜<code>over one period T</code> 在一个周期 <i>T</i> 内`,
-    pitfall: `绝不能把 <span class="m">cos<sup>2</sup></span> 直接积成 <span class="m">${F("cos<sup>3</sup>","3")}</span>！书写时先标 <span class="m"><i>V</i><sub>RMS</sub><sup>2</sup> = …</span> 算均方值，最后一步必须开平方根（不是再平方）！`,
+    en: `<b>相关英文</b>：<code>area enclosed between the curve and the x-axis</code> 曲线与横轴围成的几何面积｜<code>mean / average value</code> 平均值｜<code>RMS</code> 均方根`,
+    pitfall: `绝不能把 <span class="m">cos<sup>2</sup></span> 直接积成 <span class="m">${F("cos<sup>3</sup>","3")}</span>！求几何面积跨 <i>x</i> 轴必须分段对 |<i>f</i>(<i>x</i>)| 积分；算 RMS 最后是开平方根，不是再平方！`,
     example: `<b>正弦交流电 RMS 通法</b>：<i>V</i>(<i>t</i>) = <i>V</i><sub>0</sub> cos(<i>ωt</i>)，周期 <i>T</i> = ${F("2<i>π</i>","<i>ω</i>")}：<br>
-<i>V</i><sub>RMS</sub><sup>2</sup> = ${F("1","<i>T</i>")} ∫<sub>0</sub><sup><i>T</i></sup> <i>V</i><sub>0</sub><sup>2</sup> ${F("1 + cos(2<i>ωt</i>)","2")} d<i>t</i> = ${F("<i>V</i><sub>0</sub><sup>2</sup>","2")}（cos 整周期积分为 0）⇒ 开根得 <i>V</i><sub>RMS</sub> = ${F("<i>V</i><sub>0</sub>","√2")}。`
+<i>V</i><sub>RMS</sub><sup>2</sup> = ${F("1","<i>T</i>")} ∫<sub>0</sub><sup><i>T</i></sup> <i>V</i><sub>0</sub><sup>2</sup> ${F("1 + cos(2<i>ωt</i>)","2")} d<i>t</i> = ${F("<i>V</i><sub>0</sub><sup>2</sup>","2")} ⇒ 开根得 <i>V</i><sub>RMS</sub> = ${F("<i>V</i><sub>0</sub>","√2")}。`
   },
   {
     id: "M5", subject: "maths", kind: "method", day: "12/21",
-    title: "一阶 ODE 题型识别：分离变量 vs 积分因子",
-    q: `遇到一阶微分方程，怎么判断该用<b>分离变量法</b>还是<b>积分因子法</b>？两种方法各自的标准步骤是什么？`,
-    core: `<b>① 识别边界（看能否乘除分开 <i>x</i> 与 <i>y</i>）</b>：
+    title: "一阶微分方程（ODE）：如何判断该用哪种解法？",
+    backTitle: "分离变量法 vs 积分因子法",
+    q: `遇到一道一阶微分方程，根据什么结构特征判断该用哪种解法？各自有哪些容易漏解或扣分的步骤？`,
+    core: `<b>一阶 ODE 两大核心解法识别表</b>：
 <table class="rule-tbl">
-  <tr><th>方程长相</th><th>选用方法</th><th>通用步骤</th></tr>
-  <tr><td>${F("d<i>y</i>","d<i>x</i>")} = <i>g</i>(<i>x</i>)·<i>h</i>(<i>y</i>)（纯乘除可拆）</td><td><b>分离变量</b>（Separable）</td><td>移成 ${F("1","<i>h</i>(<i>y</i>)")}d<i>y</i> = <i>g</i>(<i>x</i>)d<i>x</i> → 两边积分（<b>只写 1 个 +<i>C</i></b>）</td></tr>
-  <tr><td>${F("d<i>y</i>","d<i>x</i>")} + <i>P</i>(<i>x</i>)<i>y</i> = <i>Q</i>(<i>x</i>)（加减粘死）</td><td><b>积分因子</b>（Integrating Factor）</td><td><b>①首项化 1 认 <i>P</i> → ②算 I.F. = <i>e</i><sup>∫<i>P</i>d<i>x</i></sup> → ③两边同乘 → ④左合体右积分 → ⑤连 <i>C</i> 除 I.F.</b></td></tr>
+  <tr><th>方程结构特征</th><th>选用方法</th><th>通用步骤</th></tr>
+  <tr><td>${F("d<i>y</i>","d<i>x</i>")} = <i>g</i>(<i>x</i>)·<i>h</i>(<i>y</i>)（纯乘除可拆）</td><td><b>分离变量</b>（Separable）</td><td><b>①先查 <i>h</i>(<i>y</i>) = 0 的常值解</b> → ②除以 <i>h</i>(<i>y</i>) 移成 ${F("1","<i>h</i>(<i>y</i>)")}d<i>y</i> = <i>g</i>(<i>x</i>)d<i>x</i> → ③两边积分（<b>只写 1 个 +<i>C</i></b>）</td></tr>
+  <tr><td>${F("d<i>y</i>","d<i>x</i>")} + <i>P</i>(<i>x</i>)<i>y</i> = <i>Q</i>(<i>x</i>)（加减相连）</td><td><b>积分因子</b>（Integrating Factor）</td><td><b>①首项化 1 认 <i>P</i> → ②算 I.F. = <i>e</i><sup>∫<i>P</i>d<i>x</i></sup> → ③两边同乘 → ④左合体右积分 → ⑤连 <i>C</i> 除 I.F.</b></td></tr>
 </table>`,
     en: `<b>相关英文</b>：<code>separation of variables</code> 分离变量｜<code>integrating factor</code> 积分因子｜<code>general / particular solution</code> 通解 / 特解｜<code>initial / boundary condition</code> 初值 / 边界条件`,
-    pitfall: `分离变量绝不能让 ${F("d<i>y</i>","d<i>x</i>")} 和 d<i>y</i> 同时存在；积分因子求 I.F. 时不加 +C，但右边积分后 +C 必须一起除以 I.F.，代初值后 C 绝不含 <i>x</i>！`,
+    pitfall: `分离变量除以 <i>h</i>(<i>y</i>) 前别漏查 <i>h</i>(<i>y</i>)=0 的常值解，且绝不能让 ${F("d<i>y</i>","d<i>x</i>")} 和 d<i>y</i> 同框；积分因子右端 +<i>C</i> 必须连同一起除 I.F.，代初值后 <i>C</i> 绝不含 <i>x</i>！`,
     example: `<b>示例（积分因子）</b>：${F("d<i>y</i>","d<i>x</i>")} + 3<i>y</i> = 9<i>x</i>，<i>y</i>(0) = 0。<br>
 ① <i>P</i>(<i>x</i>) = 3；② I.F. = <i>e</i><sup>3<i>x</i></sup>；③ ${F("d","d<i>x</i>")}(<i>y</i>·<i>e</i><sup>3<i>x</i></sup>) = 9<i>x</i><i>e</i><sup>3<i>x</i></sup>；④ 分部积分得 <i>y</i>·<i>e</i><sup>3<i>x</i></sup> = 3<i>x</i><i>e</i><sup>3<i>x</i></sup> − <i>e</i><sup>3<i>x</i></sup> + <i>C</i>；⑤ 除 <i>e</i><sup>3<i>x</i></sup> 并代 <i>x</i>=0 得 <i>C</i>=1 ⇒ <i>y</i> = 3<i>x</i> − 1 + <i>e</i><sup>−3<i>x</i></sup>。`
   },
@@ -577,27 +599,28 @@ const CARDS = [
 <b>② 2×2 逆矩阵通式</b>：若 <b>C</b> = <table class="mat"><tr><td><i>a</i></td><td><i>b</i></td></tr><tr><td><i>c</i></td><td><i>d</i></td></tr></table> 且 det = <i>ad</i> − <i>bc</i> ≠ 0，则 <b>C</b><sup>−1</sup> = ${F("1","<i>ad</i> − <i>bc</i>")}<table class="mat"><tr><td><i>d</i></td><td>−<i>b</i></td></tr><tr><td>−<i>c</i></td><td><i>a</i></td></tr></table>（<b>主换、副变号、除 det</b>）。<br>
 <b>③ 三角形面积</b>：三点坐标各写一行、<b>第 3 列全补 1</b>，Area = ${F("1","2")}|det|。`,
     en: `<b>相关英文</b>：<code>singular matrix</code> 奇异矩阵（det=0）｜<code>inverse / transpose / identity</code> 逆 / 转置 / 单位阵｜<code>adjoint matrix</code> 伴随矩阵`,
-    pitfall: `一般矩阵乘法 <b>AB</b> ≠ <b>BA</b>，顺序严禁互换；3×3 矩阵每行含 ${F("1","<i>E</i>")} 提到行列式外是 ${F("1","<i>E</i><sup>3</sup>")}；矩阵乘法务必写全逐项加减过程！`,
+    pitfall: `一般矩阵乘法 <b>AB</b> ≠ <b>BA</b>，顺序严禁互换；3×3 矩阵每行含 ${F("1","<i>E</i>")} 提到行列式外是 ${F("1","<i>E</i><sup>3</sup>")}；矩阵用圆括号 ( )，行列式用竖线 | | 或 det！`,
     example: `<b>示例</b>：2×2 矩阵 det <b>A</b> = 3 ⇒ det(2<b>A</b>) = 2<sup>2</sup>×3 = 12；3×3 行列式可用 Sarrus 斜线法或第一行/列代数余子式展开（符号棋盘 + − +）。`
   },
   {
     id: "M8", subject: "maths", kind: "method", day: "12/22",
-    title: "高斯消元判解分类 & 特征值/特征向量求法",
-    q: `① 增广矩阵消成上三角后，怎么根据最后一行快速判断 Rank 以及解的 3 种情形？<br>
-② 求特征值（eigenvalues）与特征向量（eigenvectors）的两条通用方程与秒验法是什么？`,
-    core: `<b>① 高斯消元判解 3 情形</b>（Rank = 系数矩阵非零行数）：
+    title: "线性方程组解的判定 & 矩阵特征问题识别",
+    backTitle: "高斯消元判解分类 & 特征值/特征向量求法",
+    q: `① 增广矩阵化成阶梯形后，按什么先后顺序严谨判断「无解 / 唯一解 / 无穷多解」？（能只看有没有全零行吗？）<br>
+② 题目要求 <code>eigenvalues</code> 与 <code>eigenvectors</code> 时，分别建立什么方程、怎么 5 秒验算？`,
+    core: `<b>① 阶梯形严谨判解 2 步法（设未知数个数为 <i>n</i>，系数矩阵秩为 <i>r</i>）</b>：
 <table class="rule-tbl">
-  <tr><th>阶梯末行形态</th><th>解的类型</th><th>处理</th></tr>
-  <tr><td>无全零行（Rank = 未知数个数）</td><td><code>unique solution</code>（唯一解）</td><td>自下而上回代求值</td></tr>
-  <tr><td>全零行 <code>[0 0 0 | 0]</code></td><td><code>indeterminate</code>（无穷多解）</td><td>设自由变量写参数解</td></tr>
-  <tr><td>矛盾行 <code>[0 0 0 | 非0]</code></td><td><code>inconsistent</code>（无解）</td><td>直接下结论停笔</td></tr>
+  <tr><th>检查顺序</th><th>条件</th><th>解的类型</th></tr>
+  <tr><td><b>第 1 步：先查矛盾行</b></td><td>出现 <code>[0 … 0 | 非0]</code></td><td><b><code>inconsistent</code>（无解）</b>，直接停笔</td></tr>
+  <tr><td><b>第 2 步：无矛盾行时比秩</b></td><td><i>r</i> = <i>n</i>（系数矩阵秩 = 未知数个数）</td><td><b><code>unique solution</code>（唯一解）</b>，回代求值</td></tr>
+  <tr><td><b>第 2 步：无矛盾行时比秩</b></td><td><i>r</i> &lt; <i>n</i>（系数矩阵秩 &lt; 未知数个数）</td><td><b><code>indeterminate</code>（无穷多解）</b>，设自由变量</td></tr>
 </table>
-<b>② 特征值与特征向量通用步骤</b>：<br>
+<b>② 特征值与特征向量通法</b>：<br>
 1. 特征方程：<b>det(<b>A</b> − <i>λ</i><b>I</b>) = 0</b> → 求出所有 <i>λ</i>；<br>
 2. 秒验双律：<b>∑<i>λ</i><sub><i>i</i></sub> = trace(<b>A</b>)</b>（主对角和）且 <b>∏<i>λ</i><sub><i>i</i></sub> = det(<b>A</b>)</b>；<br>
 3. 特征向量：对每个 <i>λ</i> 解 <b>(<b>A</b> − <i>λ</i><b>I</b>)${V("X")} = ${V("0")}</b>（标 <i>k</i> ≠ 0；若求 <code>unit eigenvector</code> 则令 <i>k</i> = 1 后除以模长）。`,
     en: `<b>相关英文</b>：<code>augmented matrix</code> 增广矩阵｜<code>row operations</code> 行变换｜<code>characteristic equation</code> 特征方程｜<code>eigenvalue / eigenvector</code> 特征值 / 向量`,
-    pitfall: "高斯消元每步标行变换、交叉乘避分数、回代完 5 秒代回原方程验算；特征向量系数 k 必须注明 k ≠ 0！",
+    pitfall: "绝不能只看有没有全零行（比如 2 个方程 3 个未知数即使无全零行也 r < n 为无穷多解）！必须先查矛盾行，再比较系数矩阵秩 r 与未知数个数 n！",
     example: `<b>示例</b>：<b>A</b> = <table class="mat"><tr><td>3</td><td>1</td></tr><tr><td>1</td><td>3</td></tr></table> ⇒ (3−<i>λ</i>)<sup>2</sup> − 1 = 0 ⇒ <i>λ</i><sub>1</sub> = 4, <i>λ</i><sub>2</sub> = 2（验：4+2=6=trace，4×2=8=det）；<i>λ</i>=4 时 −<i>x</i>+<i>y</i>=0 ⇒ ${V("X")} = <i>k</i><table class="mat"><tr><td>1</td></tr><tr><td>1</td></tr></table>，单位向量 ${F("1","√2")}<table class="mat"><tr><td>1</td></tr><tr><td>1</td></tr></table>。`
   },
   {
@@ -610,31 +633,31 @@ const CARDS = [
   <tr><th>维度</th><th>点积 ${V("a")} · ${V("b")}</th><th>叉积 ${V("a")} × ${V("b")}</th></tr>
   <tr><td>结果类型</td><td><b>标量</b>（纯数字，无箭头）</td><td><b>向量</b>（带 ${V("i")},${V("j")},${V("k")}，垂直两原向量）</td></tr>
   <tr><td>交换律</td><td>可交换（${V("a")}·${V("b")} = ${V("b")}·${V("a")}）</td><td><b>反交换（${V("a")}×${V("b")} = −${V("b")}×${V("a")}）</b></td></tr>
-  <tr><td>高频考题</td><td>夹角 cos<i>θ</i> = ${F(V("a")+"·"+V("b"),"|"+V("a")+"||"+V("b")+"|")}、判垂直（=0）、做功 <i>W</i>=${V("F")}·Δ${V("r")}</td><td>法向量（normal / perpendicular）、力矩 ${V("M")}=${V("r")}×${V("F")}、安培力、面积</td></tr>
+  <tr><td>高频考题</td><td>夹角 cos<i>θ</i> = ${F(V("a")+"·"+V("b"),"|"+V("a")+"||"+V("b")+"|")}、判垂直（=0）、做功 <i>W</i>=${V("F")}·Δ${V("r")}</td><td>法向量（normal / perpendicular）、力矩 ${V("M")}=${V("r")}×${V("F")}、磁力、面积</td></tr>
 </table>
 <b>② 手写硬规</b>：向量与基底必加顶箭头（${V("v")},${V("F")},${V("i")},${V("j")},${V("k")}，单位向量 ${H("v")} = ${F(V("v"),"|"+V("v")+"|")}）；模长必写竖杠 |${V("v")}|；<b>标量与复数虚数单位 <i>j</i> 严禁加箭头！</b>`,
     en: `<b>相关英文</b>：<code>scalar / dot product</code> 点积｜<code>vector / cross product</code> 叉积｜<code>perpendicular / normal to</code> 垂直于｜<code>unit vector</code> 单位向量`,
-    pitfall: "位移永远是终点减起点 Δr = B − A；向量写 i, j, k 或竖排列向量，不用横排逗号坐标；做功写点号 · 绝不写 ×！",
+    pitfall: "位移永远是终点减起点 Δr = B − A；向量写 i, j, k 或圆括号列向量，不用横排逗号坐标；做功写点号 · 绝不写 ×！",
     example: `<b>向量求导</b>：${V("v")} = ${F("d"+V("r"),"d<i>t</i>")}，${V("a")} = ${F("d"+V("v"),"d<i>t</i>")} —— <b>先逐分量求完导，最后再代 <i>t</i> 值</b>，${V("i")},${V("j")},${V("k")} 当固定方向标签原样照抄！`
   },
   {
     id: "M10", subject: "maths", kind: "knowledge", day: "12/23",
     title: "3×3 叉积行列式通法、顺序规则与 5 秒验算",
     q: `① 计算三维叉积 ${V("a")} × ${V("b")} 的 3×3 行列式怎么摆？展开哪一列自带负号？<br>
-② 物理力矩和安培力谁在前谁在后？算完叉积怎么用 5 秒立刻检查有没有算错？`,
+② 物理力矩和载流导线受磁力的顺序分别是什么？算完叉积怎么用 5 秒立刻验算？`,
     core: `<b>① 3×3 叉积行列式（符号棋盘 ＋ − ＋）</b>：<br>
-${V("a")} × ${V("b")} = <table class="mat"><tr><td>${V("i")}</td><td>${V("j")}</td><td>${V("k")}</td></tr><tr><td><i>a</i><sub>1</sub></td><td><i>a</i><sub>2</sub></td><td><i>a</i><sub>3</sub></td></tr><tr><td><i>b</i><sub>1</sub></td><td><i>b</i><sub>2</sub></td><td><i>b</i><sub>3</sub></td></tr></table> = (<i>a</i><sub>2</sub><i>b</i><sub>3</sub> − <i>a</i><sub>3</sub><i>b</i><sub>2</sub>)${V("i")} <b>− (<i>a</i><sub>1</sub><i>b</i><sub>3</sub> − <i>a</i><sub>3</sub><i>b</i><sub>1</sub>)${V("j")}</b> + (<i>a</i><sub>1</sub><i>b</i><sub>2</sub> − <i>a</i><sub>2</sub><i>b</i><sub>1</sub>)${V("k")}<br>
-<b>② 三大工程/几何公式（顺序绝不能反！）</b>：
+${V("a")} × ${V("b")} = <table class="det"><tr><td>${V("i")}</td><td>${V("j")}</td><td>${V("k")}</td></tr><tr><td><i>a</i><sub>1</sub></td><td><i>a</i><sub>2</sub></td><td><i>a</i><sub>3</sub></td></tr><tr><td><i>b</i><sub>1</sub></td><td><i>b</i><sub>2</sub></td><td><i>b</i><sub>3</sub></td></tr></table> = (<i>a</i><sub>2</sub><i>b</i><sub>3</sub> − <i>a</i><sub>3</sub><i>b</i><sub>2</sub>)${V("i")} <b>− (<i>a</i><sub>1</sub><i>b</i><sub>3</sub> − <i>a</i><sub>3</sub><i>b</i><sub>1</sub>)${V("j")}</b> + (<i>a</i><sub>1</sub><i>b</i><sub>2</sub> − <i>a</i><sub>2</sub><i>b</i><sub>1</sub>)${V("k")}<br>
+<b>② 工程与几何公式（顺序绝不能反！）</b>：
 <table class="rule-tbl">
-  <tr><th>应用场景</th><th>公式（顺序固定）</th><th>备注</th></tr>
-  <tr><td>力矩（Moment / Torque）</td><td><b>${V("M")} = ${V("r")} × ${V("F")}</b></td><td>第 2 行放位置 ${V("r")}，第 3 行放力 ${V("F")}；单位 N m</td></tr>
-  <tr><td>安培力（Force on conductor）</td><td><b>${V("F")} = ${V("J")} × ${V("B")}</b></td><td>电流反向 ⇒ 力反向</td></tr>
+  <tr><th>应用场景</th><th>公式（顺序固定）</th><th>符号与单位说明</th></tr>
+  <tr><td>力矩（Moment / Torque）</td><td><b>${V("M")} = ${V("r")} × ${V("F")}</b></td><td>第 2 行位置 ${V("r")}，第 3 行力 ${V("F")}；单位 N m</td></tr>
+  <tr><td>载流直导线受磁力</td><td><b>${V("F")} = <i>I</i>${V("ℓ")} × ${V("B")}</b>（总力）</td><td>${V("ℓ")} 沿电流方向；若题给电流矢量 ${V("J")}（W3-V1 例题）则 ${V("J")}×${V("B")} 为单位长度受力（N m<sup>−1</sup>）；若 ${V("J")} 指体电流密度则为力密度（N m<sup>−3</sup>）</td></tr>
   <tr><td>平行四边形 / 三角形面积</td><td>|${V("a")} × ${V("b")}| ／ ${F("1","2")}|${V("a")} × ${V("b")}|</td><td>求单位法向量则除以 |${V("a")} × ${V("b")}|</td></tr>
 </table>
-<b>③ 5 秒点积验算</b>：叉积必与两原向量垂直 ⇒ 算 <b>${V("a")} · (${V("a")} × ${V("b")}) = 0</b>，不为 0 立刻报警有口算错误！`,
+<b>③ 5 秒点积验算</b>：算 <b>${V("a")} · (${V("a")} × ${V("b")}) = 0</b>，不为 0 立刻报警有口算错误！`,
     en: `<b>相关英文</b>：<code>moment about the origin</code> 绕原点的力矩｜<code>area of a parallelogram</code> 平行四边形面积`,
-    pitfall: "最易扣分两处：中间 −j 括号自带负号别忘变号；题干常故意先给力 F 再给位置 r，摆行列式前一定先核对顺序！",
-    example: `<b>验算示例</b>：若 ${V("r")} = 2${V("i")}−3${V("j")}+5${V("k")}，算得 ${V("M")} = −${V("i")}+46${V("j")}+28${V("k")}，验算 ${V("r")}·${V("M")} = −2 − 138 + 140 = 0 ✅（若不小心算成 45，则得 3 ≠ 0 秒揪出错误！）。`
+    pitfall: "最易扣分两处：中间 −j 括号自带负号别忘变号；看清题干对 J 的定义（单位长度电流向量 vs 体电流密度），以及是否先给 F 再给 r！",
+    example: `<b>验算示例</b>：若 ${V("r")} = 2${V("i")}−3${V("j")}+5${V("k")}，算得 ${V("M")} = −${V("i")}+46${V("j")}+28${V("k")}，验算 ${V("r")}·${V("M")} = −2 − 138 + 140 = 0 ✅（若算错成 45 则得 3 ≠ 0 秒查出！）。`
   },
   {
     id: "M11", subject: "maths", kind: "knowledge", day: "12/23",
@@ -656,113 +679,118 @@ ${V("a")} × ${V("b")} = <table class="mat"><tr><td>${V("i")}</td><td>${V("j")}<
   },
   {
     id: "M12", subject: "maths", kind: "knowledge", day: "12/24",
-    title: "一阶积分因子合体写法 & 分部积分 LIATE 模板",
+    title: "一阶积分因子合体写法 & 分部积分 LIATE 经验法",
     q: `① 一阶线性 ODE 乘完积分因子 I.F. 后，等号左边为什么能直接合体、必须怎么写？<br>
-② 分部积分（IBP）通用公式是什么？怎么用 LIATE 口诀选谁当 <i>u</i>、谁当 d<i>v</i>？`,
+② 分部积分（IBP）通用公式是什么？选 <i>u</i> 的 LIATE 经验顺序分别对应哪 5 类函数？`,
     core: `<b>① 积分因子标准模板</b>：<br>
 • 标准形：<b>${F("d<i>y</i>","d<i>x</i>")} + <i>P</i>(<i>x</i>)<i>y</i> = <i>Q</i>(<i>x</i>)</b>（首项系数必须先化为 1！）<br>
 • 积分因子：<b>I.F. = <i>e</i><sup>∫<i>P</i>(<i>x</i>)d<i>x</i></sup></b><br>
 • 左边逆用乘积求导，<b>必须打包进括号</b>：<b>${F("d","d<i>x</i>")}(<i>y</i> · I.F.) = <i>Q</i>(<i>x</i>) · I.F.</b>（绝不能写成 ${F("d<i>y</i>","d<i>x</i>")}·I.F.！）<br>
 <b>② 分部积分（IBP）通用模板</b>：<br>
 <b>∫ <i>u</i> ${F("d<i>v</i>","d<i>x</i>")} d<i>x</i> = <i>uv</i> − ∫ <i>v</i> ${F("d<i>u</i>","d<i>x</i>")} d<i>x</i></b><br>
-<b>选 <i>u</i> 优先级（LIATE / 反对幂三指）</b>：<b>L</b>og 对数 → <b>I</b>nverse trig 反三角 → <b>A</b>lgebraic 幂函数 → <b>T</b>rig 三角 → <b>E</b>xp 指数（排在前的当 <i>u</i> 求导，排在后的当 d<i>v</i> 积分）。`,
+<b>选 <i>u</i> 经验法（LIATE ＝ 对、反、幂、三、指）</b>：<b>L</b>og 对数 → <b>I</b>nverse trig 反三角 → <b>A</b>lgebraic 幂函数 → <b>T</b>rig 三角 → <b>E</b>xp 指数（仅为常用经验法：排在前的优先作 <i>u</i> 求导，排在后的作 d<i>v</i> 积分）。`,
     en: `<b>相关英文</b>：<code>show that</code> 证明（须写出代入初值的中间步骤）｜<code>constant of integration</code> 积分常数`,
-    pitfall: "电路题若题干已有电容 C，积分常数必须改叫 +K！应用题牢记起手三步：①先写通用模板 → ②分清变量 vs 常数 → ③再开算！",
-    example: `<b>IBP 示例</b>：∫ <i>x e</i><sup>−2<i>x</i></sup> d<i>x</i>，按 LIATE 选 <i>u</i> = <i>x</i>（幂）、${F("d<i>v</i>","d<i>x</i>")} = <i>e</i><sup>−2<i>x</i></sup>（指）⇒ <i>v</i> = −${F("1","2")}<i>e</i><sup>−2<i>x</i></sup> ⇒ 结果 −${F("<i>x</i>","2")}<i>e</i><sup>−2<i>x</i></sup> − ${F("1","4")}<i>e</i><sup>−2<i>x</i></sup> + <i>C</i>。`
+    pitfall: "电路题若题干已有电容 C，积分常数必须改叫 +K！LIATE 只是选 u 的经验法（如 ∫ e^x sin x dx 选谁都需循环两次再移项）！",
+    example: `<b>IBP 示例</b>：∫ <i>x e</i><sup>−2<i>x</i></sup> d<i>x</i>，按对反幂三指选 <i>u</i> = <i>x</i>（幂）、${F("d<i>v</i>","d<i>x</i>")} = <i>e</i><sup>−2<i>x</i></sup>（指）⇒ <i>v</i> = −${F("1","2")}<i>e</i><sup>−2<i>x</i></sup> ⇒ −${F("<i>x</i>","2")}<i>e</i><sup>−2<i>x</i></sup> − ${F("1","4")}<i>e</i><sup>−2<i>x</i></sup> + <i>C</i>。`
   },
   {
     id: "M13", subject: "maths", kind: "method", day: "12/24",
-    title: "二阶常系数 ODE：三类根通解、阻尼英文名与非齐次 PI",
-    q: `① 面对二阶常系数齐次方程 <i>a y</i>'' + <i>b y</i>' + <i>c y</i> = 0，辅助方程的 3 类根分别对应哪 3 条通解公式与哪 3 个阻尼英文词？<br>
-② 右端不为 0（非齐次）时，总通解怎么组？常见右端怎么设特解 PI？`,
-    core: `<b>① 辅助方程 <i>a r</i><sup>2</sup> + <i>b r</i> + <i>c</i> = 0 三类根与阻尼对照表</b>：
+    title: "二阶常系数微分方程：通解、阻尼与特解识别",
+    backTitle: "二阶常系数齐次三类根通解、阻尼分类与非齐次 PI",
+    q: `① 面对二阶常系数齐次方程 <i>a y</i>'' + <i>b y</i>' + <i>c y</i> = 0，辅助方程 3 类根分别对应哪 3 条通解公式？在阻尼振动模型中叫什么阻尼？<br>
+② 右端不为 0 时怎么组总通解？如果试探特解 PI 与齐次解重合怎么办？`,
+    core: `<b>① 辅助方程 <i>a r</i><sup>2</sup> + <i>b r</i> + <i>c</i> = 0 三类根与阻尼对照</b>（阻尼名称适用于线性阻尼振动模型 <i>m</i><i>x</i>'' + <i>d</i><i>x</i>' + <i>k</i><i>x</i> = 0，其中 <i>m, d, k</i> &gt; 0）：
 <table class="rule-tbl">
-  <tr><th>判别式与根</th><th>齐次通解（CF）</th><th>物理阻尼英文名</th></tr>
+  <tr><th>判别式与根</th><th>齐次通解（CF）</th><th>阻尼振动模型分类</th></tr>
   <tr><td>Δ &gt; 0：两不同实根 <i>r</i><sub>1</sub> ≠ <i>r</i><sub>2</sub></td><td><i>C</i><sub>1</sub><i>e</i><sup><i>r</i><sub>1</sub><i>t</i></sup> + <i>C</i><sub>2</sub><i>e</i><sup><i>r</i><sub>2</sub><i>t</i></sup></td><td><code>overdamped</code>（过阻尼）</td></tr>
   <tr><td>Δ = 0：重根 <i>r</i><sub>1</sub> = <i>r</i><sub>2</sub> = <i>r</i></td><td>(<i>C</i><sub>1</sub> + <i>C</i><sub>2</sub><i>t</i>)<i>e</i><sup><i>rt</i></sup></td><td><code>critically damped</code>（临界阻尼）</td></tr>
-  <tr><td>Δ &lt; 0：复根 <i>α</i> ± <i>βj</i></td><td><i>e</i><sup><i>αt</i></sup>(<i>C</i><sub>1</sub>cos <i>βt</i> + <i>C</i><sub>2</sub>sin <i>βt</i>)</td><td><code>underdamped</code>（欠阻尼；<i>α</i>=0 简谐）</td></tr>
+  <tr><td>Δ &lt; 0：复根 <i>α</i> ± <i>βj</i></td><td><i>e</i><sup><i>αt</i></sup>(<i>C</i><sub>1</sub>cos <i>βt</i> + <i>C</i><sub>2</sub>sin <i>βt</i>)</td><td><code>underdamped</code>（欠阻尼；<i>d</i>=0 时 <i>α</i>=0 简谐）</td></tr>
 </table>
-<b>② 非齐次总通解</b>：<b><i>y</i> = <i>y</i><sub>CF</sub> + <i>y</i><sub>PI</sub></b>（必须先合并完再求导代初值定 <i>C</i><sub>1</sub>, <i>C</i><sub>2</sub>！）。常见 PI 试探：一次项 <i>kt</i> → 设 <i>At</i> + <i>B</i>；指数 <i>e</i><sup><i>kt</i></sup> → 设 <i>Ae</i><sup><i>kt</i></sup>；sin/cos <i>ωt</i> → 设 <i>A</i>cos <i>ωt</i> + <i>B</i>sin <i>ωt</i>。`,
+<b>② 非齐次总通解</b>：<b><i>y</i> = <i>y</i><sub>CF</sub> + <i>y</i><sub>PI</sub></b>（必须先合并完再求导代初值定 <i>C</i><sub>1</sub>, <i>C</i><sub>2</sub>！）。常见 PI 试探：<i>kt</i> → <i>At</i> + <i>B</i>；<i>e</i><sup><i>kt</i></sup> → <i>Ae</i><sup><i>kt</i></sup>；sin/cos <i>ωt</i> → <i>A</i>cos <i>ωt</i> + <i>B</i>sin <i>ωt</i>；<b>若试探式与齐次解重合，按对应特征根重数 <i>s</i> 将整个试探式乘 <i>t</i><sup><i>s</i></sup></b>（如单重根乘 <i>t</i>，二重根乘 <i>t</i><sup>2</sup>）！`,
     en: `<b>相关英文</b>：<code>complementary function (CF)</code> 齐次通解｜<code>particular integral (PI)</code> 非齐次特解｜<code>released from rest / initial velocity zero</code> 藏着 <i>t</i>=0 时 <i>x</i>'(0)=0`,
-    pitfall: "辅助方程用字母 r（别和变量 x 撞名）；弹簧胡克定律 F = kΔL 中 ΔL 是伸长量（总长 − 原长），初位移 x(0) 也是离平衡位置的偏移量！",
-    example: `<b>负数开根</b>：<i>r</i><sup>2</sup> = −64 ⇒ <i>r</i> = ±8<i>j</i>（纯虚根，<i>α</i>=0 ⇒ <i>x</i> = <i>C</i><sub>1</sub>cos 8<i>t</i> + <i>C</i><sub>2</sub>sin 8<i>t</i>）。<br>
-<b>定常数步骤</b>：先求 <i>x</i>'(<i>t</i>)，把 <i>t</i> = 0 分别代入 <i>x</i>(0) 与 <i>x</i>'(0)（记 cos 0 = 1, sin 0 = 0）。`
+    pitfall: "辅助方程用字母 r（别和变量 x 撞名）；胡克定律 F = kΔL 中 ΔL 是伸长量（总长 − 原长），初位移 x(0) 也是离平衡位置的偏移量！",
+    example: `<b>重合改写示例</b>：若 CF 含 <i>C</i><sub>1</sub><i>e</i><sup>2<i>t</i></sup>（单根 <i>r</i>=2，重数 <i>s</i>=1），右端恰为 5<i>e</i><sup>2<i>t</i></sup>，则 PI 改设 <i>At e</i><sup>2<i>t</i></sup>；若 <i>r</i>=2 为二重根（<i>s</i>=2），则 PI 改设 <i>At</i><sup>2</sup><i>e</i><sup>2<i>t</i></sup>。`
   },
   {
     id: "M14", subject: "maths", kind: "knowledge", day: "12/24",
     title: "两大数值方法通法：Euler 步进表 & Newton-Raphson 求根",
     q: `① <b>Euler 法</b>递推的两条公式和 4 列表格结构是什么？<br>
-② <b>Newton-Raphson 法</b>的迭代通式是什么？什么情况下它会失效（不收敛），考场用哪句极简英文解释？`,
+② <b>Newton-Raphson 法</b>的迭代通式是什么？导数接近零 vs 非根处导数为零分别意味着什么？`,
     core: `<b>① Euler 法（数值解 ODE，给定步长 <i>h</i> 与初值 (<i>x</i><sub>0</sub>, <i>y</i><sub>0</sub>)）</b>：<br>
 • 递推公式：<b><i>x</i><sub><i>n</i>+1</sub> = <i>x</i><sub><i>n</i></sub> + <i>h</i></b>，<b><i>y</i><sub><i>n</i>+1</sub> = <i>y</i><sub><i>n</i></sub> + <i>h</i> ${F("d<i>y</i>","d<i>x</i>")}</b><br>
 • 4 列表格：<i>x</i><sub><i>n</i></sub> ｜ <i>y</i><sub><i>n</i></sub> ｜ ${F("d<i>y</i>","d<i>x</i>")} ｜ <i>y</i><sub><i>n</i>+1</sub>（算出的 <i>y</i><sub><i>n</i>+1</sub> 斜抄到下一行 <i>y</i><sub><i>n</i></sub>，<b>抄到目标 <i>x</i> 立刻停笔写 ≈</b>！）<br>
 <b>② Newton-Raphson 法（数值求 <i>f</i>(<i>x</i>) = 0 的根）</b>：<br>
 • 迭代公式：<b><i>x</i><sub><i>n</i>+1</sub> = <i>x</i><sub><i>n</i></sub> − ${F("<i>f</i>(<i>x</i><sub><i>n</i></sub>)","<i>f</i>'(<i>x</i><sub><i>n</i></sub>)")}</b>（分子原函数、分母导数，<b>全带下标 <i>x</i><sub><i>n</i></sub></b>！）<br>
-• 失效条件与极简英文解释：当 <i>f</i>'(<i>x</i><sub>0</sub>) ≈ 0 时分母趋零（切线几乎水平）→ <b><code>f'(x0) ≈ 0, so it does not converge / diverges.</code></b>`,
-    en: `<b>相关英文</b>：<code>step size h</code> 步长｜<code>converge</code> 收敛（聚拢到真根）｜<code>diverge</code> 发散（跑飞）｜<code>poor initial guess</code> 糟糕的初值`,
-    pitfall: "N-R 每一步都是把上一步刚算出的数值 x_n 代入 f 和 f'，绝不是代下标 0, 1, 2；Euler 步长 h 越小越精确但步数越多！",
-    example: `<b>无计算器技巧</b>：当 <i>h</i> = 0.1 时，<i>h</i>·${F("d<i>y</i>","d<i>x</i>")} 就是把斜率的小数点左移 1 位再和 <i>y</i><sub><i>n</i></sub> 对齐相加；看到 <i>x</i><sub><i>n</i></sub> 已到目标值（如 0.5）就停在 <i>y</i><sub><i>n</i></sub> 列，绝不多算一行！`
+• <b>失效与不良初值区分</b>：<br>
+&nbsp; – <b>非根处 <i>f</i>'(<i>x</i><sub><i>n</i></sub>) = 0</b>：分母为零（水平切线与 <i>x</i> 轴无交点），<b>无法按该公式进行这一步</b>；<br>
+&nbsp; – <b><i>f</i>'(<i>x</i><sub><i>n</i></sub>) 接近 0</b>：步长可能过大导致跳离目标根或收敛很慢（属 poor initial guess，但<b>不能仅凭接近零就直接断言必然发散</b>）。`,
+    en: `<b>相关英文</b>：<code>step size h</code> 步长｜<code>converge</code> 收敛｜<code>diverge</code> 发散｜<code>poor initial choice</code> 不佳的初值`,
+    pitfall: "N-R 每一步都是把上一步刚算出的数值 x_n 代入 f 和 f'，绝不是代下标 0, 1, 2；Euler 步长 h 越小通常越接近真解但计算步数越多！",
+    example: `<b>无计算器技巧</b>：当 <i>h</i> = 0.1 时，<i>h</i>·${F("d<i>y</i>","d<i>x</i>")} 就是把斜率的小数点左移 1 位再和 <i>y</i><sub><i>n</i></sub> 对齐相加；走到目标 <i>x</i><sub><i>n</i></sub> 时直接读 <i>y</i><sub><i>n</i></sub> 列，绝不多算一行！`
   },
   {
     id: "M15", subject: "maths", kind: "method", day: "12/26",
-    title: "嵌套链式求导 & 含常数电路求导／相位证明通法",
-    q: `① 遇到多层复合函数（如指数里套平方、平方里套一次式）怎么求导不漏层？<br>
-② 工程电路题满屏常数（<i>C, L, V</i><sub><i>c</i></sub>, <i>ω</i>）还要求用恒等式 <code>Show that</code> 相位超前 ${F("<i>π</i>","2")}，通用起手和变号技巧是什么？`,
-    core: `<b>① 嵌套链式法则（Nested Chain Rule）</b>：从最外层到最内层逐层求导，全部相乘：<br>
-• ${F("d","d<i>x</i>")}(<i>e</i><sup><i>u</i></sup>) = <i>e</i><sup><i>u</i></sup>·${F("d<i>u</i>","d<i>x</i>")}（直接保留 <code>exp(⋯)</code> 比挤右上角更不易写错括号！）<br>
-• ${F("d","d<i>x</i>")}(<i>u</i><sup><i>n</i></sup>) = <i>n u</i><sup><i>n</i>−1</sup>·${F("d<i>u</i>","d<i>x</i>")}<br>
-• ${F("d","d<i>t</i>")}(cos(<i>kt</i>)) = −<i>k</i> sin(<i>kt</i>) ｜ ${F("d","d<i>t</i>")}(sin(<i>kt</i>)) = <i>k</i> cos(<i>kt</i>)<br>
-<b>② 含常数电路求导 ＋ 相位证明 3 步</b>：<br>
-1. 先标出<b>唯一自变量</b>（看 d/d<i>t</i> 分母），其余物理字母全当数字常数照抄不动；<br>
+    title: "多层复合函数 & 含多字母工程电路求导识别",
+    backTitle: "嵌套链式求导 & 含常数电路求导／相位证明",
+    q: `① 遇到多层嵌套的复合函数怎么求导不漏层？<br>
+② 工程电路题里满屏物理字母（<i>C, L, V</i><sub><i>c</i></sub>, <i>i, v, Q, ω</i>），对 <i>t</i> 求导前怎么分清谁是常量、谁仍是 <i>t</i> 的函数？怎么证相位超前 ${F("<i>π</i>","2")}？`,
+    core: `<b>① 嵌套链式法则（Nested Chain Rule）</b>：从最外层到最内层逐层求导连乘：<br>
+• ${F("d","d<i>x</i>")}(<i>e</i><sup><i>u</i></sup>) = <i>e</i><sup><i>u</i></sup>·${F("d<i>u</i>","d<i>x</i>")}（保留 <code>exp(⋯)</code> 比挤在右上角更防括号写错）<br>
+• ${F("d","d<i>x</i>")}(<i>u</i><sup><i>n</i></sup>) = <i>n u</i><sup><i>n</i>−1</sup>·${F("d<i>u</i>","d<i>x</i>")} ｜ ${F("d","d<i>t</i>")}(cos <i>kt</i>) = −<i>k</i> sin <i>kt</i> ｜ ${F("d","d<i>t</i>")}(sin <i>kt</i>) = <i>k</i> cos <i>kt</i><br>
+<b>② 含多字母工程求导 ＋ 相位证明 3 步</b>：<br>
+1. <b>严谨区分常量与函数</b>：对 <i>t</i> 求导时，<b>只有题目已知不随 <i>t</i> 变化的量</b>（如恒定电容 <i>C</i>、恒定电感 <i>L</i>、定振幅 <i>V</i><sub><i>c</i></sub>、常角频率 <i>ω</i>）才视为常量；<b>电流 <i>i</i>(<i>t</i>)、电压 <i>v</i>(<i>t</i>)、电荷 <i>Q</i>(<i>t</i>) 等随时间变化的物理量仍须当作 <i>t</i> 的函数求导！</b><br>
 2. 乘负数必须套括号：如 <i>C V</i><sub><i>c</i></sub> <i>ω</i><b>(−sin <i>ωt</i>)</b>；<br>
-3. 凑相位恒等式：用奇函数 <b>−sin(<i>A</i>) = sin(−<i>A</i>)</b> 把负号收进去，再代入题给 sin<i>θ</i> = cos(${F("<i>π</i>","2")} − <i>θ</i>) 并写全中间步！`,
+3. 凑相位恒等式：用 <b>−sin(<i>A</i>) = sin(−<i>A</i>)</b> 把负号收进去，再代题给 sin<i>θ</i> = cos(${F("<i>π</i>","2")} − <i>θ</i>) 并写全中间步！`,
     en: `<b>相关英文</b>：<code>nested chain rule</code> 嵌套链式法则｜<code>constant capacitance / inductance</code> 恒定电容 / 电感｜<code>use ... to show that ...</code> 利用给定等式证明`,
     pitfall: `平方绝不能把外面的负号圈进去：<span class="m">−(${F("<i>x</i> − 2","2")})<sup>2</sup> ≠ (−${F("<i>x</i> − 2","2")})<sup>2</sup></span>；乘法里的负号不套括号会被看成减号！`,
-    example: `<b>示例（电容电流）</b>：<i>Q</i><sub><i>c</i></sub> = <i>C V</i><sub><i>c</i></sub> cos(<i>ωt</i>) ⇒ <i>i</i><sub><i>c</i></sub> = ${F("d<i>Q</i><sub><i>c</i></sub>","d<i>t</i>")} = −<i>ω C V</i><sub><i>c</i></sub> sin(<i>ωt</i>) = <i>ω C V</i><sub><i>c</i></sub> sin(−<i>ωt</i>) = <i>ω C V</i><sub><i>c</i></sub> cos(${F("<i>π</i>","2")} − (−<i>ωt</i>)) = <i>ω C V</i><sub><i>c</i></sub> cos(<i>ωt</i> + ${F("<i>π</i>","2")})。`
+    example: `<b>示例（电容电流）</b>：<i>Q</i><sub><i>c</i></sub>(<i>t</i>) = <i>C V</i><sub><i>c</i></sub> cos(<i>ωt</i>)（<i>C, V</i><sub><i>c</i></sub>, <i>ω</i> 均为常数）⇒ <i>i</i><sub><i>c</i></sub>(<i>t</i>) = ${F("d<i>Q</i><sub><i>c</i></sub>","d<i>t</i>")} = −<i>ω C V</i><sub><i>c</i></sub> sin(<i>ωt</i>) = <i>ω C V</i><sub><i>c</i></sub> cos(${F("<i>π</i>","2")} − (−<i>ωt</i>)) = <i>ω C V</i><sub><i>c</i></sub> cos(<i>ωt</i> + ${F("<i>π</i>","2")})。`
   },
   {
     id: "M16", subject: "maths", kind: "knowledge", day: "12/26",
     title: "负幂／多项式工程定积分通法与量纲自检",
-    q: `① 分母含幂次或根号的工程定积分（如 ${F("<i>K</i>","<i>V</i><sup><i>n</i></sup>")}）的通用变形与积分公式是什么？<br>
-② 面对满屏工程字母的定积分，如何靠<b>手写习惯</b>和<b>物理量纲</b> 1 秒防眼花查错？`,
+    q: `① 分母含幂次或根号的工程积分（如 ${F("<i>K</i>","<i>V</i><sup><i>n</i></sup>")}）的通用变形与积分公式是什么？不定积分和定积分末尾写法有何区别？<br>
+② 如何靠<b>手写习惯</b>和<b>物理量纲</b> 1 秒防眼花查错？`,
     core: `<b>① 4 条万能变形与幂积分通式</b>（<i>n</i> ≠ −1，常数 <i>c</i> 提至积分号外）：
 <table class="rule-tbl">
   <tr><th>变形 / 积分规则</th><th>公式</th></tr>
   <tr><td>分式改负指数 / 根号改分数幂</td><td>${F("1","<i>x</i><sup><i>n</i></sup>")} = <i>x</i><sup>−<i>n</i></sup> ｜ √<i>x</i> = <i>x</i><sup>${SF("1","2")}</sup></td></tr>
   <tr><td>同底数幂相乘</td><td><i>x</i><sup><i>p</i></sup> · <i>x</i><sup><i>q</i></sup> = <i>x</i><sup><i>p</i> + <i>q</i></sup></td></tr>
-  <tr><td>幂函数定积分（<b>禁 +C</b>）</td><td>∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>c x</i><sup><i>n</i></sup> d<i>x</i> = <i>c</i> [${F("<i>x</i><sup><i>n</i>+1</sup>","<i>n</i> + 1")}]<sub><i>a</i></sub><sup><i>b</i></sup></td></tr>
+  <tr><td>幂函数不定积分（<b>必加 +<i>C</i></b>）</td><td>∫ <i>c x</i><sup><i>n</i></sup> d<i>x</i> = <i>c</i> ${F("<i>x</i><sup><i>n</i>+1</sup>","<i>n</i> + 1")} + <i>C</i></td></tr>
+  <tr><td>幂函数定积分（<b>直接代限，禁 +<i>C</i></b>）</td><td>∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>c x</i><sup><i>n</i></sup> d<i>x</i> = <i>c</i> [${F("<i>x</i><sup><i>n</i>+1</sup>","<i>n</i> + 1")}]<sub><i>a</i></sub><sup><i>b</i></sup></td></tr>
 </table>
 <b>② 考场防眼花 2 招</b>：<br>
 • <b>长度字母 <i>l</i> 一律写成弯钩花体 <i>ℓ</i></b>，彻底防止把上限 <i>l</i> 看成数字 1！<br>
 • <b>量纲自检（Dimensional Check）</b>：相加减的项量纲必须一致（如转动惯量必为 <b>纯数字 × <i>Ml</i><sup>2</sup></b>）；若出现 <i>l</i><sup>2</sup>、<i>l</i>、纯数字混加，1 秒报警代错上下限！`,
     en: `<b>相关英文</b>：<code>derive an expression in terms of the constants</code> 用题给常数推导表达式｜<code>moment of inertia</code> 转动惯量｜<code>useful work</code> 有用功`,
     pitfall: `分数负指数的负号（如 −${F("2","3")}）写长一点拉开；两段定积分相减必须加中括号，防止后面一项漏变号！`,
-    example: `<b>示例</b>：∫ ${F("<i>K</i>","<i>V</i><sup>"+SF("5","3")+"</sup>")} d<i>V</i> = <i>K</i> ∫ <i>V</i><sup>−${SF("5","3")}</sup> d<i>V</i> = −${F("3","2")}<i>K V</i><sup>−${SF("2","3")}</sup>；代 <i>K</i> = <i>p V</i><sup>${SF("5","3")}</sup> 时指数 ${F("5","3")} + (−${F("2","3")}) = 1 约成一次幂 <i>pV</i>！`
+    example: `<b>不定积分示例</b>：∫ ${F("<i>K</i>","<i>V</i><sup>"+SF("5","3")+"</sup>")} d<i>V</i> = <i>K</i> ∫ <i>V</i><sup>−${SF("5","3")}</sup> d<i>V</i> = −${F("3","2")}<i>K V</i><sup>−${SF("2","3")}</sup> <b>+ <i>C</i></b>。<br>
+<b>定积分示例</b>：∫<sub><i>V</i><sub><i>B</i></sub></sub><sup><i>V</i><sub><i>C</i></sub></sup> ${F("<i>K</i>","<i>V</i><sup>"+SF("5","3")+"</sup>")} d<i>V</i> = [−${F("3","2")}<i>K V</i><sup>−${SF("2","3")}</sup>]<sub><i>V</i><sub><i>B</i></sub></sub><sup><i>V</i><sub><i>C</i></sub></sup>（不写 +<i>C</i>，直接代上下限相减）。`
   },
 
   // ================= COMPUTING (15: C1-C15) =================
   {
     id: "C1", subject: "comp", kind: "contrast", day: "12/20",
-    title: "变量声明 vs 初始化 vs 赋值 & 命名规则",
-    q: `① C 语言中 <code>declaration</code>、<code>initialisation</code> 和 <code>assignment</code> 有什么区别？未初始化的局部变量值是多少？<br>
-② 合法变量名（identifier）和程序入口 <code>main</code> 有哪些硬规则？`,
-    core: `<b>① 三大概念辨析</b>：
+    title: "变量声明 vs 初始化 vs 赋值 & main / 命名规则",
+    q: `① C 语言中 <code>declaration</code>、<code>initialisation</code>、<code>assignment</code> 有何区别？未显式初始化的<b>普通局部变量</b>和<b>全局／静态变量</b>初值分别是什么？<br>
+② 合法标识符（identifier）与程序入口 <code>main</code> 有哪些硬规则？`,
+    core: `<b>① 三大概念与默认初值辨析</b>：
 <table class="rule-tbl">
-  <tr><th>英文术语</th><th>中文含义</th><th>写法示例</th><th>内存状态</th></tr>
-  <tr><td><code>declaration</code></td><td>声明变量</td><td><code>int a;</code></td><td><b>随机垃圾值</b>（绝非 0！）</td></tr>
-  <tr><td><code>initialisation</code></td><td>声明时赋初值</td><td><code>int b = 0;</code></td><td>确定值 <code>0</code></td></tr>
-  <tr><td><code>assignment</code></td><td>后续重新赋值</td><td><code>a = 5;</code></td><td>覆写原值</td></tr>
+  <tr><th>英文术语 / 变量类型</th><th>写法示例</th><th>内存初值规则</th></tr>
+  <tr><td>普通自动局部变量声明（<code>declaration</code>）</td><td>函数内 <code>int a;</code></td><td><b>值不确定（indeterminate）</b>，赋值前不要读取！</td></tr>
+  <tr><td>全局或 <code>static</code> 变量声明</td><td>文件顶 <code>int g;</code> / <code>static int s;</code></td><td>未显式初始化时<b>默认初值为 <code>0</code></b></td></tr>
+  <tr><td>初始化（<code>initialisation</code>）</td><td><code>int b = 0;</code></td><td>声明时即赋予确定初值 <code>0</code></td></tr>
+  <tr><td>赋值（<code>assignment</code>）</td><td><code>a = 5;</code></td><td>后续把新值写入已存在的变量</td></tr>
 </table>
-<b>② 程序骨架与命名硬规</b>：<br>
-• 每个可执行 C 程序<b>有且仅有 1 个</b> <code>int main(void)</code>。<br>
-• 标识符（<code>identifier</code>）只能用字母、数字、下划线 <code>_</code>，<b>不能以数字开头</b>、禁空格、禁关键字（如 <code>int</code>/<code>return</code>）、<b>严格区分大小写</b>（<code>Sum != sum</code>）。`,
-    en: `<b>相关英文</b>：<code>syntax error</code> 语法错（编译不过）｜<code>logic error</code> 逻辑错（能跑但结果错）｜<code>uninitialised</code> 未初始化`,
-    pitfall: "绝不要以为 int a; 会自动等于 0；累加器（如 sum = 0）和计数器在循环前必须显式初始化！",
-    example: `<b>基本数据类型</b>：<code>int</code> 整数｜<code>float</code> / <code>double</code> 浮点小数｜<code>char</code> 单字符（单引号 <code>'A'</code>，双引号 <code>"A"</code> 是字符串）。`
+<b>② 入口与命名硬规</b>：<br>
+• 每个可执行 C 程序有且仅有 <b>1 个 <code>main</code></b>，标准写法可以是 <code>int main(void)</code>，<b>也可以带命令行参数</b> <code>int main(int argc, char *argv[])</code>。<br>
+• 标识符（<code>identifier</code>）只能用字母、数字、下划线 <code>_</code>，<b>不能以数字开头</b>、禁空格、禁关键字、<b>区分大小写</b>（<code>Sum != sum</code>）。`,
+    en: `<b>相关英文</b>：<code>syntax error</code> 语法错｜<code>logic error</code> 逻辑错｜<code>uninitialised</code> 未初始化`,
+    pitfall: "函数内的普通自动局部变量绝不会自动清零！累加器（sum = 0）和计数器在循环前必须显式初始化！",
+    example: `<b>基本类型</b>：<code>int</code> 整数｜<code>float</code> / <code>double</code> 浮点小数｜<code>char</code> 单字符（单引号 <code>'A'</code>，双引号 <code>"A"</code> 是字符串）。`
   },
   {
     id: "C2", subject: "comp", kind: "knowledge", day: "12/20",
-    title: "C 算术运算符、乘方大坑与 <math.h> 常用函数",
+    title: "C 算术运算符、乘方大坑与 &lt;math.h&gt; 常用函数",
     q: `① 在 C 语言里写数学公式（如平方、分数系数、乘法），哪 3 个地方跟日常数学写法完全不同？<br>
 ② <code>&lt;math.h&gt;</code> 里乘方、开方、绝对值和自然对数分别叫什么函数？`,
     core: `<b>① 数学公式转 C 代码 3 条硬规</b>：
@@ -779,7 +807,7 @@ ${V("a")} × ${V("b")} = <table class="mat"><tr><td>${V("i")}</td><td>${V("j")}<
   },
   {
     id: "C3", subject: "comp", kind: "knowledge", day: "12/20",
-    title: "printf / scanf 格式符、& 取地址规律与文件 I/O",
+    title: "printf / scanf 格式符、&amp; 取地址规律与文件 I/O",
     q: `① <code>int</code>、<code>float</code>、<code>double</code>、<code>char</code>、字符串在 <code>printf</code> 和 <code>scanf</code> 中分别用什么格式符？哪一种在 <code>scanf</code> 时<b>不加 <code>&amp;</code></b>？<br>
 ② 读写文本文件的 4 步标准骨架是什么？`,
     core: `<b>① 格式占位符与 <code>&amp;</code> 对照表</b>：
@@ -798,8 +826,9 @@ ${V("a")} × ${V("b")} = <table class="mat"><tr><td>${V("i")}</td><td>${V("j")}<
   },
   {
     id: "C4", subject: "comp", kind: "method", day: "12/21",
-    title: "取余 %（modulus）与关系／逻辑运算符的条件构造",
-    q: `① C 语言里如何判断奇数、偶数、整除某数、或个位数等于 5？<br>
+    title: "奇偶、整除与多条件组合：如何构造合法 C 条件？",
+    backTitle: "取余 %（modulus）与关系／逻辑运算符条件构造",
+    q: `① C 语言里如何判断奇数、偶数、被 <i>k</i> 整除、或个位数等于 5？<br>
 ② 关系运算符与逻辑运算符怎么组合才合法？C 语言如何定义真与假？`,
     core: `<b>① 取余 <code>%</code>（<code>modulus operator</code>，仅限整型！）常用模板</b>：
 <table class="rule-tbl">
@@ -827,7 +856,7 @@ ${V("a")} × ${V("b")} = <table class="mat"><tr><td>${V("i")}</td><td>${V("j")}<
   <tr><td><code>do { ... } while (条件);</code></td><td><b>先做后判</b></td><td><b>至少 1 次</b></td><td>菜单循环（<code>menu-driven</code>）、输入校验</td></tr>
 </table>
 <b>② 括号条件铁律</b>：<code>while (...)</code> 括号里永远写<b>「继续循环的条件」</b>！所以「等于 5 时退出」必须反过来写 <b><code>while (menu != 5);</code></b>（不等于 5 就继续，等于 5 变假才退出！）。`,
-    en: `<b>相关英文</b>：<code>at least once</code> 至少一次｜<code>terminates / exits</code> 终止/退出｜<code>infinite loop</code> 死循环｜<code>input validation</code> 输入校验`,
+    en: `<b>相关英文</b>：<code>at least once</code> 至少一次｜<code>terminates / exits</code> 终止/退出｜<code>input validation</code> 输入校验`,
     pitfall: "两处高频语法坑：① do-while 末尾的 while(...); 必须加分号 ;（for 和 while 头部末尾绝不加分号！）；② 菜单循环的 scanf 必须写在 do { 里面、switch 之前！",
     example: `<b>菜单循环骨架</b>：<pre>do {
     scanf("%d", &amp;menu);
@@ -837,108 +866,115 @@ ${V("a")} × ${V("b")} = <table class="mat"><tr><td>${V("i")}</td><td>${V("j")}<
   {
     id: "C6", subject: "comp", kind: "contrast", day: "12/21",
     title: "if / else if vs switch 规则、= 赋值坑与缺 break 穿透",
-    q: `① <code>if / else if</code> 和 <code>switch</code> 各自允许判断什么数据类型？<code>case</code> 后面能不能写 <code>&amp;&amp;</code> 或范围？<br>
-② <code>if (x = 2)</code> 和 <code>if (x == 2)</code> 有什么区别？<code>switch</code> 里漏写 <code>break;</code> 会发生什么？`,
-    core: `<b>① <code>if / else if</code> vs <code>switch</code> 辨析表</b>：
+    q: `① <code>switch</code> 控制表达式和 <code>case</code> 标签分别要求什么类型？如果想同时匹配多个值（如 1 或 2）应该怎么写，能用 <code>case 1 || 2:</code> 吗？<br>
+② <code>if (x = 2)</code> 和 <code>if (x == 2)</code> 有什么区别？<code>switch</code> 漏 <code>break;</code> 会发生什么？`,
+    core: `<b>① <code>if / else if</code> vs <code>switch</code> 严谨辨析</b>：
 <table class="rule-tbl">
   <tr><th>比较项</th><th><code>if / else if / else</code></th><th><code>switch (expr)</code></th></tr>
-  <tr><td>允许类型</td><td>任意表达式（含 <code>double</code>、范围）</td><td><b>仅限整型 <code>int</code> 或字符 <code>char</code></b></td></tr>
-  <tr><td>分支条件</td><td>可用 <code>&amp;&amp;</code>、<code>||</code>、<code>&lt;</code>、<code>&gt;</code></td><td>每个 <code>case</code> 只能是<b>单个固定常量</b>（禁 <code>&amp;&amp;</code>/<code>||</code>！）</td></tr>
-  <tr><td>防穿透机制</td><td>命中一个 <code>else if</code> 自动跳过其余</td><td><b>必须写 <code>break;</code></b>，否则一路往下穿透执行！</td></tr>
+  <tr><td>允许类型</td><td>任意标量表达式（含 <code>double</code>、范围）</td><td>控制表达式须为<b>整数类型</b>（<code>int</code>/<code>char</code> 等）；<code>case</code> 须为<b>整型常量表达式</b></td></tr>
+  <tr><td>匹配多个值</td><td><code>x == 1 || x == 2</code></td><td><b>不能把 <code>&amp;&amp;</code> / <code>||</code> 当作同时匹配多个值</b>（如 <code>1 || 2</code> 只求值成常量 <code>1</code>！）；应<b>连续写多个 <code>case</code></b>（<code>case 1: case 2:</code>）</td></tr>
+  <tr><td>防穿透机制</td><td>命中一个 <code>else if</code> 自动跳过其余</td><td><b>必须写 <code>break;</code></b>，否则一路往下穿透（fall-through）！</td></tr>
 </table>
 <b>② 单等号大坑</b>：<code>=</code> 是<b>赋值</b>（<code>if (mode = 2)</code> 先把 <code>mode</code> 改为 2，再因 2 非 0 判真！），判等必须写双等号 <b><code>==</code></b>！`,
-    en: `<b>相关英文</b>：<code>fall-through</code> 穿透｜<code>assignment (=)</code> 赋值｜<code>equality (==)</code> 判等｜<code>selection / branching</code> 分支选择`,
-    pitfall: "考试常问关于 switch 哪句是 false → 立刻盯紧「case 标签不能用 && / || 或浮点数」！",
-    example: `<b>穿透追踪示例</b>：<code>choice = 2</code> 进入 <code>case 2: printf("A ");</code>（无 <code>break;</code>）→ 直接掉进 <code>case 3: printf("B "); break;</code> → 输出 <b><code>A B</code></b>（若 <code>case 3</code> 也无 <code>break;</code> 则继续掉进 <code>default</code> 输出 <code>A B C</code>）。`
+    en: `<b>相关英文</b>：<code>fall-through</code> 穿透｜<code>assignment (=)</code> 赋值｜<code>equality (==)</code> 判等｜<code>integer constant expression</code> 整型常量表达式`,
+    pitfall: "切记 case 1 || 2: 不是“匹配 1 或 2”而是只匹配 1！同时匹配多个值务必竖着连写多个 case 标签！",
+    example: `<b>穿透 &amp; 多值匹配示例</b>：<pre>switch (choice) {
+    case 1:
+    case 2: printf("A ");         // 匹配 1 或 2，且漏 break 会穿透到 case 3！
+    case 3: printf("B "); break;
+    default: printf("C ");
+}</pre>当 <code>choice = 2</code> 时输出 <b><code>A B</code></b>。`
   },
   {
     id: "C7", subject: "comp", kind: "knowledge", day: "12/22",
-    title: "一维/二维数组声明、0 下标越界与字符串 '\\0' 原理",
-    q: `① 数组声明 <code>type a[N]</code> 里 <code>N</code> 表示最大下标还是总元素个数？合法下标范围和循环变量类型有何硬规定？<br>
-② 普通数组与 C 字符串（string）有什么本质区别？存 <i>n</i> 个字符的字符串数组最少开多大？`,
+    title: "一维/二维数组声明、0 下标边界与字符串 '\\0' 原理",
+    q: `① 数组声明 <code>type a[N]</code> 里 <code>N</code> 表示什么？合法下标范围与下标变量类型有何规定？<br>
+② 普通数组与 C 字符串（string）有什么本质区别？存 <i>n</i> 个可见字符的 C 字符串至少开多大？`,
     core: `<b>① 数组 4 条硬规则</b>：
 <table class="rule-tbl">
   <tr><th>规则</th><th>正确写法</th><th>常见错法</th></tr>
   <tr><td>声明写<b>总元素个数</b>（放循环前）</td><td><code>int a[10];</code>（存 10 个）</td><td><code>int a[9];</code> ❌</td></tr>
-  <tr><td>合法下标从 <b>0 到 N−1</b></td><td><code>for (i = 0; i &lt; N; i++)</code></td><td><code>i &lt;= N</code>（越界 undefined behaviour！）❌</td></tr>
-  <tr><td>下标变量<b>必为整型 <code>int</code></b></td><td><code>int i;</code>（哪怕数组装 double）</td><td><code>double i;</code> ❌</td></tr>
+  <tr><td>下标从 <b>0 开始</b>，合法范围 <b>0..N−1</b></td><td><code>for (i = 0; i &lt; N; i++)</code>（访问 <code>a[0]</code> 不越界）</td><td><code>i &lt;= N</code>（访问 <code>a[N]</code> 越界！）❌</td></tr>
+  <tr><td>下标须为<b>整数类型</b>（<code>int</code> / <code>size_t</code>）</td><td><code>int i;</code> 或 <code>size_t i;</code></td><td><code>double i;</code> ❌</td></tr>
   <tr><td>二维数组<b>先行后列</b></td><td><code>int m[3][4];</code>（3 行 4 列）</td><td>行列写反 ❌</td></tr>
 </table>
-<b>② 字符串本质</b>：是以空字符 <b><code>'\\0'</code>（null terminator，ASCII=0）</b> 结尾的 <code>char</code> 数组；存 <i>n</i> 个可见字母至少要开 <b><code>n + 1</code> 字节</b>！`,
+<b>② 字符串本质</b>：是以空字符 <b><code>'\\0'</code>（null terminator，ASCII=0）</b> 结尾的 <code>char</code> 数组；存 <i>n</i> 个可见字符至少要开 <b><code>n + 1</code> 字节</b>！`,
     en: `<b>相关英文</b>：<code>indexed data structure of same datatype</code> 数组｜<code>out of bounds / undefined behaviour</code> 越界/未定义行为｜<code>null terminator ('\\0')</code> 结束符`,
-    pitfall: "数组定义是「带下标的同类型集合」，带 '\\0' 结尾只是字符串（string）的特征，不是所有数组的特征；选数据类型时纯整数编号（如频道号）不用 double！",
+    pitfall: "数组定义是「带下标的同类型集合」，带 '\\0' 结尾只是字符串（string）的特征，不是所有数组的特征；纯整数编号（如频道号）不用 double！",
     example: `<b>示例</b>：<code>char s[] = "alloy";</code> 含 5 个字母 + 1 个隐形 <code>'\\0'</code> ⇒ <code>sizeof s</code> = <b>6</b> 字节，合法下标 <code>0..5</code>。`
   },
   {
     id: "C8", subject: "comp", kind: "contrast", day: "12/22",
-    title: "变量作用域遮蔽 & 值传递 vs 传址／数组传参",
+    title: "变量作用域遮蔽 & C 参数按值传递的本质",
     q: `① 函数里定义了一个与全局变量同名的局部变量（如 <code>int rate = 20;</code>），会修改外面的全局变量吗？<br>
-② C 语言默认参数传递（call-by-value）和传指针／数组在内存上有什么本质区别？`,
+② C 语言参数传递的本质是什么？传入指针后，改 <code>*p</code> 和改 <code>p</code> 本身对外部变量有何不同？`,
     core: `<b>① 作用域（Scope）规则</b>：<br>
-• <b>局部变量（local）</b>只在当前 <code>{ }</code> 内存活；若在函数内带类型重新声明与全局同名的变量，会在函数内部<b>遮蔽（shadow）</b>全局变量，绝不改变外部全局变量的值！<br>
-<b>② 三种传参方式终极辨析</b>：
+• <b>局部变量（local）</b>只在当前 <code>{ }</code> 内存活；若在函数内带类型声明与全局同名的变量，只会在该函数内<b>遮蔽（shadow）</b>全局变量，绝不改变外部全局变量的值！<br>
+<b>② C 参数传递本质（一律按值传递，指针本身也按值传递！）</b>：
 <table class="rule-tbl">
-  <tr><th>传参形式</th><th>机制</th><th>能否修改 <code>main()</code> 原变量？</th></tr>
-  <tr><td>普通标量 <code>void f(int x)</code></td><td><b>值传递（复印件）</b></td><td><b>❌ 不能</b>（只改函数内副本）</td></tr>
-  <tr><td>指针参数 <code>void f(int *p)</code> + <code>f(&amp;x)</code></td><td>传门牌号，内部改 <code>*p</code></td><td><b>✅ 能</b>（直接改原内存）</td></tr>
-  <tr><td>数组参数 <code>void f(int a[])</code> + <code>f(arr)</code></td><td>传首地址（同一排真格子）</td><td><b>✅ 能</b>（直接改原数组元素）</td></tr>
+  <tr><th>传参形式</th><th>传递的到底是什么</th><th>函数内什么动作能改外部原对象？</th></tr>
+  <tr><td>普通标量 <code>void f(int x)</code></td><td>数值的副本</td><td><b>❌ 改不了</b>（改形参 <code>x</code> 不影响实参）</td></tr>
+  <tr><td>指针参数 <code>void f(int *p)</code> + <code>f(&amp;x)</code></td><td><b>地址的副本</b>（指针本身也是按值传递！）</td><td><b>✅ 写入所指对象（如 <code>*p = 9;</code> / <code>(*p)++;</code>）才改原对象</b>；仅改局部指针 <code>p = &amp;y;</code> 不会改外部指针！</td></tr>
+  <tr><td>数组形参 <code>void f(int a[])</code> + <code>f(arr)</code></td><td>首元素地址的副本</td><td><b>✅ 写入元素 <code>a[i] = ...</code> 会改原数组</b></td></tr>
 </table>`,
-    en: `<b>相关英文</b>：<code>scalar parameter</code> 标量参数｜<code>original argument</code> 原实参｜<code>call-by-value</code> 值传递｜<code>scope</code> 作用域｜<code>prototype</code> 函数原型（末尾有 <code>;</code>）`,
-    pitfall: "看到函数里写 int a = 50; 一定看清前面有没有类型名 int——有 int 就是新建局部白板，外面全局 a 纹丝不动！",
-    example: `<b>示例</b>：全局 <code>int a = 10;</code>，函数 <code>void f(int *p) { int a = 50; (*p)++; }</code>，主函数传 <code>&amp;b</code>（<code>b=4</code>）⇒ 打印 <code>a, b</code> 得 <b><code>10 5</code></b>（全局 <code>a</code> 未变，<code>b</code> 被 <code>*p</code> 改成了 5）。`
+    en: `<b>相关英文</b>：<code>scalar parameter</code> 标量参数｜<code>original argument</code> 原实参｜<code>pass by value</code> 按值传递｜<code>scope</code> 作用域｜<code>prototype</code> 函数原型（末尾有 <code>;</code>）`,
+    pitfall: "切记两件事：① 函数内写 int a = 50; 带了类型名就是新建局部白板，外面全局 a 不变；② 指针本身也按值传递，只有解引用写入 *p 才改外部对象！",
+    example: `<b>示例</b>：全局 <code>int a = 10;</code>，函数 <code>void update(int *p) { int a = 50; (*p)++; }</code>，主函数传 <code>&amp;b</code>（<code>b=4</code>）⇒ 打印 <code>a, b</code> 得 <b><code>10 5</code></b>。`
   },
   {
     id: "C9", subject: "comp", kind: "knowledge", day: "12/23",
-    title: "<string.h> 字符串函数全家桶 & strlen vs sizeof",
-    q: `① <code>strlen(s)</code> 和 <code>sizeof s</code> 的计算原理有什么本质区别？如果数组中间提前出现 <code>'\\0'</code> 会怎样？<br>
-② C 字符串为什么不能直接用 <code>=</code> 复制或 <code>==</code> 判等？应该用哪两个库函数，返回值分别怎么判？`,
-    core: `<b>① <code>strlen</code> vs <code>sizeof</code> 辨析</b>：
+    title: "&lt;string.h&gt; 字符串函数规则 &amp; strlen vs sizeof",
+    q: `① <code>strlen(s)</code> 和 <code>sizeof s</code> 分别算什么？如果 <code>s</code> 是<b>函数的数组形参</b>（如 <code>void f(char s[])</code>），<code>sizeof s</code> 还等于数组总字节吗？<br>
+② C 字符串为什么不能用 <code>=</code> 或 <code>==</code>？对应库函数和返回值怎么判？`,
+    core: `<b>① <code>strlen</code> vs <code>sizeof</code> 严谨对照</b>：
 <table class="rule-tbl">
-  <tr><th>函数 / 运算符</th><th>怎么算</th><th>算不算 <code>'\\0'</code>？</th><th>遇中间 <code>'\\0'</code>？</th></tr>
-  <tr><td><code>strlen(s)</code></td><td>从下标 0 逐格数到<b>第一个 <code>'\\0'</code></b></td><td><b>不算</b></td><td><b>立刻停！</b></td></tr>
-  <tr><td><code>sizeof s</code></td><td>数组声明占据的<b>总字节容量</b></td><td><b>算</b></td><td>不管内容，只看声明大小</td></tr>
+  <tr><th>表达式</th><th>计算规则</th><th>注意边界</th></tr>
+  <tr><td><code>strlen(s)</code></td><td>只数<b>首个空字符 <code>'\\0'</code> 之前</b>的字节数（不含 <code>'\\0'</code>）</td><td>中途遇到 <code>'\\0'</code> <b>立刻停</b>！</td></tr>
+  <tr><td><code>sizeof s</code>（实际数组）</td><td>给出<b>整个数组占据的总字节数</b>（含末尾 <code>'\\0'</code>）</td><td>不看内容，只看声明容量</td></tr>
+  <tr><td><code>sizeof s</code>（函数数组形参）</td><td>数组形参退化为指针 → <b>给出指针本身大小</b>（而非原数组长度！）</td><td>函数内绝不能靠 <code>sizeof</code> 算传入数组长度！</td></tr>
 </table>
-<b>② <code>&lt;string.h&gt;</code> 高频函数规则</b>：<br>
+<b>② <code>&lt;string.h&gt;</code> 高频函数</b>：<br>
 • 复制必用 <b><code>strcpy(dest, src)</code></b>（目标在左，禁 <code>s1 = s2</code>）；拼接用 <code>strcat(dest, src)</code>。<br>
 • 判等必用 <b><code>strcmp(s1, s2) == 0</code></b>（<b>相等返回 <code>0</code></b>，不是 1！按 ASCII 区分大小写）。<br>
 • 找字符/子串：<code>strchr(s, ch)</code> / <code>strstr(s, sub)</code>；安全读含空格整行：<code>fgets(buf, len, stdin)</code>。`,
-    en: `<b>相关英文</b>：<code>string length</code> 字符串长度｜<code>null character ('\\0')</code> 空结束符｜<code>lexicographical / ASCII order</code> 字典序`,
-    pitfall: "两处必盯：① strcmp 相等返回 0（不是 1）；② for(i=0; s[i]!='\\0'; i++) 退出时 i 正好停在 '\\0' 的下标，也就是有效字符个数！",
-    example: `<b>示例</b>：① <code>char t[9] = "hi";</code> ⇒ <code>strlen(t) = 2</code>，<code>sizeof t = 9</code>；② <code>char s[5] = {'A','B','\\0','C','\\0'};</code> ⇒ <code>strlen(s) = 2</code>（撞到第 1 个 <code>'\\0'</code> 就停！）。`
+    en: `<b>相关英文</b>：<code>string length</code> 字符串长度｜<code>null character ('\\0')</code> 空结束符｜<code>terminator</code> 结束符`,
+    pitfall: "两处必盯：① strcmp 相等返回 0（不是 1）；② sizeof 对实际数组给总字节，对函数数组形参只给指针大小！",
+    example: `<b>示例</b>：① <code>char t[9] = "hi";</code>（实际数组）⇒ <code>strlen(t) = 2</code>，<code>sizeof t = 9</code>；② <code>char s[5] = {'A','B','\\0','C','\\0'};</code> ⇒ <code>strlen(s) = 2</code>（撞到第 1 个 <code>'\\0'</code> 就停！）。`
   },
   {
     id: "C10", subject: "comp", kind: "method", day: "12/23",
-    title: "读函数题三步法：追踪返回值与外部变量变化",
-    q: `在选择题里看到包含自定义函数（如 <code>find</code>、<code>change</code>、<code>update</code>）的完整 C 程序，如何按固定顺序一步步读懂而不靠蒙？`,
+    title: "面对含自定义函数的完整 C 程序，怎么按序追踪？",
+    backTitle: "读多函数程序 4 步法与返回值／外部对象追踪",
+    q: `在选择题里看到包含自定义函数（如 <code>find</code>、<code>change</code>、<code>update</code>）的完整 C 程序，如何按固定顺序一步步追出结果而不靠蒙？`,
     core: `<b>读多函数 C 程序的 4 步固定动线</b>：<br>
-1. <b>永远从 <code>main()</code> 开始读</b>：抄出 <code>main()</code> 里所有局部变量的初始值；<br>
-2. <b>看到函数调用，先判传参类型</b>：普通变量（发复印件，不改外面）｜ 数组名 <code>s</code> 或取地址 <code>&amp;x</code>（交真内存，会改外面）；<br>
-3. <b>跳进函数体建追踪表</b>：每轮记录循环变量 <code>i</code>、元素值 <code>s[i]</code>、<code>if</code> 条件真假，<b>一旦撞到 <code>return</code> 立刻结束函数把值带回 <code>main()</code>！</b><br>
-4. <b>回到 <code>main()</code> 的调用点</b>：把返回值塞回原位（如 <code>printf</code> 参数），确认最终输出！`,
+1. <b>先从 <code>main()</code> 起步</b>：抄出所有局部/全局变量的初始值；<br>
+2. <b>遇到函数调用，先看传参是否传地址</b>：C 语言一律按值传递——普通标量只传副本（不改外部）；传地址 <code>&amp;x</code> 或数组名 <code>s</code> 时，只有函数内<b>写入所指对象（<code>*p</code> / <code>s[i]</code>）</b>才会改原对象；<br>
+3. <b>跳进函数体填追踪表</b>：每轮记录循环变量、元素值与条件真假，<b>一旦执行 <code>return</code> 就立刻结束当前函数，把返回值带回「直接调用者（caller）」！</b><br>
+4. <b>回到直接调用点</b>：把返回值代回原表达式（如 <code>printf</code> 参数），确认最终输出！`,
     en: `<b>相关英文</b>：<code>what is the likely purpose?</code> 程序目的｜<code>returns the index of the first matching character, or -1 if absent</code> 返回首次匹配下标，不存在返 -1`,
-    pitfall: "函数内一旦执行 return 语句就立刻退出整个函数（哪怕循环还没跑完！）；自定义函数内部可以正常调用 <string.h> 等库函数！",
+    pitfall: "函数内一旦执行 return 语句就立刻退出当前函数回到直接调用者（哪怕循环还没跑完！）；自定义函数内部可以正常调用 &lt;string.h&gt; 等库函数！",
     example: `<b>追踪示例</b>：<code>int find(char s[], char c)</code> 里 <code>for(i=0; s[i]!='\\0'; i++) if(s[i]==c) return i; return -1;</code>。<br>
-调用 <code>find("alloy", 'l')</code>：i=0 <code>'a'≠'l'</code> → i=1 <code>'l'=='l'</code> <b>立刻 <code>return 1</code></b>，不再看后面第二个 <code>'l'</code>！`
+调用 <code>find("alloy", 'l')</code>：i=0 <code>'a'≠'l'</code> → i=1 <code>'l'=='l'</code> <b>立刻 <code>return 1</code></b> 回到 <code>main()</code>，不再看第二个 <code>'l'</code>！`
   },
   {
     id: "C11", subject: "comp", kind: "knowledge", day: "12/24",
-    title: "嵌套循环顺序、复合赋值与 while 退出边界",
+    title: "嵌套循环顺序、复合赋值与循环退出边界",
     q: `① 双层嵌套循环（外层 <code>i</code>、内层 <code>j</code>）的执行节奏是什么？<br>
-② 复合赋值（<code>+=</code>、<code>*=</code>）含义是什么？如何防止算错 <code>while</code> 循环结束时变量的最终值？`,
+② 复合赋值（<code>+=</code>、<code>*=</code>）含义是什么？在没有提前跳出的情况下，<code>while</code> 退出时变量留下的值满足什么条件？`,
     core: `<b>① 嵌套循环铁律：「外慢内快」</b><br>
-• 外层 <code>i</code> 停在当前值不动，<b>内层 <code>j</code> 必须从头到尾跑完一整圈</b>，外层 <code>i</code> 才前进 1 步！<br>
+• 外层 <code>i</code> 停在当前值不动，<b>内层 <code>j</code> 完整跑完一整圈</b>（前提是未被 <code>break</code> / <code>return</code> 提前打断），外层 <code>i</code> 才前进 1 步！<br>
 <b>② 复合赋值对照</b>：<code>a += b</code> ⇒ <code>a = a + b</code> ｜ <code>a -= b</code> ⇒ <code>a = a - b</code> ｜ <b><code>a *= b</code> ⇒ <code>a = a * b</code></b> ｜ <code>a /= b</code> ⇒ <code>a = a / b</code>。<br>
-<b>③ <code>while</code> 退出边界铁律</b>：只要条件依然为真，就<b>还会再执行一次循环体</b>；变量最后留下的值，永远是<b>第一次让条件变假</b>的那一个值！`,
+<b>③ 循环正常退出边界铁律</b>：只要循环体内没有被 <b><code>break</code>、<code>return</code> 等提前跳出</b>，条件为真就会继续执行一轮；正常退出时变量留下的值，是<b>第一次让循环条件变假</b>的那一个值！`,
     en: `<b>相关英文</b>：<code>nested loop</code> 嵌套循环｜<code>compound assignment</code> 复合赋值｜<code>in reasonable time</code> 有效算法须在合理时间内得出结果`,
-    pitfall: "别在条件还为真时提前停手（如 while(n < 10) n *= 2; 走到 8 时 8 < 10 仍为真，会再乘 2 变成 16 才退出！）。",
-    example: `<b>① 嵌套示例</b>：<code>for(i=1;i&lt;3;i++) for(j=6;j&lt;9;j++)</code> 输出顺序是 <code>1,6 1,7 1,8 2,6 2,7 2,8</code>。<br>
+    pitfall: "别在条件还为真时提前停手（如无 break 时 while(n < 10) n *= 2; 走到 8 仍满足 8 < 10，会再乘 2 变成 16 才退出！）；若有 break/return 则按提前跳出点算！",
+    example: `<b>① 嵌套示例</b>：<code>for(i=1;i&lt;3;i++) for(j=6;j&lt;9;j++)</code> 输出 <code>1,6 1,7 1,8 2,6 2,7 2,8</code>。<br>
 <b>② 算法是非题速记</b>：算法不一定绝对精确、不一定用 <code>double</code>、不一定 100 步内必准，核心性质是 <b><code>produces a result in reasonable time</code></b>。`
   },
   {
     id: "C12", subject: "comp", kind: "knowledge", day: "12/24",
-    title: "指针底层规则：& 门牌号、* 解引用与 (*p)++ vs p++",
+    title: "指针底层规则：&amp; 门牌号、* 解引用与 (*p)++ vs p++",
     q: `① 指针里 <code>&amp;x</code>、声明 <code>int *p</code>、使用 <code>*p</code> 分别代表什么？执行 <code>p = &amp;b;</code> 改变了什么？<br>
-② <code>(*p)++</code> 和 <code>p++</code> 有什么本质区别？（官方考纲到 Unit 9.1 为止，p.78 后不考！）`,
+② <code>(*p)++</code> 和 <code>p++</code> 有什么本质区别？<code>p++</code> 实际移动多少字节？（官方考纲到 Unit 9.1 为止，p.78 后不考！）`,
     core: `<b>① 指针 4 条核心规则（快递柜画面）</b>：
 <table class="rule-tbl">
   <tr><th>写法</th><th>本质含义</th><th>效果</th></tr>
@@ -949,9 +985,9 @@ ${V("a")} × ${V("b")} = <table class="mat"><tr><td>${V("i")}</td><td>${V("j")}<
 </table>
 <b>② 两种自增辨析</b>：<br>
 • <b><code>(*p)++</code></b>（带星号带括号）：把指针指向的<b>盒子里的数值 +1</b>；<br>
-• <b><code>p++</code></b>（不带星号）：指针门牌号<b>挪到下一格地址</b>（<code>int</code> +4 字节，<code>char</code> +1 字节）。`,
+• <b><code>p++</code></b>（不带星号）：前进 <b>1 个所指类型的元素</b>，地址步长为 <b><code>sizeof *p</code> 字节</b>（取决于平台与类型，不要硬背死数字！），且<b>严禁越过数组边界解引用</b>！`,
     en: `<b>相关英文</b>：<code>refer to / point to</code> 指向｜<code>dereference / indirection</code> 解引用｜<code>address of</code> 取地址`,
-    pitfall: "记住指针改指向 p = &b 后，后续所有 *p 操作都作用在新目标 b 上，不再影响原来的 a！",
+    pitfall: "记住指针改指向 p = &b 后，后续所有 *p 操作都作用在新目标 b 上；指针移动时必须留意数组边界，越界解引用属未定义行为！",
     example: `<b>追踪示例</b>：<pre>int a = 4, b = 9;
 int *p = &amp;a;  // p 指 a
 *p = *p + 3;  // a 变 7
@@ -960,34 +996,35 @@ p = &amp;b;       // p 改指 b
   },
   {
     id: "C13", subject: "comp", kind: "method", day: "12/26",
-    title: "区间内外（&& vs ||）、逻辑取反 ! & 互斥分支 else if",
-    q: `① C 语言中判断一个数在区间<b>里面（inside）</b>还是<b>外面（outside）</b>，怎么选 <code>&amp;&amp;</code> / <code>||</code> 和等号？<br>
-② 逻辑取反 <code>!</code> 怎么运算？怎样让两个 <code>if</code> 分支变成<b>互斥（mutually exclusive）</b>？`,
+    title: "区间判断、逻辑取反与互斥分支：如何写出准确 C 逻辑？",
+    backTitle: "区间内外（&amp;&amp; vs ||）、逻辑取反 ! &amp; 互斥分支 else if",
+    q: `① C 语言中判断一个数在闭区间<b>里面（inside）</b>还是<b>外面（outside）</b>，怎么选逻辑运算符和等号？<br>
+② 逻辑取反 <code>!</code> 怎么算？两个独立 <code>if</code> 与 <code>else if</code> 链在执行分支数上有什么本质区别？`,
     core: `<b>① 区间与逻辑判断通用对照表</b>：
 <table class="rule-tbl">
-  <tr><th>需求</th><th>通用写法（闭区间 [<i>a</i>, <i>b</i>]）</th><th>原理</th></tr>
+  <tr><th>需求</th><th>通用写法（闭区间 [<i>a</i>, <i>b</i>]）</th><th>严谨规则</th></tr>
   <tr><td>在区间<b>里面</b>（<code>inside / inclusive</code>）</td><td><b><code>n &gt;= a &amp;&amp; n &lt;= b</code></b></td><td>两头必须同时满足 → 用 <b><code>&amp;&amp;</code></b></td></tr>
-  <tr><td>在区间<b>外面</b>（<code>outside</code>）</td><td><b><code>n &lt; a || n &gt; b</code></b></td><td>端点在里面故不带 <code>=</code>，不可能同时成立 → 用 <b><code>||</code></b></td></tr>
+  <tr><td>在区间<b>外面</b>（<code>outside</code>）</td><td><b><code>n &lt; a || n &gt; b</code></b></td><td>端点在里面故不带 <code>=</code>，用 <b><code>||</code></b></td></tr>
   <tr><td>逻辑取反 <code>!</code></td><td><b><code>!0 == 1</code>，<code>!非零 == 0</code></b></td><td>反话开关（De Morgan：<code>!(A &amp;&amp; B)</code> ≡ <code>!A || !B</code>）</td></tr>
-  <tr><td>互斥分支（<code>mutually exclusive</code>）</td><td>第二个 <code>if</code> 改 <b><code>else if</code></b></td><td>二选一：进了第一支就绝不进第二支</td></tr>
+  <tr><td>互斥分支（<code>mutually exclusive</code>）</td><td><code>if (...) ... else if (...) ...</code></td><td><b><code>else if</code> 链保证至多执行 1 个分支</b>（无 <code>else</code> 兜底时也可能 0 个执行）；独立 <code>if</code> 只有当条件本身互斥时才不会同时触发</td></tr>
 </table>`,
-    en: `<b>相关英文</b>：<code>inclusive interval</code> 闭区间（含端点）｜<code>outside</code> 在外面｜<code>mutually exclusive</code> 互斥（二选一）`,
-    pitfall: "看题千万别漏看 outside！两个独立 if 会各自检查都可能触发；把 if 改成 while 会变成死循环，互斥只能用 else if！",
+    en: `<b>相关英文</b>：<code>inclusive interval</code> 闭区间（含端点）｜<code>outside</code> 在外面｜<code>mutually exclusive</code> 互斥（至多触发其一）`,
+    pitfall: "看题别漏 outside！把条件不重合的 if 改 else if 才能保证至多进一支；顺记：while 是否死循环取决于循环条件是否会变化以及是否有 break/return 等退出语句！",
     example: `<b>示例</b>：① 闭区间 [12, 20] 外面：<code>n &lt; 12 || n &gt; 20</code>；② <code>int n = 6; !(n &lt; 6)</code> 中 <code>6 &lt; 6</code> 为假 <code>0</code> ⇒ <code>!0</code> = <b><code>1</code></b>；③ <code>!(10 &gt; 5)</code> = <code>!1</code> = <b><code>0</code></b>。`
   },
   {
     id: "C14", subject: "comp", kind: "contrast", day: "12/26",
     title: "break vs continue vs return 跳转范围辨析",
-    q: `当 <code>break;</code>、<code>continue;</code> 或 <code>return</code> 出现在 <code>switch</code> 或<b>嵌套循环的内层</b>时，它们各自到底跳出多少层？`,
-    core: `<b>三大跳转关键字作用范围终极对比</b>：
+    q: `当 <code>break;</code>、<code>continue;</code> 或 <code>return</code> 出现在 <code>switch</code> 或<b>嵌套循环的内层</b>时，它们各自到底作用在哪一层？单独的 <code>switch</code> 里能用 <code>continue</code> 吗？`,
+    core: `<b>三大跳转关键字作用范围严谨对比</b>：
 <table class="rule-tbl">
   <tr><th>关键字</th><th>在 <code>switch</code> 中</th><th>在双层嵌套循环的内层中</th></tr>
   <tr><td><b><code>break;</code></b></td><td>立刻结束当前 <code>switch</code>（防穿透）</td><td><b>只跳出当前最内层循环</b>，外层循环照常继续！</td></tr>
-  <tr><td><b><code>continue;</code></b></td><td>不作用于 <code>switch</code></td><td>不退出循环，只<b>跳过本轮剩余语句</b>进入内层下一轮</td></tr>
-  <tr><td><b><code>return</code></b></td><td>直接结束整个当前函数</td><td><b>直接结束整个当前函数</b>（不管套几层循环全跳出！）</td></tr>
+  <tr><td><b><code>continue;</code></b></td><td>只针对<b>最近的外围循环</b>；<b>单独的 <code>switch</code> 无外围循环时不能用 <code>continue</code>！</b></td><td>不退出循环，只<b>跳过本轮剩余语句</b>进入最近外围循环的下一轮</td></tr>
+  <tr><td><b><code>return</code></b></td><td>立刻结束当前函数并回到直接调用者</td><td><b>立刻结束整个当前函数</b>回到直接调用者（不管套几层循环全跳出！）</td></tr>
 </table>`,
     en: `<b>相关英文</b>：<code>inner loop</code> 内层循环｜<code>outer loop</code> 外层循环｜<code>reached</code> 执行到达`,
-    pitfall: "最高频误区：误以为内层循环里的 break; 会把外层循环也一起终止——它绝对管不到外层循环！",
+    pitfall: "两处高频误区：① 内层循环里的 break; 绝对管不到外层循环；② continue 永远找最近的外围循环，不针对 switch 本身！",
     example: `<b>内层 <code>break</code> 示例</b>：<pre>for (int i = 0; i &lt; 3; i++) {
     for (int j = 0; j &lt; 3; j++) { if (j == 0) break; }
     printf("%d ", i);
@@ -1080,6 +1117,7 @@ function buildCardElement(c) {
     <div class="question">${c.q}</div>
     <div class="answer-box">
       <div class="answer-label">📌 核心结论与通用规律</div>
+      ${c.backTitle ? `<div class="back-method">🎯 对应方法：${c.backTitle}</div>` : ""}
       <div>${c.core}</div>
       ${c.en ? `<div class="en-box">${c.en}</div>` : ""}
       <div class="pitfall">⚠️ <b>易错点：</b>${c.pitfall}</div>
@@ -1207,6 +1245,7 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     state.filter = btn.dataset.filter;
+    state.openSet.clear();
     state.index = 0;
     render();
   });
@@ -1217,6 +1256,7 @@ document.querySelectorAll(".kind-btn").forEach((btn) => {
     document.querySelectorAll(".kind-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     state.kind = btn.dataset.kind;
+    state.openSet.clear();
     state.index = 0;
     render();
   });
@@ -1227,6 +1267,7 @@ document.querySelectorAll(".day-btn").forEach((btn) => {
     document.querySelectorAll(".day-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     state.day = btn.dataset.day;
+    state.openSet.clear();
     state.index = 0;
     render();
   });
@@ -1272,7 +1313,7 @@ document.getElementById("resetBtn").addEventListener("click", () => {
 
 copyRetryBtn.addEventListener("click", async () => {
   const retryList = CARDS.filter((c) => state.marks[c.id] === "retry")
-    .map((c) => `${c.id}（${c.title}）`);
+    .map((c) => `${c.id}（${c.backTitle || c.title}）`);
   if (retryList.length === 0) {
     copyRetryBtn.textContent = "目前全记住啦 ✅";
     setTimeout(() => { copyRetryBtn.textContent = "📋 复制没记住"; }, 1600);
