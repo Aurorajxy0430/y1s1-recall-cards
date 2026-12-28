@@ -936,31 +936,34 @@ ${V("a")} × ${V("b")} = <table class="det"><tr><td>${V("i")}</td><td>${V("j")}<
   },
   {
     id: "M15", subject: "maths", kind: "method", day: "12/26",
-    title: "多层复合函数 & 含多字母工程电路求导识别",
-    backTitle: "嵌套链式求导 & 含常数电路求导／相位证明",
-    q: `① 遇到多层嵌套的复合函数怎么求导不漏层？<br>
-② 工程电路题里满屏物理字母（<i>C, L, V</i><sub><i>c</i></sub>, <i>i, v, Q, ω</i>），对 <i>t</i> 求导前怎么分清谁是常量、谁仍是 <i>t</i> 的函数？怎么证相位超前 ${F("<i>π</i>","2")}？`,
-    core: `<b>① 嵌套链式法则（Nested Chain Rule）</b>：从最外层到最内层逐层求导连乘：<br>
-• ${F("d","d<i>x</i>")}(<i>e</i><sup><i>u</i></sup>) = <i>e</i><sup><i>u</i></sup>·${F("d<i>u</i>","d<i>x</i>")}（保留 <code>exp(⋯)</code> 比挤在右上角更防括号写错）<br>
+    title: "12/26 涉及公式回忆：多层求导、相位与非零基点展开",
+    backTitle: "嵌套链式求导、电路相位证明 & 非零基点 Taylor（a 版）",
+    q: `不看笔记，回忆今天（12/26）用到的 4 条核心公式：<br>
+① 多层嵌套求导：${F("d","d<i>x</i>")}(<i>e</i><sup><i>u</i></sup>)、${F("d","d<i>x</i>")}(<i>u</i><sup><i>n</i></sup>)、${F("d","d<i>t</i>")}(cos <i>kt</i>) 分别是什么？对 <i>t</i> 求导如何区分常量与函数？<br>
+② 相位证明如何把 −sin(<i>ωt</i>) 放进 sin <i>θ</i> = cos(${F("<i>π</i>","2")} − <i>θ</i>)？<br>
+③ 以 <i>x</i> = <i>a</i> 为基点（<code>base point</code>）的二阶 <b>Taylor 展开公式</b>是什么？${F("d","d<i>x</i>")}(<i>e</i><sup><i>ax</i></sup>) = ?`,
+    core: `<b>① 链式与三角求导模板</b>：<br>
+• ${F("d","d<i>x</i>")}(<i>e</i><sup><i>u</i></sup>) = <i>e</i><sup><i>u</i></sup>·${F("d<i>u</i>","d<i>x</i>")}（特例：<b>${F("d","d<i>x</i>")}(<i>e</i><sup><i>ax</i></sup>) = <i>a e</i><sup><i>ax</i></sup></b>）<br>
 • ${F("d","d<i>x</i>")}(<i>u</i><sup><i>n</i></sup>) = <i>n u</i><sup><i>n</i>−1</sup>·${F("d<i>u</i>","d<i>x</i>")} ｜ ${F("d","d<i>t</i>")}(cos <i>kt</i>) = −<i>k</i> sin <i>kt</i> ｜ ${F("d","d<i>t</i>")}(sin <i>kt</i>) = <i>k</i> cos <i>kt</i><br>
-<b>② 含多字母工程求导 ＋ 相位证明 3 步</b>：<br>
-1. <b>严谨区分常量与函数</b>：对 <i>t</i> 求导时，<b>只有题目已知不随 <i>t</i> 变化的量</b>（如恒定电容 <i>C</i>、恒定电感 <i>L</i>、定振幅 <i>V</i><sub><i>c</i></sub>、常角频率 <i>ω</i>）才视为常量；<b>电流 <i>i</i>(<i>t</i>)、电压 <i>v</i>(<i>t</i>)、电荷 <i>Q</i>(<i>t</i>) 等随时间变化的物理量仍须当作 <i>t</i> 的函数求导！</b><br>
-2. 乘负数必须套括号：如 <i>C V</i><sub><i>c</i></sub> <i>ω</i><b>(−sin <i>ωt</i>)</b>；<br>
-3. 凑相位恒等式：用 <b>−sin(<i>A</i>) = sin(−<i>A</i>)</b> 把负号收进去，再代题给 sin<i>θ</i> = cos(${F("<i>π</i>","2")} − <i>θ</i>) 并写全中间步！`,
-    en: `<b>相关英文</b>：<code>nested chain rule</code> 嵌套链式法则｜<code>constant capacitance / inductance</code> 恒定电容 / 电感｜<code>use ... to show that ...</code> 利用给定等式证明`,
-    pitfall: `平方绝不能把外面的负号圈进去：<span class="m">−(${F("<i>x</i> − 2","2")})<sup>2</sup> ≠ (−${F("<i>x</i> − 2","2")})<sup>2</sup></span>；乘法里的负号不套括号会被看成减号！`,
-    example: `<b>示例（电容电流）</b>：<i>Q</i><sub><i>c</i></sub>(<i>t</i>) = <i>C V</i><sub><i>c</i></sub> cos(<i>ωt</i>)（<i>C, V</i><sub><i>c</i></sub>, <i>ω</i> 均为常数）⇒ <i>i</i><sub><i>c</i></sub>(<i>t</i>) = ${F("d<i>Q</i><sub><i>c</i></sub>","d<i>t</i>")} = −<i>ω C V</i><sub><i>c</i></sub> sin(<i>ωt</i>) = <i>ω C V</i><sub><i>c</i></sub> cos(${F("<i>π</i>","2")} − (−<i>ωt</i>)) = <i>ω C V</i><sub><i>c</i></sub> cos(<i>ωt</i> + ${F("<i>π</i>","2")})。`
+• <b>区分常量与函数</b>：对 <i>t</i> 求导时，<b>只有题目已知不随 <i>t</i> 变化的量</b>（如恒定 <i>C, L, V</i><sub><i>c</i></sub>, <i>ω</i>）才视为常量；电流 <i>i</i>(<i>t</i>)、电压 <i>v</i>(<i>t</i>)、电荷 <i>Q</i>(<i>t</i>) 等随时间变化的量仍须当作 <i>t</i> 的函数求导！<br>
+<b>② 相位变号</b>：奇函数 <b>−sin(<i>A</i>) = sin(−<i>A</i>)</b>，再代 <i>θ</i> = −<i>ωt</i> 进 cos(${F("<i>π</i>","2")} − <i>θ</i>) 写出中间步。<br>
+<b>③ 非零基点 Taylor 展开公式（<i>a</i> 版，到二阶）</b>：<br>
+<b><span class="m"><i>f</i>(<i>x</i>) ≈ <i>f</i>(<i>a</i>) + <i>f</i>'(<i>a</i>)(<i>x</i> − <i>a</i>) + ${F("<i>f</i>''(<i>a</i>)","2!")}(<i>x</i> − <i>a</i>)<sup>2</sup></span></b>（若写 <i>x</i> = <i>a</i> + <i>h</i>，则 <i>x</i> − <i>a</i> = <i>h</i>；<i>a</i> = 0 时退回 Maclaurin）。`,
+    en: `<b>相关英文</b>：<code>nested chain rule</code> 嵌套链式｜<code>base point</code> 展开基点｜<code>derive</code> 推导｜<code>in terms of v</code> 用 <i>v</i> 表示｜<code>up to and including v²</code> 到并含 <i>v</i>² 项`,
+    pitfall: `三处必盯：① 平方绝不圈负号 <span class="m">−(${F("<i>x</i> − 2","2")})<sup>2</sup> ≠ (−${F("<i>x</i> − 2","2")})<sup>2</sup></span>；② 乘负数套括号 <i>C V</i><sub><i>c</i></sub> <i>ω</i>(−sin <i>ωt</i>)；③ Taylor 截断写 ≈ 或补 +…！`,
+    example: `<b>① 电容电流</b>：<i>Q</i><sub><i>c</i></sub>(<i>t</i>) = <i>C V</i><sub><i>c</i></sub> cos(<i>ωt</i>) ⇒ <i>i</i><sub><i>c</i></sub>(<i>t</i>) = −<i>ω C V</i><sub><i>c</i></sub> sin(<i>ωt</i>) = <i>ω C V</i><sub><i>c</i></sub> cos(${F("<i>π</i>","2")} − (−<i>ωt</i>)) = <i>ω C V</i><sub><i>c</i></sub> cos(<i>ωt</i> + ${F("<i>π</i>","2")})。<br>
+<b>② 晶体管 Taylor</b>：<i>I</i><sub><i>C</i></sub>(<i>V</i>) = <i>I</i><sub>0</sub> <i>e</i><sup>${SF("<i>V</i>","<i>V</i><sub><i>T</i></sub>")}</sup>，基点 <i>a</i> = <i>V</i><sub>1</sub>、<i>V</i> − <i>V</i><sub>1</sub> = <i>v</i>，每求一次导多乘 ${F("1","<i>V</i><sub><i>T</i></sub>")} ⇒ <i>I</i><sub><i>C</i></sub> ≈ <i>I</i><sub><i>C</i>1</sub> + ${F("<i>I</i><sub><i>C</i>1</sub>","<i>V</i><sub><i>T</i></sub>")}<i>v</i> + ${F("<i>I</i><sub><i>C</i>1</sub>","2! <i>V</i><sub><i>T</i></sub><sup>2</sup>")}<i>v</i><sup>2</sup>。`
   },
   {
     id: "M16", subject: "maths", kind: "knowledge", day: "12/26",
-    title: "负幂／多项式工程定积分通法与量纲自检",
-    q: `① 分母含幂次或根号的工程积分（如 ${F("<i>K</i>","<i>V</i><sup><i>n</i></sup>")}）的通用变形与积分公式是什么？不定积分和定积分末尾写法有何区别？<br>
+    title: "12/26 涉及公式：负幂／多项式定积分、完全平方与量纲自检",
+    q: `① 分母含幂次、根号或括号平方的工程积分，用到的 4 条基础变形与幂积分公式是什么？不定积分和定积分末尾写法有何区别？<br>
 ② 如何靠<b>手写习惯</b>和<b>物理量纲</b> 1 秒防眼花查错？`,
-    core: `<b>① 4 条万能变形与幂积分通式</b>（<i>n</i> ≠ −1，常数 <i>c</i> 提至积分号外）：
+    core: `<b>① 今日高频变形与幂积分通式</b>（<i>n</i> ≠ −1，常数 <i>c</i> 提至积分号外）：
 <table class="rule-tbl">
   <tr><th>变形 / 积分规则</th><th>公式</th></tr>
   <tr><td>分式改负指数 / 根号改分数幂</td><td>${F("1","<i>x</i><sup><i>n</i></sup>")} = <i>x</i><sup>−<i>n</i></sup> ｜ √<i>x</i> = <i>x</i><sup>${SF("1","2")}</sup></td></tr>
-  <tr><td>同底数幂相乘</td><td><i>x</i><sup><i>p</i></sup> · <i>x</i><sup><i>q</i></sup> = <i>x</i><sup><i>p</i> + <i>q</i></sup></td></tr>
+  <tr><td>同底数幂相乘 / 完全平方展开</td><td><i>x</i><sup><i>p</i></sup> · <i>x</i><sup><i>q</i></sup> = <i>x</i><sup><i>p</i> + <i>q</i></sup> ｜ (<i>a</i> − <i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup> − 2<i>ab</i> + <i>b</i><sup>2</sup></td></tr>
   <tr><td>幂函数不定积分（<b>必加 +<i>C</i></b>）</td><td>∫ <i>c x</i><sup><i>n</i></sup> d<i>x</i> = <i>c</i> ${F("<i>x</i><sup><i>n</i>+1</sup>","<i>n</i> + 1")} + <i>C</i></td></tr>
   <tr><td>幂函数定积分（<b>直接代限，禁 +<i>C</i></b>）</td><td>∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>c x</i><sup><i>n</i></sup> d<i>x</i> = <i>c</i> [${F("<i>x</i><sup><i>n</i>+1</sup>","<i>n</i> + 1")}]<sub><i>a</i></sub><sup><i>b</i></sup></td></tr>
 </table>
